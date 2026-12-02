@@ -32,7 +32,7 @@
 | :---: | :--- | :--- |
 | **Cao** | Xác nhận bản phát hành SolRPDS (D2) có dữ liệu event-level cho cải tiến I2 không. | **Đã xác nhận 100% KHÔNG có event-level** (Hugging Face chỉ có 4 file CSV/JSON tổng hợp theo năm 2021–2024). → **Chuyển sang phương án dự phòng cho I2:** so sánh bản đủ cột gốc vs. bản bỏ các cột rút thanh khoản & `LAST_*`. |
 | **Cao** | Xác nhận số cột đặc trưng và ý nghĩa `W1`, `Q1–Q4` trong D1. | **Đã xác nhận từ `dataset.xlsx` & `README.md` của `RugPull-Defender`:** 1.000 dòng × 27 cột (1 nhãn, 8 cột định danh/lộ đề gồm `project end date`, 18 cột đặc trưng). `Q1–Q4` = `MaxPrice (Quarter 1..4)`. Không có cột `W1` trong bảng (chỉ có cặp cột Google website `first day` & `duration/2`; còn `W1/W2/W3` là tên 3 nhánh mô hình của bài *Rug-Pull Defender*). |
-| **Trung bình** | Chọn ngưỡng cảnh báo `7.000` từ tập validation; thảo luận rủi ro reporter ghi sai / lộ khóa; cân nhắc thời hạn hiệu lực (TTL) điểm rủi ro. | **Sẽ đưa vào Báo cáo Tuần 4 & Code Giai đoạn 3:** chọn threshold tối ưu trên tập validation (ghi Precision/Recall); bổ sung phân tích rủi ro lộ khóa/ghi sai vào kịch bản bảo mật `T4`; cân nhắc thêm `max_age` / TTL trong `RugRiskRegistry.vy` hoặc `GuardedPool.vy`. |
+| **Trung bình** | Chọn ngưỡng cảnh báo `7.000` từ tập validation; thảo luận rủi ro reporter ghi sai / lộ khóa; cân nhắc thời hạn hiệu lực (TTL) điểm rủi ro. | **Đã xử lý trong Báo cáo Tuần 4 & Code Vyper:** đo thử chọn ngưỡng trên tập validation D1 (ghi rõ Precision/Recall); bổ sung `score_ttl = 7 ngày` (`604.800s`) và `is_score_fresh()` vào `RugRiskRegistry.vy`; đưa kịch bản *lộ khóa/reporter ghi sai* (`T4-05`) & *hết hạn TTL* (`T4-06`) vào Test Plan. |
 
 ---
 
@@ -49,7 +49,7 @@
   - **D3:** `data/raw/d3_rphunter/Dataset.zip` + `manifest.json` (script kiểm tra: `src/data/verify_d3.py`).
 - [x] **Bước 2.5 (Ưu tiên nộp tuần này): Hoàn thành Báo cáo Tuần 4 (`Detailed Method & Test Plan`)**
   - Đã xuất hoàn chỉnh tiếng Anh theo đúng template tại `docs/Group5_Trunginator_IS355_Week4_Project.docx` (kèm 3 hình 300 DPI, số liệu pilot ML thật `results/tables/pilot_results.json`, và số liệu đo gas Vyper 0.4.3 thật `results/tables/pilot_gas.json`).
-- [x] **Bước 3: Làm sạch dữ liệu & tạo bảng đặc trưng (`src/data/` → `data/processed/`)**
+- [x] **Bước 3: Làm sạch dữ liệu & tạo bảng đặc trưng (`src/data/` → `data/processed/`)** *(xem chi tiết danh sách cột xóa/sửa/thêm tại `docs/DATA_CLEANING_SUMMARY.md`)*
   - **D1 (`src/data/clean_d1.py`):** xuất `features_d1.csv` (1.000 dòng × 33 features) + `d1_schema.json`.
   - **D2 (`src/data/clean_d2.py`):** xóa 4 dòng BOM rác → đúng 63.520 pool (116.304 dòng), xuất `features_d2_orig.csv` (5 features) + `features_d2_noleak.csv` (6 features, bỏ cột rút thanh khoản & `LAST_*`) + `d2_schema.json`.
   - **D3 (`src/data/build_d3_features.py`):** dịch ngược 2.320 bytecode (185 features), khớp chính xác 1.146 clone & 6 nhóm xung đột (391 token, loại 9 rug), xuất `d3_features.csv`, `d3_features_clean.csv` (2.311 dòng) + `d3_features_groups.json`.
@@ -58,34 +58,32 @@
 
 ### Giai đoạn 2: Chạy AI & So sánh — Phần Off-chain (`src/benchmark/`)
 
-> **Thứ tự thực hiện:** Dựng khung code chuẩn trên **D1** trước (nhẹ, chạy nhanh) → cắm **D3** vào → cắm **D2** vào sau cùng.
+> **Cách làm & chia việc thông minh:** Viết **1 khung code chung** tách làm **2 lệnh riêng** (đúng Mốc M2), push lên GitHub để **3 bạn chia nhau chạy 3 dataset** (D1, D2, D3) cùng 1 luật thi công bằng (TabPFN chạy trên Google Colab GPU).
 
 - [x] **Bước 4: Thiết lập giao thức chia tập & cấu hình thống nhất (I1)**
   - Đã tạo `configs/experiment.yaml` và chạy `src/benchmark/build_splits.py` xuất `artifacts/splits/{d1,d2,d3}_splits.json` + `split_summary.json` (đã chạy thêm Pilot ML `src/benchmark/run_pilot.py`).
-  - Đã viết 3 hợp đồng Vyper 0.4.3 (`MockToken.vy`, `RugRiskRegistry.vy`, `GuardedPool.vy`) và đo gas EVM thật qua `contracts/scripts/pilot_gas_and_tests.py`.
-- [ ] **Bước 5: Huấn luyện 5 mô hình AI**
-  - Chạy **Logistic Regression, Random Forest, XGBoost, LightGBM, TabPFN** (TabPFN chạy mặc định trên GPU Google Colab).
-  - Chạy thêm cấu hình **công bằng 10.000 dòng** trên D2 cho cả 5 mô hình để so sánh công bằng với TabPFN (`E5`).
-  - Lưu model ra `artifacts/models/`.
-- [ ] **Bước 6: Chấm điểm, kiểm chứng bài cũ, giải thích SHAP & chọn model tốt nhất**
-  - **E1 vs. E2:** Đối chiếu kết quả tái lập bài [1], [2] với kết quả theo giao thức công bằng của nhóm. Tính **MCC** (chính), F1, PR-AUC, ROC-AUC kèm 95% bootstrap CI, McNemar (D1, D2) và corrected resampled t-test (D3).
-  - **E3 (Lộ đề D2):** So sánh điểm bản gốc vs. bản bỏ cột rút thanh khoản.
-  - **E4 (Học vẹt D3):** Chạy 4 cấu hình (`all`, `era-only`, `no-era`, `same-era`) và tính chỉ số `SDI = F1(all) - F1(same-era)`.
-  - **E6 / T7 (Độ bền theo thời gian):** Train trên 2021–2022, test riêng trên 2023 và 2024.
+  - Đã viết & biên dịch sạch 3 hợp đồng Vyper 0.4.3 (`MockToken.vy`, `RugRiskRegistry.vy`, `GuardedPool.vy`) và đo gas EVM thật qua `contracts/scripts/pilot_gas_and_tests.py`.
+- [ ] **Bước 5: Hiệu chỉnh trên `val` (Lệnh 1) → Chốt cấu hình M2 → Huấn luyện 5 mô hình AI (Lệnh 2)**
+  - **Vòng 1 — Hiệu chỉnh (`tune_models.py --dataset <d1|d2|d3>`):** CHỈ dùng `train` và `val` (khóa kín `test`). Chạy Optuna 50 lượt (tối ưu MCC) cho LR, RF, XGBoost, LightGBM + chọn ngưỡng cảnh báo tối ưu trên `val` → lưu vào `artifacts/params/*.json`. Nhóm kiểm tra điểm `val`, điều chỉnh nếu cần rồi **commit chốt Mốc M2**.
+  - **Vòng 2 — Huấn luyện & Dự đoán (`train_eval.py --dataset <d1|d2|d3>` + Colab notebook cho TabPFN):** Đọc đúng bộ tham số đã chốt ở M2, chạy 5 seeds (`0–4`) trên cả 5 mô hình (kèm cấu hình công bằng 10.000 dòng cho TabPFN trên D2) → lưu model vào `artifacts/models/` và xác suất dự đoán trên `test`.
+- [ ] **Bước 6: Chấm điểm, so sánh riêng từng dataset, giải thích SHAP & chọn model tốt nhất**
+  - **So sánh riêng từng dataset** (không cộng trung bình điểm thô qua 3 bộ; chỉ dùng thứ hạng trung bình để khuyến nghị tổng quan): tính **MCC** (chính), F1, PR-AUC, ROC-AUC kèm 95% bootstrap CI, McNemar (D1, D2) và corrected resampled t-test (D3).
+  - **E1 vs. E2:** Đối chiếu tái lập bài [1], [2] với giao thức công bằng của nhóm.
+  - **E3 (Lộ đề D2):** So sánh điểm `orig` vs. `noleak` + lọc `unseen_mint` & `non_quote` (`T2-03`).
+  - **E4 (Học vẹt D3):** Chạy 4 cấu hình (`all`, `era_only`, `no_era`, `same_era_bzzr0`) tính `SDI = F1(all) - F1(same_era)` + độ nhạy bỏ 391 token xung đột (`T2-02`).
+  - **T7 (Độ bền theo thời gian & chuỗi):** D2 train 2021–2022 → test 2023 vs. 2024; D1 so sánh ETH vs. BSC.
   - Chạy **SHAP** trên mô hình cây tốt nhất để lấy top đặc trưng quan trọng.
-  - Chọn ngưỡng cảnh báo tối ưu trên tập validation (đáp ứng feedback thầy), lưu mô hình tốt nhất `artifacts/models/best_model.pkl` kèm mã băm SHA-256 (`model_id`) → xuất `results/tables/benchmark.csv`, `shortcut.csv`, biểu đồ vào `results/figures/`.
+  - Lưu mô hình EVM tốt nhất `artifacts/models/best_model.pkl` kèm mã băm SHA-256 (`model_id`) & ngưỡng `threshold_bps` → xuất `results/tables/benchmark.csv`, `shortcut.csv`, biểu đồ vào `results/figures/`.
 
 ---
 
 ### Giai đoạn 3: Smart Contract & Kết nối AI — Phần On-chain (`contracts/` & `src/reporter/`)
 
-> *Lưu ý: Giai đoạn 3 có thể **làm song song** với Giai đoạn 2 ngay từ Tuần 5 (chia người code Vyper/Ape độc lập với phần ML).*
+> *Lưu ý: Giai đoạn 3 chạy **song song** với Giai đoạn 2 từ Tuần 5.*
 
-- [ ] **Bước 7: Viết & Unit-test Smart Contract bằng Vyper + Ape (`contracts/`)**
-  - `contracts/contracts/MockToken.vy`: Token ERC-20 giả để làm vật thí nghiệm.
-  - `contracts/contracts/RugRiskRegistry.vy`: Lưu `RiskRecord` (`score: uint16`, `flagged: bool`, `feature_hash: bytes32`, `model_id: bytes32`, `updated_at: uint256`, `reporter: address`), quản lý quyền `owner`/`reporters`/`models`/`threshold` (và cân nhắc thời hạn hiệu lực TTL), hỗ trợ `submit_score`, `submit_batch` (tối đa 50 token), `get_record`, `is_high_risk`.
-  - `contracts/contracts/GuardedPool.vy`: Sàn AMM constant-product ($x \cdot y = k$) gọi `registry.is_high_risk(token)` trước `swap` và `add_liquidity` (revert nếu rủi ro cao mà `accept_risk == False`, ngược lại emit `RiskWarning`).
-  - Viết đủ bộ test chức năng (`T3`: mỗi hàm ≥1 ca hợp lệ + ≥1 ca revert) và test bảo mật/fuzzing (`T4`: ≥5 ca + Hypothesis ≥200 input ngẫu nhiên) trong `contracts/tests/`.
+- [ ] **Bước 7: Hoàn thiện bộ Unit-test & Bảo mật cho Smart Contract Vyper (`contracts/`)**
+  - Đã code xong & biên dịch sạch Vyper 0.4.3: `MockToken.vy`, `RugRiskRegistry.vy` (đã thêm `score_ttl = 7 ngày` & `is_score_fresh`), `GuardedPool.vy`.
+  - Việc còn lại để đạt **M1**: viết đầy đủ bộ test `pytest + Hypothesis` trong `contracts/tests/` phủ kín **12 hàm chức năng (`T3-01..12`)** và **6 kịch bản bảo mật (`T4-01..06` + ≥200 input fuzzing)**, gồm cả ca rìa thiết kế *lộ khóa reporter* & *hết hạn TTL*.
 - [ ] **Bước 8: Viết cầu nối Python Reporter (`src/reporter/`)**
   - Tải `best_model.pkl`, chấm điểm token (`score = round(p_rug * 10000)`), tính `feature_hash` (SHA-256 JSON chuẩn hóa) và `model_id` (SHA-256 file model).
   - Đọc private key từ biến môi trường `.env` (tuyệt đối không hardcode), gọi `submit_score` / `submit_batch` qua Ape, ghi log `results/tables/reporter_log.csv`.
@@ -110,3 +108,15 @@
 - **M2 – Chốt cấu hình:** Code, siêu tham số và ngưỡng cảnh báo được commit chốt; từ mốc này tập test chỉ dùng để đánh giá, không chỉnh sửa thêm.
 - **M3 – Chạy xong kiểm thử:** Hoàn thành đủ `T1–T7` theo đúng số lượt đã đăng ký ở Tuần 4; lưu đủ bảng kết quả thô (`results/tables/`).
 - **M4 – Hoàn thiện phân tích & báo cáo:** So sánh kết quả thật với dự kiến, hoàn thành bản nháp báo cáo cuối kỳ và demo.
+
+---
+
+## 6. Gợi ý chia việc song song từ Tuần 5 (5 thành viên)
+
+| Vai trò | Việc phụ trách chính |
+| :--- | :--- |
+| **Người 1 (D1 + Khung ML)** | Hoàn thiện khung `tune_models.py` + `train_eval.py` dùng chung; chạy full 5 models + Optuna + kiểm định + SHAP cho **D1**; gom bảng kết quả cuối. |
+| **Người 2 (D2)** | Dùng khung chung chạy full 5 models cho **D2** (`repro 2022->2021`, `orig` vs. `noleak`, công bằng 10k, `unseen_mint`, và độ bền theo năm `T7`). |
+| **Người 3 (D3 + Colab GPU)** | Dùng khung chung chạy full 5 models cho **D3** (4 kịch bản đo `SDI` + độ nhạy 391 clone `T2-02`); phụ trách chạy **TabPFN trên Google Colab GPU**. |
+| **Người 4 (Vyper & Gas/Latency)** | Hoàn thiện bộ test `pytest + Hypothesis` (`T3`, `T4`) cho 3 hợp đồng `.vy` (đạt **M1**); đo gas chi tiết (`T5-01`) & độ trễ trên Sepolia (`T5-02`). |
+| **Người 5 (Reporter & Demo)** | Code Python Reporter (`src/reporter/`), chạy test đầu–cuối & dàn dựng rug pull (`T6`), làm web demo Streamlit (`demo/`) và slide/video cuối kỳ. |
