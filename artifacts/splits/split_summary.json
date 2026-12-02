@@ -1,0 +1,68 @@
+{
+  "d1": {
+    "dataset": "D1_TM_RugPull",
+    "split_type": "temporal_80_20",
+    "n_total": 1000,
+    "counts": {
+      "train": 640,
+      "val": 160,
+      "train_full": 800,
+      "test": 200
+    },
+    "positive_rates": {
+      "train": 0.5047,
+      "val": 0.7937,
+      "train_full": 0.5625,
+      "test": 0.745
+    },
+    "date_boundaries": {
+      "train_min": "2002-07-18",
+      "train_max": "2022-11-17",
+      "val_min": "2022-11-29",
+      "val_max": "2023-09-08",
+      "test_min": "2023-09-13",
+      "test_max": "2025-01-18"
+    }
+  },
+  "d2": {
+    "dataset": "D2_SolRPDS",
+    "split_type": "temporal_year_forward",
+    "n_total": 116304,
+    "counts": {
+      "forward_train": 12926,
+      "forward_val": 7946,
+      "forward_train_full": 20872,
+      "forward_test_2024": 95432,
+      "forward_test_unseen_mint": 54760,
+      "forward_test_non_quote": 62168,
+      "repro_train_2022": 3694,
+      "repro_test_2021": 1702,
+      "fair_10k_sample": 10000,
+      "drift_train_2021_2022": 5396,
+      "drift_test_2023": 15476
+    },
+    "positive_rates": {
+      "forward_train": 0.1906,
+      "forward_val": 0.128,
+      "forward_test_2024": 0.1999,
+      "forward_test_unseen_mint": 0.3386,
+      "repro_train_2022": 0.134,
+      "repro_test_2021": 0.0529
+    }
+  },
+  "d3": {
+    "dataset": "D3_RPHunter_Bytecode",
+    "split_type": "stratified_group_kfold_5x5",
+    "n_clean": 2311,
+    "counts": {
+      "clean_total": 2311,
+      "clean_rug_1": 636,
+      "clean_benign_0": 1675,
+      "unique_clone_groups": 1304,
+      "same_era_bzzr0_total": 1653,
+      "same_era_bzzr0_rug_1": 47,
+      "same_era_bzzr0_benign_0": 1606,
+      "sensitivity_no_conflict_total": 1929
+    }
+  }
+}

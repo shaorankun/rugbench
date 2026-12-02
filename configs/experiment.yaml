@@ -1,0 +1,52 @@
+# RugBench — Shared Experiment Configuration (Step 3 / Step 4)
+project:
+  name: RugBench
+  group: "5 - Trunginator"
+  course: "IS355 - Blockchain Technology"
+  repository: "https://github.com/shaorankun/rugbench"
+
+protocol:
+  methods: [lr, rf, xgb, lgbm, tabpfn]
+  seeds: [0, 1, 2, 3, 4]
+  optuna_trials: 50
+  primary_metric: mcc
+  secondary_metrics: [f1, pr_auc, roc_auc]
+  default_threshold: 0.5
+  bootstrap_resamples: 1000
+  confidence_level: 0.95
+
+datasets:
+  d1:
+    path: data/processed/features_d1.csv
+    schema: data/processed/d1_schema.json
+    split_type: temporal_80_20
+    val_fraction_of_train: 0.20
+  d2:
+    path_orig: data/processed/features_d2_orig.csv
+    path_noleak: data/processed/features_d2_noleak.csv
+    schema: data/processed/d2_schema.json
+    split_type: temporal_year_forward
+    train_years: [2021, 2022, 2023]
+    val_start_date: "2023-10-01"
+    test_year: 2024
+    repro_train_year: 2022
+    repro_test_year: 2021
+    fair_tabpfn_sample_size: 10000
+  d3:
+    path_clean: data/processed/d3_features_clean.csv
+    path_all: data/processed/d3_features.csv
+    groups: data/processed/d3_features_groups.json
+    split_type: stratified_group_kfold
+    n_folds: 5
+    group_col: dup_group
+    feature_settings: [all, era_only, no_era, same_era]
+
+onchain:
+  vyper_version: ">=0.4.0"
+  default_threshold_bps: 7000       # 0.7000 probability; to be tuned on validation set
+  max_batch_size: 50
+  default_score_ttl_sec: 604800     # 7 days (addresses Week 3 lecturer feedback)
+  gas_test_batch_sizes: [1, 10, 50]
+  gas_calls_per_config: 10
+  sepolia_latency_tx_per_fn: 30
+  sepolia_time_windows: 2

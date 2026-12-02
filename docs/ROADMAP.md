@@ -47,9 +47,8 @@
   - **D1:** `data/raw/d1_tm_rugpull/dataset.xlsx` + `manifest.json` (script: `src/data/download_d1.py`, repo `mohamadpishdar/RugPull-Defender`).
   - **D2:** `data/raw/d2_solrpds/{2021,2022,2023,Jan_2024-Nov_2024}.csv` + `manifest.json` (script: `src/data/download_d2.py`).
   - **D3:** `data/raw/d3_rphunter/Dataset.zip` + `manifest.json` (script kiểm tra: `src/data/verify_d3.py`).
-- [ ] **Bước 2.5 (Ưu tiên nộp tuần này): Hoàn thành Báo cáo Tuần 4 (`Detailed Method & Test Plan`)**
-  - Viết bằng tiếng Anh (12–18 trang) theo `docs/IS355_Week4_Project_Report_Template.docx` và `docs/IS355_Week4_Project_Requirements_VIE.docx`.
-  - Gồm: bảng phản hồi feedback Tuần 3, sơ đồ quy trình cập nhật, đặc tả từng bước (có mã giả, công thức, tham số, schema Input/Output, kiểm tra đúng), đặc tả Smart Contract (biến, bảng hàm, ước tính gas EVM), giả thuyết `H1..Hk`, đủ 7 nhóm kịch bản test `T1–T7`, tính toán số lượt chạy + ngân sách Sepolia, kết quả dự kiến (+ chạy thử pilot nếu kịp), lịch kiểm thử theo tuần với 4 mốc `M1–M4`.
+- [x] **Bước 2.5 (Ưu tiên nộp tuần này): Hoàn thành Báo cáo Tuần 4 (`Detailed Method & Test Plan`)**
+  - Đã xuất hoàn chỉnh tiếng Anh theo đúng template tại `docs/Group5_Trunginator_IS355_Week4_Project.docx` (kèm 3 hình 300 DPI, số liệu pilot ML thật `results/tables/pilot_results.json`, và số liệu đo gas Vyper 0.4.3 thật `results/tables/pilot_gas.json`).
 - [x] **Bước 3: Làm sạch dữ liệu & tạo bảng đặc trưng (`src/data/` → `data/processed/`)**
   - **D1 (`src/data/clean_d1.py`):** xuất `features_d1.csv` (1.000 dòng × 33 features) + `d1_schema.json`.
   - **D2 (`src/data/clean_d2.py`):** xóa 4 dòng BOM rác → đúng 63.520 pool (116.304 dòng), xuất `features_d2_orig.csv` (5 features) + `features_d2_noleak.csv` (6 features, bỏ cột rút thanh khoản & `LAST_*`) + `d2_schema.json`.
@@ -61,11 +60,9 @@
 
 > **Thứ tự thực hiện:** Dựng khung code chuẩn trên **D1** trước (nhẹ, chạy nhanh) → cắm **D3** vào → cắm **D2** vào sau cùng.
 
-- [ ] **Bước 4: Thiết lập giao thức chia tập & tinh chỉnh thống nhất (I1)**
-  - **D1:** Chia theo thời gian (`project starting date`): 80% cũ nhất train (20% cuối của train làm validation), 20% mới nhất test.
-  - **D2:** Chia theo thời gian tiến (2021–2023 train, 3 tháng cuối 2023 validation, 2024 test; giữ các pool cùng `MINT` chung 1 bên). Bản tái lập [1]: train 2022 / test 2021.
-  - **D3:** `StratifiedGroupKFold(k=5)` theo `dup_group` (không để coin copy code nằm lẫn 2 bên).
-  - Trong fold train: điền thiếu bằng median, chuẩn hóa (cho LR), cân bằng trọng số lớp, tinh chỉnh **Optuna TPE (50 trials)** tối ưu **MCC** trên validation, lặp **5 seeds (0–4)**. Lưu chỉ số chia vào `artifacts/splits/` và tham số vào `artifacts/params/`.
+- [x] **Bước 4: Thiết lập giao thức chia tập & cấu hình thống nhất (I1)**
+  - Đã tạo `configs/experiment.yaml` và chạy `src/benchmark/build_splits.py` xuất `artifacts/splits/{d1,d2,d3}_splits.json` + `split_summary.json` (đã chạy thêm Pilot ML `src/benchmark/run_pilot.py`).
+  - Đã viết 3 hợp đồng Vyper 0.4.3 (`MockToken.vy`, `RugRiskRegistry.vy`, `GuardedPool.vy`) và đo gas EVM thật qua `contracts/scripts/pilot_gas_and_tests.py`.
 - [ ] **Bước 5: Huấn luyện 5 mô hình AI**
   - Chạy **Logistic Regression, Random Forest, XGBoost, LightGBM, TabPFN** (TabPFN chạy mặc định trên GPU Google Colab).
   - Chạy thêm cấu hình **công bằng 10.000 dòng** trên D2 cho cả 5 mô hình để so sánh công bằng với TabPFN (`E5`).
