@@ -1,0 +1,44 @@
+{
+  "task": "d1",
+  "method": "lgbm",
+  "n_trials": 50,
+  "seed": 0,
+  "default_val_mcc": 0.8473,
+  "tuned_val_mcc": 0.8473,
+  "delta_val_mcc": 0.0,
+  "train_mcc_at_0_50": 1.0,
+  "used_default_fallback": false,
+  "best_params": {
+    "n_estimators": 650,
+    "num_leaves": 187,
+    "learning_rate": 0.07768811685516967,
+    "colsample_bytree": 0.7724415914984484
+  },
+  "threshold_study_on_val": {
+    "val_optimal": {
+      "threshold": 0.45,
+      "threshold_bps": 4500,
+      "mcc": 0.8473,
+      "f1": 0.9685,
+      "precision": 0.9685,
+      "recall": 0.9685
+    },
+    "val_at_0_50": {
+      "threshold": 0.5,
+      "threshold_bps": 5000,
+      "mcc": 0.8473,
+      "f1": 0.9685,
+      "precision": 0.9685,
+      "recall": 0.9685
+    },
+    "val_at_0_70": {
+      "threshold": 0.7,
+      "threshold_bps": 7000,
+      "mcc": 0.8473,
+      "f1": 0.9685,
+      "precision": 0.9685,
+      "recall": 0.9685
+    }
+  },
+  "tuning_time_s": 20.96
+}

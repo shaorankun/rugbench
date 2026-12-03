@@ -354,7 +354,7 @@ def main():
          "1.1, 1.2 (Step 2), 2.1 (H2), T1-02"),
         ("2",
          "[High] Confirm exact feature count and meaning of W1, Q1–Q4 in TM-RugPull (D1) from author source code.",
-         "Downloaded dataset.xlsx from mohamadpishdar/RugPull-Defender (commit 6e94a453) and verified data/README.md. Confirmed 1,000 rows x 27 raw columns (1 label, 8 ID/leakage cols incl. project end date, 18 raw features -> 33 cleaned numeric features). Q1–Q4 are MaxPrice (Quarter 1..4). No column is named W1 in dataset.xlsx (W1/W2/W3 are modality names in the author's Rug-Pull Defender paper; the sheet contains 6 Google-result columns for title, website, and X profile at day 1 and duration/2).",
+         "Downloaded dataset.xlsx from mohamadpishdar/RugPull_Defender (commit 6e94a453) and verified data/README.md. Confirmed 1,000 rows x 27 raw columns (1 label, 8 ID/leakage cols incl. project end date, 18 raw features -> 33 cleaned numeric features). Q1–Q4 are MaxPrice (Quarter 1..4). No column is named W1 in dataset.xlsx (W1/W2/W3 are modality names in the author's Rug-Pull Defender paper; the sheet contains 6 Google-result columns for title, website, and X profile at day 1 and duration/2).",
          "1.2 (Steps 1–2)"),
         ("3",
          "[Medium] Select the 7,000 registry alert threshold on the validation set (with precision/recall); discuss compromised/erroneous reporter risks and score TTL.",
@@ -364,7 +364,7 @@ def main():
 
     set_paragraph_text(
         P[21],
-        "1) D1 source URL & schema verified: Corrected repo URL to mohamadpishdar/RugPull-Defender (commit 6e94a453); verified 8 blockchains and 27 raw columns -> 33 cleaned numeric features.\n"
+        "1) D1 source URL & schema verified: Corrected repo URL to mohamadpishdar/RugPull_Defender (commit 6e94a453); verified 8 blockchains and 27 raw columns -> 33 cleaned numeric features.\n"
         "2) I2 switched to registered fallback on D2: Confirmed SolRPDS has no event-level logs; I2 now compares 5 original aggregate features against 6 removal-free features (excluding all REMOVED/RATIO/LAST_* columns) and drops 4 trailing UTF-8 BOM rows to recover exactly 63,520 unique pools.\n"
         "3) RugRiskRegistry.vy updated with 7-day score TTL: Added score_ttl, set_score_ttl(), and is_score_fresh() so stale scores automatically stop blocking GuardedPool swaps.\n"
         "4) Local EVM testing tool: Added Vyper 0.4.3 + Titanoboa for fast deterministic EVM gas profiling and property testing alongside Ape/Anvil and Sepolia testnet.",
@@ -392,7 +392,7 @@ def main():
     set_paragraph_text(P[31], "Step 1 · Data collection & integrity hashing", clear_placeholder=True, bold=True, color_rgb=NAVY_RGB)
     fill_kv_table(T[9], [
         "Acquire D1, D2, and D3 from authoritative public repositories with cryptographic provenance (commit/revision SHA and SHA-256 digests) so all experiments are 100% reproducible.",
-        "D1: GitHub mohamadpishdar/RugPull-Defender (data/dataset.xlsx, commit 6e94a453). D2: Hugging Face DeFiLab/SolRPDS (dataset/CSV/{2021,2022,2023,Jan_2024-Nov_2024}.csv, 33.56 MB). D3: Figshare e6e7cce0b6574770e7ce (Dataset.zip, 10.71 MB, manual browser download due to WAF HTTP 202).",
+        "D1: GitHub mohamadpishdar/RugPull_Defender (data/dataset.xlsx, commit 6e94a453). D2: Hugging Face DeFiLab/SolRPDS (dataset/CSV/{2021,2022,2023,Jan_2024-Nov_2024}.csv, 33.56 MB). D3: Figshare e6e7cce0b6574770e7ce (Dataset.zip, 10.71 MB, manual browser download due to WAF HTTP 202).",
         "1. Query GitHub / Hugging Face API for latest commit/revision SHA.\n2. Stream each file in 64 KB chunks; compute incremental hashlib.sha256().\n3. For D3, open Dataset.zip via zipfile.ZipFile and verify Rug-Bytecode.zip & Normal-Bytecode.zip.\n4. Save manifest.json per dataset with URL, revision SHA, byte size, and SHA-256 digest.",
         "chunk_size = 65,536 bytes; HTTP timeout = 120 s (prevents truncated CSV downloads).",
         "Python 3.13.7 (urllib.request, hashlib, zipfile, json).",
@@ -924,7 +924,7 @@ def main():
         "[5] D. Sun, W. Ma, L. Nie, and Y. Liu, “SoK: A taxonomic analysis of DeFi rug pulls – Types, dataset, and tool assessment,” in Proc. ACM SIGSOFT ISSTA, 2025, doi: 10.1145/3728900.",
         "[6] J. Xu, K. Paruch, S. Cousaert, and Y. Feng, “SoK: Decentralized exchanges (DEX) with automated market maker (AMM) protocols,” ACM Comput. Surv., vol. 55, no. 11, Art. 238, 2023, doi: 10.1145/3570639.",
         "[7] DeFiLab, “SolRPDS dataset,” Hugging Face. [Online]. Available: https://huggingface.co/datasets/DeFiLab/SolRPDS",
-        "[8] M. Pishdar et al., “RugPull-Defender – TM-RugPull dataset,” GitHub (commit 6e94a453). [Online]. Available: https://github.com/mohamadpishdar/RugPull-Defender",
+        "[8] M. Pishdar et al., “RugPull_Defender – TM-RugPull dataset,” GitHub (commit 6e94a453). [Online]. Available: https://github.com/mohamadpishdar/RugPull_Defender",
         "[9] H. Adams, N. Zinsmeister, and D. Robinson, “Uniswap v2 Core,” Uniswap whitepaper, Mar. 2020. [Online]. Available: https://uniswap.org/whitepaper.pdf",
         "[10] T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, “Optuna: A next-generation hyperparameter optimization framework,” in Proc. ACM SIGKDD, 2019, pp. 2623–2631, doi: 10.1145/3292500.3330701.",
         "[11] N. Hollmann et al., “Accurate predictions on small data with a tabular foundation model,” Nature, vol. 637, pp. 319–326, 2025, doi: 10.1038/s41586-024-08328-6.",

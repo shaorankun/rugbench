@@ -31,7 +31,7 @@
 | Mức ưu tiên | Nhận xét của thầy | Trạng thái & Cách xử lý |
 | :---: | :--- | :--- |
 | **Cao** | Xác nhận bản phát hành SolRPDS (D2) có dữ liệu event-level cho cải tiến I2 không. | **Đã xác nhận 100% KHÔNG có event-level** (Hugging Face chỉ có 4 file CSV/JSON tổng hợp theo năm 2021–2024). → **Chuyển sang phương án dự phòng cho I2:** so sánh bản đủ cột gốc vs. bản bỏ các cột rút thanh khoản & `LAST_*`. |
-| **Cao** | Xác nhận số cột đặc trưng và ý nghĩa `W1`, `Q1–Q4` trong D1. | **Đã xác nhận từ `dataset.xlsx` & `README.md` của `RugPull-Defender`:** 1.000 dòng × 27 cột (1 nhãn, 8 cột định danh/lộ đề gồm `project end date`, 18 cột đặc trưng). `Q1–Q4` = `MaxPrice (Quarter 1..4)`. Không có cột `W1` trong bảng (chỉ có cặp cột Google website `first day` & `duration/2`; còn `W1/W2/W3` là tên 3 nhánh mô hình của bài *Rug-Pull Defender*). |
+| **Cao** | Xác nhận số cột đặc trưng và ý nghĩa `W1`, `Q1–Q4` trong D1. | **Đã xác nhận từ `dataset.xlsx` & `README.md` của `RugPull_Defender`:** 1.000 dòng × 27 cột (1 nhãn, 8 cột định danh/lộ đề gồm `project end date`, 18 cột đặc trưng). `Q1–Q4` = `MaxPrice (Quarter 1..4)`. Không có cột `W1` trong bảng (chỉ có cặp cột Google website `first day` & `duration/2`; còn `W1/W2/W3` là tên 3 nhánh mô hình của bài *Rug-Pull Defender*). |
 | **Trung bình** | Chọn ngưỡng cảnh báo `7.000` từ tập validation; thảo luận rủi ro reporter ghi sai / lộ khóa; cân nhắc thời hạn hiệu lực (TTL) điểm rủi ro. | **Đã xử lý trong Báo cáo Tuần 4 & Code Vyper:** đo thử chọn ngưỡng trên tập validation D1 (ghi rõ Precision/Recall); bổ sung `score_ttl = 7 ngày` (`604.800s`) và `is_score_fresh()` vào `RugRiskRegistry.vy`; đưa kịch bản *lộ khóa/reporter ghi sai* (`T4-05`) & *hết hạn TTL* (`T4-06`) vào Test Plan. |
 
 ---
@@ -44,7 +44,7 @@
   - Hoàn thành Proposal v2 và Báo cáo Tuần 3.
   - Khởi tạo cấu trúc thư mục chuẩn và push lên GitHub.
 - [x] **Bước 2: Tải đủ 3 bộ dữ liệu gốc về máy + lưu mã băm SHA-256**
-  - **D1:** `data/raw/d1_tm_rugpull/dataset.xlsx` + `manifest.json` (script: `src/data/download_d1.py`, repo `mohamadpishdar/RugPull-Defender`).
+  - **D1:** `data/raw/d1_tm_rugpull/dataset.xlsx` + `manifest.json` (script: `src/data/download_d1.py`, repo `mohamadpishdar/RugPull_Defender`).
   - **D2:** `data/raw/d2_solrpds/{2021,2022,2023,Jan_2024-Nov_2024}.csv` + `manifest.json` (script: `src/data/download_d2.py`).
   - **D3:** `data/raw/d3_rphunter/Dataset.zip` + `manifest.json` (script kiểm tra: `src/data/verify_d3.py`).
 - [x] **Bước 2.5 (Ưu tiên nộp tuần này): Hoàn thành Báo cáo Tuần 4 (`Detailed Method & Test Plan`)**

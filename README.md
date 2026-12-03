@@ -37,7 +37,7 @@ PJ/
 
 | Dataset | Nguồn chính thức | Đặt vào thư mục |
 | :--- | :--- | :--- |
-| **D1 – TM-RugPull** | https://github.com/mohamadpishdar/RugPullDefender (`src/DataSet/dataset.xlsx`) | `data/raw/d1_tm_rugpull/` |
+| **D1 – TM-RugPull** | https://github.com/mohamadpishdar/RugPull_Defender (`data/dataset.xlsx`) | `data/raw/d1_tm_rugpull/` |
 | **D2 – SolRPDS** | https://huggingface.co/datasets/DeFiLab/SolRPDS | `data/raw/d2_solrpds/` |
 | **D3 – RPHunter** | https://figshare.com/s/e6e7cce0b6574770e7ce (`Dataset.zip` / bytecode & incidents) | `data/raw/d3_rphunter/` |
 

@@ -1,10 +1,10 @@
-"""Download D1 (TM-RugPull) from mohamadpishdar/RugPull-Defender and inspect metadata."""
+"""Download D1 (TM-RugPull) from mohamadpishdar/RugPull_Defender and inspect metadata."""
 import hashlib
 import json
 import os
 import urllib.request
 
-REPO = "mohamadpishdar/RugPull-Defender"
+REPO = "mohamadpishdar/RugPull_Defender"
 OUT_DIR = os.path.join("data", "raw", "d1_tm_rugpull")
 HEADERS = {"User-Agent": "RugBench-Downloader"}
 
