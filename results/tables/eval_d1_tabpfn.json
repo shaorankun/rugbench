@@ -1,0 +1,72 @@
+{
+  "dataset": "D1_TM_RugPull",
+  "method": "tabpfn",
+  "device": "cuda",
+  "threshold_study_on_val": {
+    "val_optimal": {
+      "threshold": 0.47,
+      "threshold_bps": 4700,
+      "mcc": 0.9226,
+      "f1": 0.9844,
+      "precision": 0.9767,
+      "recall": 0.9921
+    },
+    "val_at_0_50": {
+      "threshold": 0.5,
+      "threshold_bps": 5000,
+      "mcc": 0.9226,
+      "f1": 0.9844,
+      "precision": 0.9767,
+      "recall": 0.9921
+    },
+    "val_at_0_70": {
+      "threshold": 0.7,
+      "threshold_bps": 7000,
+      "mcc": 0.8351,
+      "f1": 0.9641,
+      "precision": 0.9758,
+      "recall": 0.9528
+    }
+  },
+  "at_0_50": {
+    "mcc_mean": 0.8276,
+    "mcc_std": 0.0062,
+    "f1_mean": 0.9581,
+    "f1_std": 0.0014,
+    "pr_auc_mean": 0.9932,
+    "pr_auc_std": 0.0004,
+    "roc_auc_mean": 0.9814,
+    "roc_auc_std": 0.0008,
+    "precision_mean": 0.9349,
+    "precision_std": 0.0048,
+    "recall_mean": 0.9826,
+    "recall_std": 0.0037,
+    "time_s_mean": 1.105,
+    "time_s_std": 0.0239,
+    "mcc_95ci": [
+      0.7437,
+      0.9227
+    ]
+  },
+  "at_val_opt_thr": {
+    "val_opt_threshold": 0.47,
+    "mcc_mean": 0.8276,
+    "mcc_std": 0.0062,
+    "f1_mean": 0.9582,
+    "f1_std": 0.0014,
+    "pr_auc_mean": 0.9932,
+    "pr_auc_std": 0.0004,
+    "roc_auc_mean": 0.9814,
+    "roc_auc_std": 0.0008,
+    "precision_mean": 0.9327,
+    "precision_std": 0.0031,
+    "recall_mean": 0.9852,
+    "recall_std": 0.003
+  },
+  "chain_robustness_t7": {
+    "eth_n": 120,
+    "eth_mcc_mean": 0.8599,
+    "bsc_n": 69,
+    "bsc_mcc_mean": 0.8337
+  }
+}

@@ -11,6 +11,7 @@ env/
 # Environment & secrets (never commit reporter private keys)
 .env
 .env.*
+!.env.example
 
 # Large interim data & trained model binaries
 data/interim/*
