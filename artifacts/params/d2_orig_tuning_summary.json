@@ -1,0 +1,175 @@
+{
+  "lr": {
+    "task": "d2_orig",
+    "method": "lr",
+    "n_trials": 50,
+    "seed": 0,
+    "default_val_mcc": 0.3518,
+    "tuned_val_mcc": 0.3594,
+    "delta_val_mcc": 0.0075,
+    "train_mcc_at_0_50": 0.5609,
+    "used_default_fallback": false,
+    "best_params": {
+      "C": 0.0010078357497554564
+    },
+    "threshold_study_on_val": {
+      "val_optimal": {
+        "threshold": 0.77,
+        "threshold_bps": 7700,
+        "mcc": 0.4302,
+        "f1": 0.5023,
+        "precision": 0.3907,
+        "recall": 0.703
+      },
+      "val_at_0_50": {
+        "threshold": 0.5,
+        "threshold_bps": 5000,
+        "mcc": 0.3594,
+        "f1": 0.4002,
+        "precision": 0.2538,
+        "recall": 0.9449
+      },
+      "val_at_0_70": {
+        "threshold": 0.7,
+        "threshold_bps": 7000,
+        "mcc": 0.4184,
+        "f1": 0.4742,
+        "precision": 0.3323,
+        "recall": 0.8279
+      }
+    },
+    "tuning_time_s": 0.75
+  },
+  "rf": {
+    "task": "d2_orig",
+    "method": "rf",
+    "n_trials": 50,
+    "seed": 0,
+    "default_val_mcc": 0.3952,
+    "tuned_val_mcc": 0.3988,
+    "delta_val_mcc": 0.0036,
+    "train_mcc_at_0_50": 0.9744,
+    "used_default_fallback": false,
+    "best_params": {
+      "n_estimators": 250,
+      "max_depth": 23,
+      "min_samples_leaf": 1
+    },
+    "threshold_study_on_val": {
+      "val_optimal": {
+        "threshold": 0.75,
+        "threshold_bps": 7500,
+        "mcc": 0.4445,
+        "f1": 0.5149,
+        "precision": 0.4052,
+        "recall": 0.706
+      },
+      "val_at_0_50": {
+        "threshold": 0.5,
+        "threshold_bps": 5000,
+        "mcc": 0.3988,
+        "f1": 0.4464,
+        "precision": 0.2986,
+        "recall": 0.884
+      },
+      "val_at_0_70": {
+        "threshold": 0.7,
+        "threshold_bps": 7000,
+        "mcc": 0.4382,
+        "f1": 0.5047,
+        "precision": 0.3815,
+        "recall": 0.7453
+      }
+    },
+    "tuning_time_s": 53.96
+  },
+  "xgb": {
+    "task": "d2_orig",
+    "method": "xgb",
+    "n_trials": 50,
+    "seed": 0,
+    "default_val_mcc": 0.3783,
+    "tuned_val_mcc": 0.4039,
+    "delta_val_mcc": 0.0256,
+    "train_mcc_at_0_50": 0.974,
+    "used_default_fallback": false,
+    "best_params": {
+      "n_estimators": 1000,
+      "learning_rate": 0.0519658042806599,
+      "max_depth": 9,
+      "subsample": 0.8738896781483484,
+      "colsample_bytree": 0.6956155815541528
+    },
+    "threshold_study_on_val": {
+      "val_optimal": {
+        "threshold": 0.88,
+        "threshold_bps": 8800,
+        "mcc": 0.4283,
+        "f1": 0.5054,
+        "precision": 0.4176,
+        "recall": 0.6401
+      },
+      "val_at_0_50": {
+        "threshold": 0.5,
+        "threshold_bps": 5000,
+        "mcc": 0.4039,
+        "f1": 0.4577,
+        "precision": 0.3135,
+        "recall": 0.8476
+      },
+      "val_at_0_70": {
+        "threshold": 0.7,
+        "threshold_bps": 7000,
+        "mcc": 0.4131,
+        "f1": 0.4796,
+        "precision": 0.3497,
+        "recall": 0.763
+      }
+    },
+    "tuning_time_s": 33.08
+  },
+  "lgbm": {
+    "task": "d2_orig",
+    "method": "lgbm",
+    "n_trials": 50,
+    "seed": 0,
+    "default_val_mcc": 0.3798,
+    "tuned_val_mcc": 0.4034,
+    "delta_val_mcc": 0.0236,
+    "train_mcc_at_0_50": 0.995,
+    "used_default_fallback": false,
+    "best_params": {
+      "n_estimators": 650,
+      "num_leaves": 208,
+      "learning_rate": 0.04591726536147916,
+      "colsample_bytree": 0.6463397769969925
+    },
+    "threshold_study_on_val": {
+      "val_optimal": {
+        "threshold": 0.77,
+        "threshold_bps": 7700,
+        "mcc": 0.4164,
+        "f1": 0.4886,
+        "precision": 0.3709,
+        "recall": 0.7158
+      },
+      "val_at_0_50": {
+        "threshold": 0.5,
+        "threshold_bps": 5000,
+        "mcc": 0.4034,
+        "f1": 0.4635,
+        "precision": 0.3244,
+        "recall": 0.8112
+      },
+      "val_at_0_70": {
+        "threshold": 0.7,
+        "threshold_bps": 7000,
+        "mcc": 0.4116,
+        "f1": 0.4813,
+        "precision": 0.3565,
+        "recall": 0.7404
+      }
+    },
+    "tuning_time_s": 77.2
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task": "d2_noleak",
+  "method": "lr",
+  "n_trials": 50,
+  "seed": 0,
+  "default_val_mcc": 0.3412,
+  "tuned_val_mcc": 0.3416,
+  "delta_val_mcc": 0.0004,
+  "train_mcc_at_0_50": 0.5043,
+  "used_default_fallback": false,
+  "best_params": {
+    "C": 0.041537414551104754
+  },
+  "threshold_study_on_val": {
+    "val_optimal": {
+      "threshold": 0.57,
+      "threshold_bps": 5700,
+      "mcc": 0.3523,
+      "f1": 0.4175,
+      "precision": 0.2802,
+      "recall": 0.8191
+    },
+    "val_at_0_50": {
+      "threshold": 0.5,
+      "threshold_bps": 5000,
+      "mcc": 0.3416,
+      "f1": 0.4022,
+      "precision": 0.2627,
+      "recall": 0.8574
+    },
+    "val_at_0_70": {
+      "threshold": 0.7,
+      "threshold_bps": 7000,
+      "mcc": 0.3273,
+      "f1": 0.417,
+      "precision": 0.3054,
+      "recall": 0.6568
+    }
+  },
+  "tuning_time_s": 0.77
+}
