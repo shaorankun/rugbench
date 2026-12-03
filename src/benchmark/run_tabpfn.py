@@ -10,8 +10,9 @@ CÙNG bộ chia tập artifacts/splits/*.json với 4 mô hình CPU (lr, rf, xgb
 - --dataset d2 : Đánh giá cấu hình công bằng 10.000 dòng (fair_10k_by_seed)
                  trên features_d2_noleak.csv (dự đoán theo từng chunk để chống
                  tràn VRAM trên 95.432 dòng test 2024 + unseen_mint/non_quote).
-- --dataset d3 : Đánh giá 5 folds x 5 seeds (25 lượt) trên 4 kịch bản
-                 (all, era_only, no_era, same_era_bzzr0) và tính chỉ số SDI.
+- --dataset d3 : Đánh giá 5 folds x 5 seeds (25 lượt) trên 5 kịch bản
+                 (all, era_only, no_era, same_era_bzzr0, sensitivity_no_conflict)
+                 và tính chỉ số SDI.
 
 ĐẦU RA (results/tables/):
   - D1: preds_d1_tabpfn.csv, eval_d1_tabpfn.json
@@ -55,6 +56,7 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.impute import SimpleImputer
+from sklearn.model_selection import StratifiedGroupKFold
 from tabpfn import TabPFNClassifier
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -259,7 +261,7 @@ def run_d2(seeds: list, n_boot: int, device: str, chunk_size: int):
 
 
 # =============================================================================
-# D3: RPHunter Bytecode (5 folds x 5 seeds across 4 settings + SDI)
+# D3: RPHunter Bytecode (5 folds x 5 seeds across 5 settings + SDI)
 # =============================================================================
 def run_d3(seeds: list, device: str, chunk_size: int):
     print("\n================ TabPFN · D3 (RPHunter 5x5 CV & SDI) ================")
@@ -273,11 +275,24 @@ def run_d3(seeds: list, device: str, chunk_size: int):
     f_era = grp["era"]
     f_no_era = grp["size"] + grp["selector"] + grp["opcode"]
 
+    # T2-02 sensitivity: rebuild 5x5 folds excluding all 391 conflict-group tokens.
+    sens_idx = np.array(sp["sensitivity_no_conflict_idx"])
+    y_sens = df.loc[sens_idx, "label"].to_numpy()
+    g_sens = df.loc[sens_idx, "dup_group"].to_numpy()
+    sens_folds_by_seed = {}
+    for s in seeds:
+        sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=s)
+        sens_folds_by_seed[str(s)] = [
+            {"fold": fi, "train_idx": sens_idx[tr].tolist(), "test_idx": sens_idx[te].tolist()}
+            for fi, (tr, te) in enumerate(sgkf.split(sens_idx, y_sens, g_sens))
+        ]
+
     settings = [
         ("all", f_all, sp["cv_folds_by_seed"]),
         ("era_only", f_era, sp["cv_folds_by_seed"]),
         ("no_era", f_no_era, sp["cv_folds_by_seed"]),
         ("same_era_bzzr0", f_no_era, sp["same_era_bzzr0_folds_by_seed"]),
+        ("sensitivity_no_conflict", f_all, sens_folds_by_seed),
     ]
 
     fold_rows = []
