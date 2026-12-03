@@ -1,0 +1,43 @@
+{
+  "task": "d3_all",
+  "method": "rf",
+  "n_trials": 50,
+  "seed": 0,
+  "default_val_mcc": 0.9508,
+  "tuned_val_mcc": 0.9532,
+  "delta_val_mcc": 0.0024,
+  "train_mcc_at_0_50": 1.0,
+  "used_default_fallback": false,
+  "best_params": {
+    "n_estimators": 450,
+    "max_depth": 27,
+    "min_samples_leaf": 1
+  },
+  "threshold_study_on_val": {
+    "val_optimal": {
+      "threshold": 0.48,
+      "threshold_bps": 4800,
+      "mcc": 0.953,
+      "f1": 0.9648,
+      "precision": 0.996,
+      "recall": 0.9355
+    },
+    "val_at_0_50": {
+      "threshold": 0.5,
+      "threshold_bps": 5000,
+      "mcc": 0.953,
+      "f1": 0.9648,
+      "precision": 0.996,
+      "recall": 0.9355
+    },
+    "val_at_0_70": {
+      "threshold": 0.7,
+      "threshold_bps": 7000,
+      "mcc": 0.9452,
+      "f1": 0.9587,
+      "precision": 0.9959,
+      "recall": 0.9241
+    }
+  },
+  "tuning_time_s": 118.78
+}
