@@ -41,8 +41,8 @@
     "precision_std": 0.0048,
     "recall_mean": 0.9826,
     "recall_std": 0.0037,
-    "time_s_mean": 1.105,
-    "time_s_std": 0.0239,
+    "time_s_mean": 1.5432,
+    "time_s_std": 0.025,
     "mcc_95ci": [
       0.7437,
       0.9227
