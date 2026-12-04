@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-12-04T15:27:54.754768+00:00",
+  "python": {
+    "version": "3.13.7",
+    "executable": "C:\\Users\\Administrator\\Documents\\GitHub\\rugbench\\.venv\\Scripts\\python.exe",
+    "implementation": "CPython"
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.19045",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+  },
+  "cpu_count": 24,
+  "git": {
+    "commit": "54f58112653fe25101b306f2331baabea8d73c91",
+    "branch": "main",
+    "dirty": true
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "scipy": "1.18.1",
+    "tabpfn": "10.3.0",
+    "torch": "2.15.0+cu132",
+    "pydantic": "2.14.4",
+    "pydantic-settings": "2.16.4",
+    "huggingface_hub": "2.5.0",
+    "transformers": null
+  },
+  "gpu": [
+    {
+      "name": "NVIDIA GeForce RTX 2080 SUPER",
+      "memory_total": "8192 MiB",
+      "driver_version": "595.79"
+    }
+  ],
+  "run": {
+    "note": "ran by Khoa"
+  }
+}
