@@ -1,0 +1,39 @@
+# =============================================================================
+# RugBench — canonical environment lock
+# Captured from the machine that produced the D1 final results
+# (Python 3.14.7, Windows 11, NVIDIA RTX 3060 Ti, torch cu128).
+# Install with:
+#   python -m pip install -r requirements.lock
+# This lock pins the exact versions used by the pipeline. TabPFN weights are
+# downloaded separately on first use (see .env.example for TABPFN_TOKEN).
+# =============================================================================
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# --- Core pipeline (tune + train/eval) ---
+joblib==1.6.0
+lightgbm==4.7.0
+numpy==2.5.3
+optuna==5.1.0
+pandas==3.1.1
+PyYAML==6.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+xgboost==3.4.1
+
+# --- TabPFN (5th model) and its runtime deps ---
+tabpfn==10.3.0
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+torchvision==0.26.0+cu128
+einops==0.8.2
+huggingface_hub==1.33.0
+safetensors==0.8.0
+tokenizers==0.23.2
+transformers==5.17.0
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-dotenv==1.2.3
+
+# --- Reporting utilities (Week 4 docx/figures) ---
+matplotlib==3.11.2

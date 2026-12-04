@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-12-04T08:40:54.708967+00:00",
+  "python": {
+    "version": "3.14.7",
+    "executable": "C:\\Users\\PC\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "implementation": "CPython"
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.19045",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel"
+  },
+  "cpu_count": 12,
+  "git": {
+    "commit": "65c22c7be63be2ad6966e772cbc6346a16414f98",
+    "branch": "main",
+    "dirty": true
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "scipy": "1.18.1",
+    "tabpfn": "10.3.0",
+    "torch": "2.11.0+cu128",
+    "pydantic": "2.13.4",
+    "pydantic-settings": "2.15.0",
+    "huggingface_hub": "1.33.0",
+    "transformers": "5.17.0"
+  },
+  "gpu": [
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "memory_total": "8192 MiB",
+      "driver_version": "610.88"
+    }
+  ],
+  "run": {
+    "note": "Retroactive capture of the D1 environment; D1 final CPU+TabPFN results were produced at commit 65c22c7 on this machine. M2 params frozen from tuning."
+  }
+}

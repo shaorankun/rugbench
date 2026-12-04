@@ -62,6 +62,7 @@ from tabpfn import TabPFNClassifier
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tune_models import find_best_threshold, load_config
 from train_eval import bootstrap_mcc_ci, compute_metrics, summarize_runs
+from env_info import save_env
 
 warnings.filterwarnings("ignore")
 
@@ -358,6 +359,16 @@ def main():
 
     targets = ["d1", "d2", "d3"] if args.dataset == "all" else [args.dataset]
     for ds in targets:
+        save_env(
+            f"tabpfn_{ds}",
+            extra={
+                "stage": "tabpfn",
+                "dataset": ds,
+                "device": device,
+                "chunk_size": args.chunk_size,
+                "seeds": seeds,
+            },
+        )
         if ds == "d1":
             run_d1(seeds, n_boot, device, args.chunk_size)
         elif ds == "d2":

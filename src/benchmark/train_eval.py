@@ -55,6 +55,7 @@ from sklearn.pipeline import Pipeline
 # Import shared helpers from tune_models.py in the same folder
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tune_models import TUNABLE_METHODS, build_pipeline, load_config
+from env_info import save_env
 
 warnings.filterwarnings("ignore")
 
@@ -510,6 +511,7 @@ def main():
 
     targets = ["d1", "d2", "d3"] if args.dataset == "all" else [args.dataset]
     for ds in targets:
+        save_env(f"train_eval_{ds}", extra={"stage": "train_eval", "dataset": ds, "seeds": seeds})
         if ds == "d1":
             eval_d1(seeds, n_boot)
         elif ds == "d2":

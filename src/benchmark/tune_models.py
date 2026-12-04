@@ -43,6 +43,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
+from env_info import save_env
 
 warnings.filterwarnings("ignore")
 optuna.logging.set_verbosity(optuna.logging.WARNING)
@@ -321,6 +322,7 @@ def tune_d3_inner_cv(X, y, groups, n_trials: int, seed: int = 0) -> dict:
 
 def run_dataset(ds: str, n_trials: int) -> None:
     os.makedirs(PARAMS_DIR, exist_ok=True)
+    save_env(f"tune_{ds}", extra={"stage": "tune", "dataset": ds, "n_trials": n_trials})
 
     if ds == "d1":
         df = pd.read_csv(os.path.join("data", "processed", "features_d1.csv"))
