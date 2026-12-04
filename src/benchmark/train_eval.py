@@ -343,6 +343,7 @@ def eval_d2(seeds: list, n_boot: int):
     for method in TUNABLE_METHODS:
         params = load_tuned_params("d2_noleak", method)["best_params"]
         runs_10k = []
+        seed_probs = []
         for s in seeds:
             sub_idx = sp["fair_10k_by_seed"][str(s)]
             X_sub = df_nl.loc[sub_idx, f_nl].to_numpy()
@@ -352,11 +353,21 @@ def eval_d2(seeds: list, n_boot: int):
             pipe = build_pipeline(method, params, seed=s, pos_weight=pw)
             pipe.fit(X_sub, y_sub)
             probs = pipe.predict_proba(X_te_nl)[:, 1]
+            seed_probs.append(probs)
             m10 = compute_metrics(y_te_nl, probs)
             m10["time_s"] = time.perf_counter() - t0
             runs_10k.append(m10)
         sum10 = summarize_runs(runs_10k)
         summary["fair_10k_noleak"][method] = sum10
+
+        mean_probs = np.mean(seed_probs, axis=0)
+        pd.DataFrame({
+            "row_id": df_nl.loc[te_idx, "row_id"].to_numpy(),
+            "y_true": y_te_nl,
+            "p_rug_mean": mean_probs,
+            **{f"p_seed_{s}": sp_arr for s, sp_arr in zip(seeds, seed_probs)},
+        }).to_csv(os.path.join(TABLES_DIR, f"preds_d2_noleak_fair10k_{method}.csv"), index=False)
+
         rows_csv.append({"dataset": "D2_SolRPDS", "setting": "d2_noleak_fair10k", "method": method, **sum10})
         print(f"  [Fair10k {method:4s}] MCC={sum10['mcc_mean']:.4f}±{sum10['mcc_std']:.4f} | F1={sum10['f1_mean']:.4f}")
 

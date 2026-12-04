@@ -1,8 +1,8 @@
 {
   "dataset": "D1_TM_RugPull",
   "best_method": "rf",
-  "test_mcc_mean": 0.8275,
+  "test_mcc_mean": 0.8523,
   "model_path": "artifacts/models/d1_best_model.pkl",
-  "model_id_sha256": "41eae82ce00015e7c91902ddc9af47743b3a100944341dd14fd7050879625547",
+  "model_id_sha256": "df41391772880cb6a7f9ca076e263bbe4493dfd873aebf6a332e192717d93e43",
   "val_threshold_bps": 5000
 }
