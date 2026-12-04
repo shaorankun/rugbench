@@ -6,4 +6,9 @@ pandas
 PyYAML
 scikit-learn
 xgboost
+tabpfn
+
+
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
 

@@ -1,0 +1,54 @@
+{
+  "dataset": "D2_SolRPDS",
+  "setting": "d2_noleak_fair10k",
+  "method": "tabpfn",
+  "device": "cuda",
+  "fair_10k_noleak": {
+    "mcc_mean": 0.4279,
+    "mcc_std": 0.0124,
+    "f1_mean": 0.5529,
+    "f1_std": 0.0095,
+    "pr_auc_mean": 0.5432,
+    "pr_auc_std": 0.0168,
+    "roc_auc_mean": 0.841,
+    "roc_auc_std": 0.0048,
+    "precision_mean": 0.449,
+    "precision_std": 0.0189,
+    "recall_mean": 0.721,
+    "recall_std": 0.0167,
+    "time_s_mean": 433.3787,
+    "time_s_std": 3.2551,
+    "mcc_95ci": [
+      0.4236,
+      0.4357
+    ]
+  },
+  "unseen_mint": {
+    "mcc_mean": 0.2914,
+    "mcc_std": 0.0227,
+    "f1_mean": 0.5711,
+    "f1_std": 0.0093,
+    "pr_auc_mean": 0.5737,
+    "pr_auc_std": 0.0173,
+    "roc_auc_mean": 0.7203,
+    "roc_auc_std": 0.0095,
+    "precision_mean": 0.4708,
+    "precision_std": 0.0193,
+    "recall_mean": 0.7271,
+    "recall_std": 0.0167
+  },
+  "non_quote": {
+    "mcc_mean": 0.3062,
+    "mcc_std": 0.0203,
+    "f1_mean": 0.5546,
+    "f1_std": 0.0094,
+    "pr_auc_mean": 0.5473,
+    "pr_auc_std": 0.0168,
+    "roc_auc_mean": 0.7327,
+    "roc_auc_std": 0.0087,
+    "precision_mean": 0.4512,
+    "precision_std": 0.0188,
+    "recall_mean": 0.721,
+    "recall_std": 0.0167
+  }
+}
