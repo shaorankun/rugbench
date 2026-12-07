@@ -1,0 +1,167 @@
+{
+  "dataset": "D1_TM_RugPull",
+  "d1_untuned_temporal": {
+    "lr": {
+      "mcc_mean": 0.6888,
+      "mcc_std": 0.0,
+      "f1_mean": 0.9241,
+      "f1_std": 0.0,
+      "pr_auc_mean": 0.9734,
+      "pr_auc_std": 0.0,
+      "roc_auc_mean": 0.931,
+      "roc_auc_std": 0.0,
+      "precision_mean": 0.9091,
+      "precision_std": 0.0,
+      "recall_mean": 0.9396,
+      "recall_std": 0.0,
+      "time_s_mean": 0.0551,
+      "time_s_std": 0.0995,
+      "mcc_95ci": [
+        0.563,
+        0.802
+      ]
+    },
+    "rf": {
+      "mcc_mean": 0.8331,
+      "mcc_std": 0.0075,
+      "f1_mean": 0.9594,
+      "f1_std": 0.0016,
+      "pr_auc_mean": 0.9793,
+      "pr_auc_std": 0.0017,
+      "roc_auc_mean": 0.9555,
+      "roc_auc_std": 0.001,
+      "precision_mean": 0.9362,
+      "precision_std": 0.0058,
+      "recall_mean": 0.9839,
+      "recall_std": 0.0037,
+      "time_s_mean": 0.2939,
+      "time_s_std": 0.0103,
+      "mcc_95ci": [
+        0.7562,
+        0.9267
+      ]
+    },
+    "xgb": {
+      "mcc_mean": 0.785,
+      "mcc_std": 0.0,
+      "f1_mean": 0.947,
+      "f1_std": 0.0,
+      "pr_auc_mean": 0.9776,
+      "pr_auc_std": 0.0,
+      "roc_auc_mean": 0.9467,
+      "roc_auc_std": 0.0,
+      "precision_mean": 0.9346,
+      "precision_std": 0.0,
+      "recall_mean": 0.9597,
+      "recall_std": 0.0,
+      "time_s_mean": 0.1775,
+      "time_s_std": 0.0912,
+      "mcc_95ci": [
+        0.6719,
+        0.8751
+      ]
+    },
+    "lgbm": {
+      "mcc_mean": 0.797,
+      "mcc_std": 0.0,
+      "f1_mean": 0.9508,
+      "f1_std": 0.0,
+      "pr_auc_mean": 0.981,
+      "pr_auc_std": 0.0,
+      "roc_auc_mean": 0.9516,
+      "roc_auc_std": 0.0,
+      "precision_mean": 0.9295,
+      "precision_std": 0.0,
+      "recall_mean": 0.9732,
+      "recall_std": 0.0,
+      "time_s_mean": 0.2113,
+      "time_s_std": 0.1674,
+      "mcc_95ci": [
+        0.6871,
+        0.885
+      ]
+    }
+  },
+  "d1_untuned_random_80_20": {
+    "lr": {
+      "mcc_mean": 0.692,
+      "mcc_std": 0.0277,
+      "f1_mean": 0.8703,
+      "f1_std": 0.0133,
+      "pr_auc_mean": 0.9543,
+      "pr_auc_std": 0.0072,
+      "roc_auc_mean": 0.9293,
+      "roc_auc_std": 0.0103,
+      "precision_mean": 0.8974,
+      "precision_std": 0.0108,
+      "recall_mean": 0.845,
+      "recall_std": 0.0217,
+      "time_s_mean": 0.0097,
+      "time_s_std": 0.0009
+    },
+    "rf": {
+      "mcc_mean": 0.772,
+      "mcc_std": 0.0342,
+      "f1_mean": 0.9057,
+      "f1_std": 0.0138,
+      "pr_auc_mean": 0.9705,
+      "pr_auc_std": 0.012,
+      "roc_auc_mean": 0.9572,
+      "roc_auc_std": 0.011,
+      "precision_mean": 0.9239,
+      "precision_std": 0.0176,
+      "recall_mean": 0.8883,
+      "recall_std": 0.0173,
+      "time_s_mean": 0.3102,
+      "time_s_std": 0.0232
+    },
+    "xgb": {
+      "mcc_mean": 0.7934,
+      "mcc_std": 0.0261,
+      "f1_mean": 0.9157,
+      "f1_std": 0.0109,
+      "pr_auc_mean": 0.9731,
+      "pr_auc_std": 0.0073,
+      "roc_auc_mean": 0.9602,
+      "roc_auc_std": 0.0076,
+      "precision_mean": 0.9267,
+      "precision_std": 0.0121,
+      "recall_mean": 0.905,
+      "recall_std": 0.0151,
+      "time_s_mean": 0.1213,
+      "time_s_std": 0.0107
+    },
+    "lgbm": {
+      "mcc_mean": 0.7853,
+      "mcc_std": 0.017,
+      "f1_mean": 0.9123,
+      "f1_std": 0.0057,
+      "pr_auc_mean": 0.9752,
+      "pr_auc_std": 0.0054,
+      "roc_auc_mean": 0.9622,
+      "roc_auc_std": 0.006,
+      "precision_mean": 0.9236,
+      "precision_std": 0.0178,
+      "recall_mean": 0.9017,
+      "recall_std": 0.0137,
+      "time_s_mean": 0.1131,
+      "time_s_std": 0.0118
+    },
+    "tabpfn": {
+      "mcc_mean": 0.8408,
+      "mcc_std": 0.0335,
+      "f1_mean": 0.9353,
+      "f1_std": 0.014,
+      "pr_auc_mean": 0.9848,
+      "pr_auc_std": 0.0096,
+      "roc_auc_mean": 0.9778,
+      "roc_auc_std": 0.0096,
+      "precision_mean": 0.9428,
+      "precision_std": 0.0179,
+      "recall_mean": 0.9283,
+      "recall_std": 0.0217,
+      "time_s_mean": 1.7994,
+      "time_s_std": 0.9784
+    }
+  }
+}
