@@ -1,0 +1,18 @@
+scenario_id: T2-02
+hypothesis: H3
+frozen_at: M2 (commit 569e7cd)
+dataset:
+  name: D3_RPHunter_Bytecode
+  path_clean: data/processed/d3_features_clean.csv
+  n_clean: 2311
+  n_no_conflict: 1929
+split:
+  file: artifacts/splits/d3_splits.json
+  type: stratified_group_kfold_5x5
+  nb_ratio: 0.25
+settings: [all, sensitivity_no_conflict]
+methods: [lr, rf, xgb, lgbm, tabpfn]
+seeds: [0, 1, 2, 3, 4]
+metrics: [f1, mcc, pr_auc, roc_auc]
+primary_metric: f1
+

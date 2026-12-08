@@ -1,0 +1,7 @@
+Error Type,row_id,start_date,Chain,y_true,RF p_rug,TabPFN p_rug,n_tx,token_conc,has_web/X,maxP Q1->Q4
+False Positive (Benign flagged),667,2024-09-30,ETH,0,0.9827,0.9902,1747,1197.0,1/1,0.00018->0.00013
+False Positive (Benign flagged),712,2023-12-01,ETH,0,0.8808,0.7813,386,22.0,1/1,0.279->0.0123
+False Positive (Benign flagged),738,2023-12-13,ETH,0,0.8497,0.6325,960,76.0,1/1,0.00115->0.00059
+False Negative (Rug missed),291,2023-11-08,ETH,1,0.2968,0.0732,19224,5181.0,1/1,2.5e-05->1.82e-06
+False Negative (Rug missed),402,2024-04-26,ETH,1,0.4607,0.762,22397,1787.0,1/1,0.0241->0.00212
+False Negative (Rug missed),437,2023-09-21,BSC,1,0.4994,0.9391,29586,5280.0,1/1,0.0359->0.0145

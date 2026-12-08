@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Execution status of all 15 pre-registered Week 4 test scenarios (ML suite complete; on-chain suite deferred).}
+\label{tab:Tab_00_execution_status}
+\begin{tabular}{llllll}
+\toprule
+Scenario ID & Runs registered & Runs done & Status & Raw result file & Slide / Result ID \\
+\midrule
+T1-01 & 5 seeds (tuned + untuned) & 5 / 5 seeds & Complete & results/raw/T1-01\_runs.csv & Slide 7 (R1, R2) \\
+T1-02 & 5 seeds (repro + orig + noleak) & 5 / 5 seeds & Complete & results/raw/T1-02\_runs.csv & Slide 8 (R4, R5) \\
+T1-03 & 5 folds x 5 seeds (25 runs) & 25 / 25 runs & Complete & results/raw/T1-03\_runs.csv & Slide 9 (R6, R7) \\
+T1-04 & 5 seeds (fair 10k) & 5 / 5 seeds (CPU raw + TabPFN JSON) & Complete & results/raw/T1-04\_runs.csv & Slide 10 (R8, R9) \\
+T2-01 & 5 seeds (3 thresholds) & 5 / 5 seeds & Complete & results/raw/T2-01\_threshold.csv & Slide 11 (R10) \\
+T2-02 & 5 folds x 5 seeds (25 runs) & 25 / 25 runs & Complete & results/raw/T2-02\_runs.csv & Slide 11 (R11) \\
+T2-03 & 5 seeds (unseen / non-quote) & 5 / 5 seeds & Complete & results/raw/T2-03\_runs.csv & Slide 11 (R11) \\
+T7-01 & 5 seeds (2023 vs 2024 drift) & 5 / 5 seeds (4 full-data models) & Complete & results/raw/T7-01\_runs.csv & Slide 12 (R12) \\
+T7-02 & 5 seeds (ETH vs BSC) & 5 / 5 seeds & Complete & results/raw/T7-02\_runs.csv & Slide 12 (R12) \\
+T3-01..12 & 1 determ. + 200 fuzz / fn & 0 / 12 functions & Not run (deferred) & -- & Slide 6, 16 \\
+T4-01..06 & 1 determ. + 200 Hypothesis & 0 / 6 scenarios & Not run (deferred) & -- & Slide 6, 16 \\
+T5-01 & 10 calls x 7 configs (Anvil) & 0 / 70 calls & Not run (deferred) & -- & Slide 6, 16 \\
+T5-02 & 30 tx x 3 fns (Sepolia) & 0 / 90 tx & Not run (deferred) & -- & Slide 6, 16 \\
+T6-01 & 3 fresh E2E runs & 0 / 3 runs & Not run (deferred) & -- & Slide 6, 16 \\
+T6-02 & 3 fresh rug pull sims & 0 / 3 runs & Not run (deferred) & -- & Slide 6, 16 \\
+\bottomrule
+\end{tabular}
+\end{table}

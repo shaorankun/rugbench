@@ -1,0 +1,15 @@
+scenario_id: T7-02
+hypothesis: H1
+frozen_at: M2 (commit 569e7cd)
+dataset:
+  name: D1_TM_RugPull
+  path: data/processed/features_d1.csv
+split:
+  file: artifacts/splits/d1_splits.json
+  test_eth_n: 120
+  test_bsc_n: 69
+methods: [lr, rf, xgb, lgbm, tabpfn]
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc]
+primary_metric: mcc
+

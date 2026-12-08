@@ -1,0 +1,17 @@
+scenario_id: T1-04
+hypothesis: H1
+frozen_at: M2 (commit 569e7cd; params in artifacts/params/d2_noleak_*_best.json)
+dataset:
+  name: D2_SolRPDS_noleak
+  path: data/processed/features_d2_noleak.csv
+  schema: data/processed/d2_schema.json
+split:
+  file: artifacts/splits/d2_splits.json
+  type: fair_10k_stratified_by_seed
+  train_sample_size: 10000
+  test_2024: 95432
+methods: [lr, rf, xgb, lgbm, tabpfn]
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc, precision, recall, time_s]
+primary_metric: mcc
+

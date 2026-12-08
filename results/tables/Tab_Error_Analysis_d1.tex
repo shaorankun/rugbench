@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Error analysis on D1 test (n=200): top-3 highest-confidence False Positives and False Negatives of best RF model with TabPFN comparison.}
+\label{tab:Tab_Error_Analysis_d1}
+\begin{tabular}{lrllrrrrrll}
+\toprule
+Error Type & row\_id & start\_date & Chain & y\_true & RF p\_rug & TabPFN p\_rug & n\_tx & token\_conc & has\_web/X & maxP Q1->Q4 \\
+\midrule
+False Positive (Benign flagged) & 667 & 2024-09-30 & ETH & 0 & 0.982700 & 0.990200 & 1747 & 1197.000000 & 1/1 & 0.00018->0.00013 \\
+False Positive (Benign flagged) & 712 & 2023-12-01 & ETH & 0 & 0.880800 & 0.781300 & 386 & 22.000000 & 1/1 & 0.279->0.0123 \\
+False Positive (Benign flagged) & 738 & 2023-12-13 & ETH & 0 & 0.849700 & 0.632500 & 960 & 76.000000 & 1/1 & 0.00115->0.00059 \\
+False Negative (Rug missed) & 291 & 2023-11-08 & ETH & 1 & 0.296800 & 0.073200 & 19224 & 5181.000000 & 1/1 & 2.5e-05->1.82e-06 \\
+False Negative (Rug missed) & 402 & 2024-04-26 & ETH & 1 & 0.460700 & 0.762000 & 22397 & 1787.000000 & 1/1 & 0.0241->0.00212 \\
+False Negative (Rug missed) & 437 & 2023-09-21 & BSC & 1 & 0.499400 & 0.939100 & 29586 & 5280.000000 & 1/1 & 0.0359->0.0145 \\
+\bottomrule
+\end{tabular}
+\end{table}

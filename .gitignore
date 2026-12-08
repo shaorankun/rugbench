@@ -29,3 +29,8 @@ Thumbs.db
 .vscode/
 .idea/
 test.ipynb
+
+# Internal course docs & local submission bundles (never commit)
+docs/
+report_lncs_overleaf.zip
+Group5_Trunginator_IS355_Week5*.zip

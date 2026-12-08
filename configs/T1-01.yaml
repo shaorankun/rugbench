@@ -1,0 +1,22 @@
+scenario_id: T1-01
+hypothesis: H1
+frozen_at: M2 (commit 569e7cd; params in artifacts/params/d1_*_best.json)
+dataset:
+  name: D1_TM_RugPull
+  path: data/processed/features_d1.csv
+  schema: data/processed/d1_schema.json
+  n_total: 1000
+  n_features: 33
+split:
+  file: artifacts/splits/d1_splits.json
+  type: temporal_80_20
+  train_full: 800
+  val: 160
+  test: 200
+methods: [lr, rf, xgb, lgbm, tabpfn]
+baselines: [d1_untuned_temporal, d1_untuned_random_80_20]
+tuning: {method: optuna-tpe, trials_per_method: 50, on: validation}
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc, precision, recall]
+primary_metric: mcc
+

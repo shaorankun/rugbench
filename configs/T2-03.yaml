@@ -1,0 +1,17 @@
+scenario_id: T2-03
+hypothesis: H2
+frozen_at: M2 (commit 569e7cd)
+dataset:
+  name: D2_SolRPDS_noleak
+  path: data/processed/features_d2_noleak.csv
+split:
+  file: artifacts/splits/d2_splits.json
+  forward_test_2024: 95432
+  forward_test_unseen_mint: 54760
+  forward_test_non_quote: 62168
+settings: [forward_noleak, forward_noleak_unseen_mint, forward_noleak_non_quote]
+methods: [lr, rf, xgb, lgbm, tabpfn]
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc]
+primary_metric: mcc
+

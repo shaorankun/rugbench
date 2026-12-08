@@ -1,0 +1,23 @@
+scenario_id: T1-02
+hypothesis: H2
+frozen_at: M2 (commit 569e7cd; params in artifacts/params/d2_*_best.json)
+dataset:
+  name: D2_SolRPDS
+  path_orig: data/processed/features_d2_orig.csv
+  path_noleak: data/processed/features_d2_noleak.csv
+  schema: data/processed/d2_schema.json
+  n_total: 116304
+split:
+  file: artifacts/splits/d2_splits.json
+  type: temporal_year_forward_and_repro
+  forward_train_full: 20872
+  forward_test_2024: 95432
+  repro_train_2022: 3694
+  repro_test_2021: 1702
+methods: [lr, rf, xgb, lgbm]
+repro_methods: [adaboost, lr, rf, xgb, lgbm]
+tuning: {method: optuna-tpe, trials_per_method: 50, on: validation}
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc, precision, recall]
+primary_metric: mcc
+

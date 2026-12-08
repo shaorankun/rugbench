@@ -1,0 +1,16 @@
+scenario_id: T7-01
+hypothesis: H4
+frozen_at: M2 (commit 569e7cd)
+dataset:
+  name: D2_SolRPDS_noleak
+  path: data/processed/features_d2_noleak.csv
+split:
+  file: artifacts/splits/d2_splits.json
+  drift_train_2021_2022: 5396
+  drift_test_2023: 15476
+  drift_test_2024: 95432
+methods: [lr, rf, xgb, lgbm]
+seeds: [0, 1, 2, 3, 4]
+metrics: [mcc, f1, pr_auc, roc_auc]
+primary_metric: mcc
+

@@ -1,10 +1,14 @@
+jinja2
 joblib
 lightgbm
+matplotlib
 numpy
 optuna
 pandas
 PyYAML
 scikit-learn
+scipy
+shap
 xgboost
 tabpfn
 

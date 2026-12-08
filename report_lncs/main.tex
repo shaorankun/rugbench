@@ -1,0 +1,363 @@
+% =====================================================================
+% IS355 – Blockchain Technology · Week 5 Course Project Report (Springer LNCS)
+% Group 5 (Trunginator) · RugBench
+% Compile on Overleaf with pdfLaTeX. Max 15 pages including references.
+% NOTE: Before creating the GitHub release v1.0-report, update \repocommit
+% below to the final 7-character commit hash that you tag on GitHub!
+% =====================================================================
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{cleveref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newif\ifguide
+\guidefalse
+\definecolor{guidecol}{HTML}{F48120}
+\newcommand{\guide}[1]{\ifguide\par\noindent\fcolorbox{guidecol}{guidecol!8}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\sffamily\textbf{Guide:} #1}}\par\smallskip\fi}
+\newcommand{\ph}[1]{\textcolor{gray}{[#1]}}
+
+% Repository information: update \repocommit to the tagged v1.0-report commit hash
+\newcommand{\repourl}{https://github.com/shaorankun/rugbench}
+\newcommand{\repotag}{v1.0-report}
+\newcommand{\repocommit}{569e7cd}
+
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true}
+
+\begin{document}
+
+\title{RugBench: A Fair, Leakage-Audited Benchmark of Five Machine Learning Methods for Rug Pull Detection}
+\titlerunning{RugBench: Fair Benchmark for Rug Pull Detection}
+
+\author{Lu Nguyen Hai Trieu \and Dinh Anh Khoa \and Nguyen Dat \and Nguyen Duc Trung \and Le Anh Tuan}
+\authorrunning{Lu Nguyen Hai Trieu et al.}
+
+\institute{Faculty of Information Systems, University of Information Technology,\\
+Vietnam National University Ho Chi Minh City, Vietnam\\
+\email{\{23521656,23520733,23520256,23521677,23521710\}@gm.uit.edu.vn}}
+
+\maketitle
+
+\begin{abstract}
+Prior rug pull detectors report near-perfect scores on single datasets, yet rely on incompatible splits, uneven tuning, temporal label leakage, or compiler metadata shortcuts. We present \textbf{RugBench}, a unified, leakage-audited benchmark evaluating five tabular classifiers---Logistic Regression (LR), Random Forest (RF), XGBoost, LightGBM, and TabPFN---across three public datasets spanning 120,000+ tokens/pools on EVM chains and Solana: TM-RugPull (D1), SolRPDS (D2), and RPHunter (D3), paired with a Vyper~0.4.3 on-chain risk registry design. Across 5 seeds (and 5-fold $\times$ 5-seed clone-grouped CV on D3), no single method dominates everywhere: RF leads D1 temporal test MCC ($0.8523 \pm 0.0097$, $\Delta=+0.1888$ $[+0.0705, +0.2995]$ over LR, $p_{\mathrm{Holm}}=0.0047$) while TabPFN leads D1 PR-AUC ($0.9932$) and D2 fair-10k MCC ($0.4279 \pm 0.0124$, $+0.0298$ over LR, $433.4\text{ s}$ vs.\ $\le 1.0\text{ s}$). Controlled leakage ablations expose why published baselines inflate: removing \texttt{LAST\_*} timestamps from SolRPDS collapses 2024 MCC from $0.985$--$1.000$ to $0.406$--$0.429$ (and $0.385$--$0.396$ without removal columns, dropping $-0.0730$ MCC from 2023 to 2024), while controlling Solidity compiler generation on RPHunter produces a Shortcut-Dependence Index $\mathrm{SDI}=0.786$--$0.938$ ($p_{\mathrm{Holm}}<0.001$). All offline ML scenarios ($T1, T2, T7$) are complete; on-chain tests ($T3$--$T6$) are honestly deferred to the next project milestone. Code and raw results are on GitHub.\footnote{\url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}).}
+
+\keywords{Rug pull detection \and DeFi security \and Data leakage \and Shortcut learning \and Tabular machine learning \and Vyper smart contracts}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+Decentralized Finance (DeFi) automated market makers allow permissionless token listing, enabling malicious deployers to drain liquidity pools or lock user sales through rug pulls~\cite{sun2025sok,xu2023sokamm}. Machine learning (ML) detectors have been proposed using pool liquidity aggregates~\cite{alhaidari2025solrpds}, multimodal on-chain and social signals~\cite{pishdar2026tmrugpull,shoaei2026lroo}, and EVM bytecode~\cite{wu2025rphunter}, often claiming F1 scores of $0.945$--$0.982$.
+
+However, reproducing these studies reveals three methodological flaws that obscure true generalization. First, evaluation protocols are non-comparable: each paper tests on a single dataset with different splits, untuned baselines~\cite{shoaei2026lroo}, or reverse-time splits~\cite{alhaidari2025solrpds}. Second, SolRPDS~\cite{alhaidari2025solrpds} retains post-hoc activity timestamps (\texttt{LAST\_*}) and removal aggregates that directly encode its inactivity label. Third, RPHunter~\cite{wu2025rphunter} randomly splits 1,146 duplicate bytecode clones across folds and conflates compiler-era metadata (Solidity \texttt{bzzr0}/\texttt{bzzr1} vs.\ IPFS) with maliciousness.
+
+We address these gaps through four research questions:
+\begin{description}
+  \item[RQ1] Under a unified leakage-free protocol with equal tuning budgets (I1), which classifier family performs best on each dataset, and does a single winner generalize across all three?
+  \item[RQ2] How severely do label-defining features in SolRPDS (I2) and compiler-era plus clone shortcuts in RPHunter (I3) inflate published accuracy?
+  \item[RQ3] How sensitive are trained models to temporal distribution shift (2023 vs.\ 2024 on Solana) and cross-chain transfer (Ethereum vs.\ BSC)?
+  \item[RQ4] Can off-chain risk scores be anchored on-chain via Vyper~0.4.3 contracts with bounded gas and latency (I4; design specified here, execution deferred)?
+\end{description}
+
+Our verifiable contributions are:
+\begin{itemize}
+  \item \textbf{Fair multi-dataset benchmark (I1):} Unified temporal/grouped evaluation across D1, D2, and D3 with 50-trial validation Optuna tuning~\cite{akiba2019optuna}, 5 seeds, and Holm-corrected paired tests~\cite{dietterich1998mcnemar,nadeau2003inference}, demonstrating that RF leads D1 MCC ($0.8523$) while TabPFN~\cite{hollmann2025tabpfn} leads D2 fair-10k MCC ($0.4279$) at $425\times$--$7,200\times$ runtime cost.
+  \item \textbf{Quantified SolRPDS leakage ladder (I2):} Empirical proof that \texttt{LAST\_*} timestamps account for $+0.58$ MCC inflation ($0.996$--$1.000 \to 0.406$--$0.429$), with a further drop to $0.385$--$0.396$ without removal columns and $0.192$--$0.291$ on unseen tokens.
+  \item \textbf{Bytecode shortcut \& clone audit (I3):} Clone-grouped CV and same-era (\texttt{bzzr0}) stratification yield $\mathrm{SDI}=0.7863$--$0.9378$ ($p_{\mathrm{Holm}}<0.001$), reinforced by TreeSHAP~\cite{lundberg2017shap} showing compiler-era opcodes (\texttt{op\_SHR}, \texttt{op\_PUSH29}) dominate even after metadata stripping.
+  \item \textbf{Reproducible package and Vyper design:} Complete raw logs, manifest, and one-command regeneration (\texttt{make results}) alongside compiled Vyper~0.4.3 contracts~\cite{repo}.
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+Prior rug pull detection spans three main paradigms. \emph{Liquidity and multimodal tabular methods} include SolRPDS~\cite{alhaidari2025solrpds}, which introduced 63,520 Solana liquidity pools across 2021--2024 and reported $F1 \approx 0.977$ when training on 2022 and testing backwards on 2021, and TM-RugPull / LROO~\cite{pishdar2026tmrugpull,shoaei2026lroo}, which combined EVM on-chain metrics with Google/X OSINT signals across 1,000 projects and reported $F1=0.982$ using untuned TabPFN~\cite{hollmann2025tabpfn} on a 200-project test split. \emph{Bytecode and static analyzers} such as RPHunter~\cite{wu2025rphunter} fused contract bytecode and transactions on 2,320 EVM tokens, achieving $F1=0.945$ under random 5-fold cross-validation. \emph{Taxonomies and DEX protocols} formalize 35 rug pull mechanisms~\cite{sun2025sok} and constant-product AMM invariants~\cite{adams2020uniswap,xu2023sokamm}.
+
+Unlike single-dataset studies, RugBench audits all three datasets jointly using MCC as primary imbalanced metric~\cite{chicco2020mcc}, isolates post-hoc and compiler shortcuts, and pairs off-chain inference with a synchronous Vyper~0.4.3 AMM guard (\Cref{tab:related}).
+
+\begin{table}[tb]
+\caption{Comparison of RugBench with prior rug pull benchmarks and detectors.}\label{tab:related}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l L c c c c c@{}}
+\toprule
+Work & Data & Safe split & Equal tune & Audit & Stat.\ test & Code\\
+\midrule
+SolRPDS~\cite{alhaidari2025solrpds} & D2 (Solana) & No (reverse) & No & No & No & Yes\\
+LROO~\cite{shoaei2026lroo} & D1 (EVM) & Random & No & No & No & Yes\\
+RPHunter~\cite{wu2025rphunter} & D3 (EVM) & No (clones) & No & No & No & Part\\
+\textbf{RugBench (Ours)} & \textbf{D1, D2, D3} & \textbf{Yes} & \textbf{Yes (50)} & \textbf{Yes} & \textbf{Yes (Holm)} & \textbf{Yes}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Method}\label{sec:method}
+\subsection{Overview}
+\Cref{fig:workflow} illustrates the end-to-end RugBench architecture separating off-chain data auditing, hyperparameter freezing, and statistical benchmarking (completed in this report) from on-chain Vyper enforcement (contracts written and compiled; test suite $T3$--$T6$ scheduled for the final milestone).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig1_updated_workflow.png}
+\caption{RugBench architecture illustrating Improvements I1--I4 and the boundary between off-chain ML benchmarking (completed) and on-chain Vyper enforcement ($T3$--$T6$ deferred).}\label{fig:workflow}
+\end{figure}
+
+\subsection{Improvement I1: Unified Leakage-Free Protocol}
+All preprocessing (median imputation, plus standardization for LR) is encapsulated in \texttt{scikit-learn} pipelines fitted strictly on training folds. For each dataset, hyperparameter search (50 Optuna TPE trials maximizing validation MCC) uses only training and validation splits and freezes parameters at Milestone M2 prior to 5-seed test evaluation.
+
+\subsection{Improvement I2: SolRPDS Leakage Audit}
+Inspection of the public SolRPDS Hugging Face release~\cite{solrpds_hf} confirmed that only yearly pool-aggregate CSVs exist (no event-level swap logs). Accordingly, we execute our pre-registered I2 fallback alongside a 4-step leakage ladder on 2024 test pools: (1) \texttt{with\_LAST\_*} (adding 4 post-hoc timestamp gap/lifespan features from last pool activity and last swap timestamps); (2) \texttt{orig} (5 original $\log(1+x)$ aggregate features); (3) \texttt{noleak} (6 removal-free features retaining only total added liquidity, add count, average liquidity per add, and initial-activity calendar features); and (4) \texttt{unseen\_mint} / \texttt{non\_quote} filtering.
+
+\subsection{Improvement I3: Bytecode Clone Grouping and SDI}
+From the 2,320 RPHunter bytecodes~\cite{wu2025rphunter}, we strip trailing Solidity CBOR metadata to extract 24 explicit \texttt{era\_*} flags (e.g., \texttt{bzzr0}, \texttt{bzzr1}, \texttt{ipfs}, compiler version), then group identical stripped code hashes (identifying 1,146 duplicate tokens across 1,304 unique code hashes and excluding 9 label-conflicting rug tokens in the clean split, $n=2,311$). Disassembling non-data opcodes yields 6 size features, 12 risky 4-byte selectors, and 143 relative opcode frequencies. We measure shortcut reliance via the Shortcut-Dependence Index:
+\begin{equation}
+  \mathrm{SDI} = \mathrm{F1}(\texttt{all}) - \mathrm{F1}(\texttt{same\_era\_bzzr0}),
+\end{equation}
+where \texttt{same\_era\_bzzr0} restricts 5-fold $\times$ 5-seed \texttt{StratifiedGroupKFold} to tokens sharing the legacy \texttt{bzzr0} metadata header ($n=1,653$: 47 rug pulls, 1,606 benign) with \texttt{era\_*} columns removed.
+
+\subsection{Improvement I4: Smart Contract Design (Deferred Execution)}
+To anchor off-chain predictions, we implemented three Vyper~0.4.3 contracts~\cite{vyperdocs} in \texttt{contracts/contracts/}: \texttt{RugRiskRegistry.vy} (owner-gated \texttt{register\_model} and \texttt{add\_reporter}; reporter-gated \texttt{submit\_score} and atomic \texttt{submit\_batch} up to 50 items storing score $s\in[0,10000]$ bps, \texttt{flagged} boolean, SHA-256 feature hash, model ID, timestamp, and 7-day \texttt{score\_ttl}; plus public view \texttt{is\_high\_risk}), \texttt{GuardedPool.vy} (constant-product AMM $x\cdot y=k$~\cite{adams2020uniswap} enforcing \texttt{@nonreentrant} and reverting \texttt{swap} on fresh flagged tokens unless \texttt{accept\_risk} is true), and \texttt{MockToken.vy}. Full unit, fuzz, gas, and Sepolia tests ($T3$--$T6$) are deferred past Week~5.
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+\subsection{Data and Splits}
+\textbf{D1 (TM-RugPull~\cite{pishdar2026tmrugpull,tmrugpull_gh}):} 1,000 EVM projects $\times$ 33 leakage-free features (dropping identifiers and project end date); temporal 80/20 split into train (640, $\le$ 2022-11-17), val (160, $\le$ 2023-09-08), and test (200, $\ge$ 2023-09-13; positive rate $=0.745$).
+\textbf{D2 (SolRPDS~\cite{alhaidari2025solrpds,solrpds_hf}):} 116,304 valid pool rows across 63,520 unique pools and 33,358 MINTs after dropping 4 trailing BOM rows; forward split trains on 2021--2023 (20,872 rows: 12,926 train, 7,946 val from 2023-10-01) and tests on 2024 (95,432 rows; positive rate $=0.1999$), plus 54,760 unseen-MINT and 62,168 non-quote subsets, a fair 10,000-row stratified sample per seed for TabPFN, and a 2021--2022 $\to$ 2023/2024 drift split.
+\textbf{D3 (RPHunter~\cite{wu2025rphunter}):} 2,311 clean tokens across 1,304 clone groups (positive rate $=0.2752$), evaluated via 5-fold $\times$ 5-seed \texttt{StratifiedGroupKFold} (25 runs) and contrasted with ungrouped random 5-fold CV ($n=2,320$).
+
+\subsection{Baselines, Metrics, Tuning, and Statistical Tests}
+We compare five methods---LR, RF~\cite{breiman2001rf}, XGBoost~\cite{chen2016xgboost}, LightGBM~\cite{ke2017lightgbm}, and TabPFN~\cite{hollmann2025tabpfn} (GPU)---plus untuned/random-split baselines and AdaBoost~\cite{alhaidari2025solrpds} for paper reproduction. Following~\cite{chicco2020mcc}, MCC is the primary metric alongside F1, PR-AUC (random-classifier reference equals positive rate: $0.745$ on D1 test, $0.200$ on D2 2024, $0.275$ on D3 clean, $0.028$ on \texttt{same\_era\_bzzr0}), and ROC-AUC. Every tuned model receives 50 Optuna trials~\cite{akiba2019optuna} on validation and runs across seeds $0$--$4$. On fixed test sets (D1, D2), we compute 1,000-resample 95\% bootstrap CIs and two-sided McNemar tests~\cite{dietterich1998mcnemar} with Holm--Bonferroni correction ($p_{\mathrm{Holm}}$). On D3 repeated 5-fold CV ($n=25$), we apply the Nadeau--Bengio corrected resampled $t$-test~\cite{nadeau2003inference} with ratio $n_{\mathrm{test}}/n_{\mathrm{train}} = 0.25$ and Holm correction.
+
+\subsection{Hypotheses and Reproducibility}
+We test five pre-registered Week~4 hypotheses (full expected-vs-observed table in \Cref{tab:verdict}): \textbf{H1} (no single model wins all 3 datasets; tree ensembles beat LR by $\ge +0.05$ MCC on both D1 and D3 with 95\% CI $>0$ and $p_{\mathrm{Holm}}<0.05$); \textbf{H2} (removing SolRPDS removal columns cuts 2024 MCC by $\ge 0.04$ with 95\% CI $>0$); \textbf{H3} (all 5 classifiers on D3 exhibit $\mathrm{SDI}\ge 0.50$, Nadeau--Bengio $p<0.01$); \textbf{H4} (2023$\to$2024 temporal shift degrades D2 \texttt{noleak} MCC by $\ge 0.05$); and \textbf{H5} (on-chain batch-50 gas saving $\ge 10\%$, 5/5 victim swaps blocked, Sepolia median $\le 20\text{ s}$; deferred).
+
+All code, frozen scenario configs (\texttt{configs/}), standardized long-format raw files (\texttt{results/raw/}), and deviation logs (\texttt{results/DEVIATIONS.md}) are hosted on GitHub~\cite{repo} at release \texttt{\repotag} (commit \texttt{\repocommit}). Every table and figure is regenerated by \texttt{make results}. Experiments ran on three team Windows~10/11 machines logged in \texttt{results/tables/env\_d\{1,2,3\}.json}: D1 and reproductions on Python~3.14.7 / RTX~3060~Ti (scikit-learn~1.9.1, xgboost~3.4.1, lightgbm~4.7.0, tabpfn~10.3.0, shap~0.54.1); D2 on Python~3.13.7 / RTX~2080~SUPER; and D3 on Python~3.10.10 / RTX~3050~Laptop.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+All 9 offline ML scenarios ($T1$-$01..04$, $T2$-$01..03$, $T7$-$01..02$) ran to completion at their registered run counts; the 6 on-chain scenarios ($T3$--$T6$) are honestly marked \emph{Not run (deferred)} in \texttt{Tab\_00\_execution\_status.csv}. Following standard precision reporting, dense tables below show values rounded to three decimals while exact four-decimal CSV/LaTeX tables reside in \texttt{results/tables/}.
+
+\subsection{Main Comparison and Published vs.\ Reproduced ($T1$)}\label{sec:res-main}
+\paragraph{D1 (TM-RugPull, $T1$-$01$).}
+\Cref{tab:d1} and \cref{fig:d1} summarize the 5-seed evaluation on D1's temporal test set ($n=200$, positive rate $=0.745$). Tuned RF achieves the highest MCC ($0.8523 \pm 0.0097$, F1 $0.9638 \pm 0.0023$), improving $+0.1888$ MCC (95\% CI $[+0.0705, +0.2995]$, $p_{\mathrm{Holm}}=0.0047$, McNemar $b/c=17/3$) over tuned LR ($0.6497 \pm 0.0000$). Tuned TabPFN attains the highest PR-AUC ($0.9932 \pm 0.0004$) and ROC-AUC ($0.9814 \pm 0.0008$) with MCC $0.8276 \pm 0.0062$ ($p_{\mathrm{Holm}}=0.0021$ vs.\ LR). Untuned temporal baselines (hollow markers in \cref{fig:d1}) attain $0.6888$ (LR), $0.8331$ (RF), $0.7850$ (XGB), and $0.7970$ (LGBM) MCC.
+
+\begin{table}[tb]
+\caption{D1 (TM-RugPull, $n=5$ seeds, test $=200$, random PR-AUC $=0.745$): tuned models on the temporal split. Differences vs.\ tuned LR use 5-seed mean predictions.}\label{tab:d1}
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Method & MCC ($\pm$ SD) & 95\% Boot CI & F1 & PR-AUC & $\Delta$ MCC vs.\ LR & $p_{\mathrm{Holm}}$\\
+\midrule
+LR (tuned) & $0.650 \pm 0.000$ & $[0.524, 0.764]$ & $0.914$ & $0.969$ & ref. & --\\
+\textbf{RF (tuned)} & $\mathbf{0.852 \pm 0.010}$ & $[0.732, 0.918]$ & $0.964$ & $0.980$ & $+0.189\;[0.071, 0.300]$ & $0.005$\\
+XGB (tuned) & $0.820 \pm 0.016$ & $[0.742, 0.917]$ & $0.956$ & $0.978$ & $+0.189\;[0.079, 0.301]$ & $0.004$\\
+LGBM (tuned) & $0.816 \pm 0.021$ & $[0.719, 0.907]$ & $0.955$ & $0.980$ & $+0.175\;[0.064, 0.280]$ & $0.005$\\
+TabPFN & $0.828 \pm 0.006$ & $[0.744, 0.923]$ & $0.958$ & $\mathbf{0.993}$ & $+0.189\;[0.092, 0.290]$ & $0.002$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/Fig_T1-01_d1_mcc_by_method.pdf}
+\caption{D1 test MCC per seed ($n=5$) with mean and 95\% $t$-CI for tuned models (filled) vs.\ untuned temporal baselines (hollow grey).}\label{fig:d1}
+\end{figure}
+
+\paragraph{Published vs.\ Reproduced Across All Three Papers.}
+\Cref{tab:pubrepro} reconciles our numbers directly against the original papers~\cite{alhaidari2025solrpds,shoaei2026lroo,wu2025rphunter}. Under random 80/20 splits matching LROO~\cite{shoaei2026lroo}, untuned TabPFN leads untuned tree models ($0.8408 \pm 0.0335$ MCC, F1 $0.9353 \pm 0.0140$ vs.\ RF $0.7720 \pm 0.0342$), explaining LROO's preference, whereas on a leakage-free temporal split with equal tuning RF overtakes TabPFN on MCC. On SolRPDS~\cite{alhaidari2025solrpds}, restoring \texttt{LAST\_*} timestamps reproduces near-perfect 2022$\to$2021 scores (AdaBoost F1 $0.9945$, MCC $0.9942$; XGBoost F1 $0.9595$), whereas removing \texttt{LAST\_*} collapses AdaBoost to MCC $0.1574$ (F1 $0.1778$) and XGBoost to MCC $0.2194$. On RPHunter~\cite{wu2025rphunter}, random 5-fold CV reproduces F1 $0.9589$--$0.9593$, while fixing compiler era reveals F1 $0.3126$--$0.3322$ (random) and $0.0274$--$0.1439$ (clone-grouped).
+
+\begin{table}[tb]
+\caption{Published vs.\ Reproduced comparison across LROO~\cite{shoaei2026lroo}, SolRPDS~\cite{alhaidari2025solrpds}, and RPHunter~\cite{wu2025rphunter}.}\label{tab:pubrepro}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.70\hsize}L >{\hsize=1.15\hsize}L >{\hsize=1.25\hsize}L >{\hsize=0.90\hsize}L@{}}
+\toprule
+Paper & Published & Reproduced (flaw kept) & Fair Protocol (Ours) & Gap Cause\\
+\midrule
+LROO~\cite{shoaei2026lroo} (D1) & F1 $0.982$ (Acc $0.960$) & Rand 80/20 untuned TabPFN: F1 $0.935$, MCC $0.841$ & Temporal tuned RF MCC $0.852$ (TabPFN $0.828$) & Random split \& untuned baselines\\
+SolRPDS~\cite{alhaidari2025solrpds} (D2) & F1 $\approx 0.977$ (22$\to$21) & With \texttt{LAST\_*}: AdaB F1 $0.995$, MCC $0.994$ & No \texttt{LAST\_*}: AdaB MCC $0.157$; 2024 no-leak $0.385$--$0.396$ & \texttt{LAST\_*} timestamps encode label\\
+RPHunter~\cite{wu2025rphunter} (D3) & F1 $0.945$ (rand 5-CV) & Rand 5-CV: XGB F1 $0.959$, RF $0.959$ & Clone-grouped \texttt{same\_era}: RF F1 $0.027$, XGB $0.144$ & Compiler shortcut + 1,146 clones\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{D2 Leakage Ladder ($T1$-$02$).}
+\Cref{tab:d2} and \cref{fig:d2} present the 4-step leakage ablation on 2024 test pools ($n=95,432$, positive rate $=0.1999$). Retaining \texttt{with\_LAST\_*} yields MCC $0.9853$--$1.0000$; stripping \texttt{LAST\_*} (\texttt{orig}) causes a massive collapse to $0.4064$--$0.4288$ MCC. Removing liquidity-removal columns (\texttt{noleak}, I2) lowers MCC further to $0.3853$--$0.3956$, with paired $\Delta\mathrm{MCC}(\texttt{orig}-\texttt{noleak})$ of $+0.0255$ $[+0.0174,+0.0329]$ for XGBoost and $+0.0124$ $[+0.0040,+0.0205]$ for LightGBM ($p_{\mathrm{Holm}}<0.001$).
+
+\begin{table}[tb]
+\caption{D2 forward 2024 leakage ladder ($n=5$ seeds, test $=95,432$, random PR-AUC $=0.200$) and paired $\Delta\mathrm{MCC}(\texttt{orig}-\texttt{noleak})$.}\label{tab:d2}
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+Setting & Method & MCC ($\pm$ SD) & F1 & PR-AUC & $\Delta$ MCC (\texttt{orig}$-$\texttt{nl}) & $p_{\mathrm{Holm}}$\\
+\midrule
+\multirow{2}{*}{Fwd 2024 (w/ \texttt{LAST\_*})} & AdaB & $1.000 \pm 0.000$ & $1.000$ & $1.000$ & -- & --\\
+ & XGB & $0.996 \pm 0.000$ & $0.997$ & $1.000$ & -- & --\\
+\multirow{4}{*}{Fwd 2024 (\texttt{orig})} & LR & $0.429 \pm 0.000$ & $0.541$ & $0.606$ & -- & --\\
+ & RF & $0.413 \pm 0.001$ & $0.513$ & $0.569$ & -- & --\\
+ & XGB & $0.410 \pm 0.002$ & $0.503$ & $0.567$ & -- & --\\
+ & LGBM & $0.406 \pm 0.002$ & $0.498$ & $0.569$ & -- & --\\
+\multirow{4}{*}{Fwd 2024 (\texttt{noleak}, I2)} & LR & $0.396 \pm 0.000$ & $0.505$ & $0.574$ & $+0.033\;[0.029, 0.038]$ & $<0.001$\\
+ & RF & $0.391 \pm 0.001$ & $0.500$ & $0.578$ & $+0.024\;[0.016, 0.031]$ & $<0.001$\\
+ & XGB & $0.385 \pm 0.000$ & $0.494$ & $0.581$ & $+0.026\;[0.017, 0.033]$ & $<0.001$\\
+ & LGBM & $0.394 \pm 0.000$ & $0.506$ & $0.531$ & $+0.012\;[0.004, 0.021]$ & $<0.001$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/Fig_T1-02_d2_leakage_ladder.pdf}
+\caption{D2 2024 test MCC ($n=5$ seeds, 95\% $t$-CI) across the 4-step leakage ladder.}\label{fig:d2}
+\end{figure}
+
+\paragraph{D3 Shortcut Dependence ($T1$-$03$).}
+\Cref{tab:d3} and \cref{fig:d3} demonstrate that every classifier exploits the compiler-era shortcut. With all features, clone-grouped F1 is $0.9592$--$0.9652$; using \emph{only} the 24 compiler-era flags (\texttt{era\_only}) already reproduces F1 $0.9543$--$0.9610$. Inside the uniform \texttt{bzzr0} compiler generation (\texttt{same\_era\_bzzr0}), clone-grouped F1 collapses to $0.0274$--$0.1752$, yielding $\mathrm{SDI}=0.7863$--$0.9378$ (all $p_{\mathrm{Holm}}<0.001$, 25/25 runs won, Nadeau--Bengio corrected). Moreover, ungrouped random CV inflates \texttt{same\_era\_bzzr0} F1 from $0.0274$--$0.1752$ to $0.2067$--$0.3322$ via clone leakage. Crucially, on \texttt{all}, RF ($0.9523$ MCC) beats LR ($0.9471$) by only $+0.0051$ ($[-0.0040,+0.0143]$, $p_{\mathrm{Holm}}=1.0000$).
+
+\begin{table}[tb]
+\caption{D3 (RPHunter, 5 folds $\times$ 5 seeds $=25$ runs): clone-grouped vs.\ random CV F1 and SDI with Nadeau--Bengio 95\% CI ($\text{ratio}=0.25$).}\label{tab:d3}
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Method & \texttt{all} F1 & \texttt{era} F1 & \texttt{same\_era} F1 & Rand \texttt{same} & SDI [95\% NB CI] & $p_{\mathrm{Holm}}$\\
+\midrule
+LR & $0.962 \pm 0.011$ & $0.961$ & $0.175 \pm 0.089$ & $0.207$ & $0.786\;[0.684, 0.888]$ & $<0.001$\\
+RF & $0.965 \pm 0.012$ & $0.956$ & $0.027 \pm 0.065$ & $0.313$ & $0.938\;[0.865, 1.011]$ & $<0.001$\\
+XGB & $0.963 \pm 0.014$ & $0.957$ & $0.144 \pm 0.144$ & $0.332$ & $0.819\;[0.659, 0.978]$ & $<0.001$\\
+LGBM & $0.959 \pm 0.018$ & $0.954$ & $0.105 \pm 0.188$ & $0.310$ & $0.854\;[0.641, 1.068]$ & $<0.001$\\
+TabPFN & $0.962 \pm 0.017$ & $0.958$ & $0.095 \pm 0.183$ & -- & $0.867\;[0.662, 1.072]$ & $<0.001$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/Fig_T1-03_d3_shortcut_sdi.pdf}
+\caption{D3 F1 score (mean $\pm$ SD, $n=25$ runs) comparing random CV vs.\ clone-grouped CV across feature ablations.}\label{fig:d3}
+\end{figure}
+
+\paragraph{D2 Fair 10,000-Row Comparison ($T1$-$04$).}
+When all five models train on identical 10,000-row stratified subsets (\Cref{tab:fair10k}, \cref{fig:fair10k}), TabPFN achieves the highest MCC ($0.4279 \pm 0.0124$, $+0.0298$ $[+0.0244,+0.0350]$ over LR, $p_{\mathrm{Holm}}<0.001$), outperforming full-data models as well, yet requires $433.38 \pm 3.26\text{ s}$ per seed vs.\ $0.06\text{ s}$ (LR) and $1.02\text{ s}$ (LightGBM).
+
+\begin{table}[tb]
+\caption{D2 fair-10k no-leak comparison ($n=5$ seeds, test $=95,432$): accuracy vs.\ wall-clock runtime.}\label{tab:fair10k}
+\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Method & MCC ($\pm$ SD) & F1 & PR-AUC & Time (s) & $\Delta$ MCC vs.\ LR [95\% CI] & $p_{\mathrm{Holm}}$\\
+\midrule
+LR & $0.399 \pm 0.003$ & $0.508$ & $0.574$ & $0.06 \pm 0.00$ & ref. & --\\
+RF & $0.391 \pm 0.004$ & $0.501$ & $0.575$ & $0.43 \pm 0.01$ & $-0.009\;[-0.012, -0.006]$ & $<0.001$\\
+XGB & $0.386 \pm 0.004$ & $0.496$ & $0.576$ & $0.43 \pm 0.03$ & $-0.009\;[-0.012, -0.006]$ & $<0.001$\\
+LGBM & $0.396 \pm 0.003$ & $0.510$ & $0.518$ & $1.02 \pm 0.15$ & $+0.005\;[0.002, 0.008]$ & $<0.001$\\
+\textbf{TabPFN} & $\mathbf{0.428 \pm 0.012}$ & $\mathbf{0.553}$ & $0.543$ & $433.4 \pm 3.3$ & $+0.030\;[0.024, 0.035]$ & $<0.001$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/Fig_T1-04_d2_fair10k_tradeoff.pdf}
+\caption{D2 fair-10k 2024 test MCC (mean $\pm$ SD, $n=5$) vs.\ log-scale training + 95k-row inference time.}\label{fig:fair10k}
+\end{figure}
+
+\subsection{Ablation and Sensitivity ($T2$-$01$ to $T2$-$03$)}\label{sec:res-ablation}
+Full ablation tables reside in \texttt{Tab\_T2-01\_threshold\_sweep.csv} and \texttt{Tab\_T2-02\_T2-03\_ablation.csv}. On \textbf{$T2$-$01$ (D1 threshold)}, validation-optimal thresholds ($0.45$--$0.50$) preserve high test MCC for RF ($0.8523$, P=$0.9446$, R=$0.9839$), whereas raising the threshold to $0.70$ drops RF MCC to $0.7488$ (R=$0.9128$) but lifts TabPFN test MCC from $0.8276$ to $0.8619$ (P=$0.9689$, R=$0.9597$). On \textbf{$T2$-$02$ (D3 conflict sensitivity)}, removing all 391 conflict-group tokens shifts F1 by at most $-0.0020$ ($p_{\mathrm{Holm}}=1.0000$ for all 5 methods), confirming robustness against clone label ambiguity. On \textbf{$T2$-$03$ (D2 filtering)}, evaluating strictly on \texttt{unseen\_mint} drops full-data MCC by $-0.1412$ to $-0.1988$ (LR $0.2544$, RF $0.1917$, XGB $0.1988$, LGBM $0.2151$; TabPFN $0.2914$), and removing major quote tokens (\texttt{non\_quote}) drops MCC by $-0.1217$ to $-0.1760$.
+
+\subsection{Robustness ($T7$-$01$, $T7$-$02$) and Deferred On-Chain Suite ($T3$--$T6$)}\label{sec:res-robust}
+\Cref{fig:robust} summarizes both robustness checks ($n=5$ seeds). On \textbf{$T7$-$01$ (D2 temporal drift)}, training on 2021--2022 and testing on 2023 vs.\ 2024 degrades MCC across all four models: LR $0.3595\to 0.2927$ ($-0.0669$), RF $0.4072\to 0.3250$ ($-0.0822$), XGBoost $0.4211\to 0.3372$ ($-0.0840$), and LightGBM $0.4389\to 0.3799$ ($-0.0591$), averaging $-0.0730$. On \textbf{$T7$-$02$ (D1 cross-chain)}, RF ($0.8599$ ETH vs.\ $0.8841$ BSC) and TabPFN ($0.8599$ vs.\ $0.8337$) remain stable, whereas linear LR drops sharply on BSC ($0.7371 \to 0.4737$). On-chain scenarios $T3$--$T6$ were \emph{not run} in Week~5 and are deferred to Milestone~M3.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig_T7-01_robustness.pdf}
+\caption{Left ($T7$-$01$): D2 no-leak MCC drop from 2023 to 2024 (mean $\pm$ SD, $n=5$). Right ($T7$-$02$): D1 test MCC stratified across Ethereum ($n=120$) and BSC ($n=69$).}\label{fig:robust}
+\end{figure}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+\subsection{Hypotheses: Expected vs.\ Observed}
+\Cref{tab:verdict} evaluates H1--H5 strictly against our Week~4 acceptance criteria without post-hoc modification. \textbf{H3} ($\mathrm{SDI}=0.786$--$0.938\ge 0.50$, $p_{\mathrm{Holm}}<0.001$) and \textbf{H4} (mean drift drop $0.0730\ge 0.05$) are \emph{Supported}. \textbf{H1} is strictly \emph{Rejected} under the conjunctive criterion: while different models win across datasets and RF beats LR by $+0.1888$ MCC on D1, RF beats LR by only $+0.0051$ on D3 because LR exploits the same compiler-era shortcut. \textbf{H2} is strictly \emph{Rejected} at the $0.04$ threshold for tuned \texttt{orig}$\to$\texttt{noleak} ($\Delta=0.0124$--$0.0255$ MCC), proving that the dominant SolRPDS leakage ($+0.58$ MCC) resides in \texttt{LAST\_*} timestamps rather than removal counts alone. \textbf{H5} is \emph{Inconclusive} because $T3$--$T6$ are deferred.
+
+\begin{table}[tb]
+\caption{Pre-registered Week~4 hypothesis outcomes.}\label{tab:verdict}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.95\hsize}L >{\hsize=1.35\hsize}L l >{\hsize=0.70\hsize}L@{}}
+\toprule
+Hyp. & Expected (Week~4) & Observed (with $n$ \& CI) & Verdict & Main Reason\\
+\midrule
+H1 & Different winners; trees beat LR $\ge +0.05$ on D1 \& D3 & D1 RF-LR $+0.189$ ($p=0.005$); D3 RF-LR $+0.005$ ($p=1.0$, $n=25$) & Rejected & LR exploits D3 era shortcut\\
+H2 & D2 \texttt{orig}$\to$\texttt{noleak} drops $\ge 0.04$ MCC & XGB $+0.026$, LGBM $+0.012$ ($n=5$); \texttt{with\_LAST\_*}$\to$\texttt{orig} $-0.58$ & Rejected & Dominant leak is \texttt{LAST\_*}\\
+H3 & D3 $\mathrm{SDI}\ge 0.50$ for all 5 models & $\mathrm{SDI}=0.786$--$0.938$, all $p_{\mathrm{Holm}}<0.001$ ($n=25$) & Supported & Collapse inside \texttt{bzzr0}\\
+H4 & D2 drift 23$\to$24 $\ge 0.05$ MCC & Mean drop $0.073$ ($0.059$--$0.084$, $n=5$) & Supported & 2024 meme-coin shift\\
+H5 & Batch-50 $\ge 10\%$, blocks 5/5, Sepolia $\le 20\text{ s}$ & Not run ($0/12$ $T3$, $0/6$ $T4$, $0/70$ $T5$-$01$, $0/90$ $T5$-$02$, $0/6$ $T6$) & Inconclusive & Deferred to post-Week~5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Six-Benchmark Assessment and Self-Rating}
+Against our six benchmarks: (1) \emph{Baseline}: RF outperforms LR meaningfully on D1 ($+0.1888$ MCC) and TabPFN beats LR on D2 fair-10k ($+0.0298$ MCC, $p_{\mathrm{Holm}}<0.001$); (2) \emph{Published}: reproduced flaws explain why prior papers scored $0.945$--$0.995$; (3) \emph{Week~4}: H3/H4 met, H1/H2 yielded informative negative/partial findings; (4) \emph{Reference bound}: D2 \texttt{noleak} PR-AUC ($0.53$--$0.58$) clearly exceeds random ($0.200$), whereas D3 \texttt{same\_era\_bzzr0} PR-AUC ($0.18$--$0.28$) still exceeds random ($0.028$) despite severe threshold recall collapse; (5) \emph{Stability}: SD across seeds is tight ($0.0003$--$0.0211$) and SHAP Spearman rank stability across 5 seeds is $0.9935$--$0.9969$ (D1), $1.0000$ (D2), and $0.9008$--$0.9211$ (D3); (6) \emph{Trade-offs}: TabPFN's $+0.0298$ MCC gain on D2 costs $433.4\text{ s}$ vs.\ $1.0\text{ s}$ for LightGBM. Overall self-rating: \textbf{Strong} for H3, H4, and the D2 leakage ladder; \textbf{Conditional/Negative} for H1 and H2 (strict threshold); \textbf{Inconclusive} for H5.
+
+\subsection{SHAP Attribution and Error Analysis}
+\Cref{fig:shap} reveals the physical mechanisms behind our results. On D1, \texttt{token\_concentration} ($0.0929 \pm 0.0020$), \texttt{n\_transactions} ($0.0918 \pm 0.0032$), and \texttt{google\_x\_day1} ($0.0804 \pm 0.0026$) dominate RF predictions. Crucially, on D3 \texttt{no\_era} (all 24 \texttt{era\_*} columns removed), XGBoost's top two features are \texttt{op\_SHR} ($2.2870 \pm 0.2934$, introduced in Solidity~$\ge 0.5.5$) and \texttt{op\_PUSH29} ($1.1338 \pm 0.1798$, Solidity~0.4 dispatcher constant), proving why stripping metadata headers alone fails to eliminate compiler-era shortcuts until the cohort itself is stratified (\texttt{same\_era\_bzzr0}).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig_SHAP_d1_d3_importance.pdf}
+\caption{Exact \texttt{shap.TreeExplainer} mean $|\phi|\pm\text{SD}$ over 5 seeds: D1 RF (left) and D3 \texttt{no\_era} XGBoost showing implicit compiler-era opcodes (right).}\label{fig:shap}
+\end{figure}
+
+\Cref{tab:errors} inspects the top-3 False Positives (RF: 9 FP total) and all 3 False Negatives of RF on D1 test ($n=200$). False negatives (\texttt{row\_id 291, 402, 437}) are high-activity rug pulls ($19,224$--$29,586$ transactions, active website/X) mimicking benign launches; notably, TabPFN catches 2 of 3 (\texttt{402} at $0.7620$, \texttt{437} at $0.9391$). Conversely, false positives (\texttt{667, 712, 738}) are legitimate projects exhibiting low activity ($386$--$1,747$ tx) or falling Q1$\to$Q4 prices.
+
+\begin{table}[tb]
+\caption{D1 test error analysis ($n=200$): top-3 RF False Positives and all 3 False Negatives compared with TabPFN.}\label{tab:errors}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Type & ID & Date / Chain & RF $p$ & TabPFN $p$ & $n_{\text{tx}}$ & Conc. & MaxP Q1$\to$Q4\\
+\midrule
+FP ($y=0$) & 667 & 2024-09-30 / ETH & $0.983$ & $0.990$ & 1,747 & 1,197 & $0.00018\to 0.00013$\\
+FP ($y=0$) & 712 & 2023-12-01 / ETH & $0.881$ & $0.781$ & 386 & 22 & $0.279\to 0.0123$\\
+FP ($y=0$) & 738 & 2023-12-13 / ETH & $0.850$ & $0.633$ & 960 & 76 & $0.00115\to 0.00059$\\
+\midrule
+FN ($y=1$) & 291 & 2023-11-08 / ETH & $0.297$ & $0.073$ & 19,224 & 5,181 & $2.5\times 10^{-5}\to 1.8\times 10^{-6}$\\
+FN ($y=1$) & 402 & 2024-04-26 / ETH & $0.461$ & $0.762$ & 22,397 & 1,787 & $0.0241\to 0.00212$\\
+FN ($y=1$) & 437 & 2023-09-21 / BSC & $0.499$ & $0.939$ & 29,586 & 5,280 & $0.0359\to 0.0145$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% =====================================================================
+\section{Threats to Validity}\label{sec:threats}
+\textbf{Internal:} Three team machines ran D1, D2, and D3 with minor library differences (\texttt{env\_d\{1,2,3\}.json}); D2 per-seed recovery matched within $|\Delta\mathrm{MCC}|\le 0.0013$, and TabPFN D2 fair-10k CSV stored mean probabilities while \texttt{eval\_d2\_tabpfn.json} captured 5-seed SD.
+\textbf{External:} Public SolRPDS lacks event-level swap streams, restricting I2 to aggregate removal ablation; on-chain tests are deferred and results may differ under mainnet MEV or L2 fee dynamics.
+\textbf{Construct:} D2 defines ``rug pull'' via pool inactivity rather than proven theft, and D3 \texttt{same\_era\_bzzr0} contains only 47 positive rugs ($2.84\%$), causing high F1 variance under a fixed $0.50$ threshold even when PR-AUC reaches $0.278$.
+\textbf{Conclusion:} Multiple comparisons are controlled via Holm--Bonferroni, and D3 repeated CV uses the Nadeau--Bengio variance correction ($\text{ratio}=0.25$); D1 test ($n=200$) still yields wide bootstrap CIs ($\pm 0.09$).
+
+% =====================================================================
+\section{Conclusion and Future Work}\label{sec:conclusion}
+RugBench demonstrates that fair temporal/clone-grouped evaluation overturns prior claims: no classifier dominates all three datasets (RF leads D1 MCC at $0.8523$; TabPFN leads D2 fair-10k MCC at $0.4279$ at $433.4\text{ s}$ runtime), SolRPDS's $0.99$ F1 stems from \texttt{LAST\_*} timestamp leakage ($+0.58$ MCC), RPHunter's $0.96$ F1 collapses inside a single compiler era ($\mathrm{SDI}=0.786$--$0.938$), and D2 models degrade by $-0.0730$ MCC from 2023 to 2024. The primary limitation of this Week~5 version is the deferred execution of on-chain scenarios $T3$--$T6$. Next, the group will execute the Vyper \texttt{pytest}/\texttt{Hypothesis} suite on Anvil ($T3, T4$), profile gas and Sepolia latency ($T5$), run end-to-end reporter simulations ($T6$), and build the Streamlit demo before the final submission.
+
+% =====================================================================
+\begin{credits}
+\subsubsection{Code and Data Availability.} Source code, Vyper contracts, configs, raw logs, and manifest are available at \url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}). Public datasets originate from TM-RugPull~\cite{tmrugpull_gh}, SolRPDS~\cite{solrpds_hf}, and RPHunter~\cite{wu2025rphunter}.
+
+\subsubsection{Author Contributions.} Lu Nguyen Hai Trieu (Leader): pipeline architecture, D1/reproduction/Step~6 scripts, statistical analysis, writing. Dinh Anh Khoa: D3 bytecode features, D2 experiments, figures. Nguyen Dat: D3 TabPFN GPU experiments, reporter specification. Nguyen Duc Trung: D1/D2 cleaning, T7 drift analysis. Le Anh Tuan: Vyper~0.4.3 contracts, compilation checks.
+
+\subsubsection{Use of AI Tools.} AI coding assistants were used to help write executable analysis/plotting Python scripts and polish LaTeX prose. Zero AI-generated images were used; all figures were generated programmatically via \texttt{matplotlib}, and every reported metric was verified directly against \texttt{results/raw/} and \texttt{results/tables/}.
+
+\subsubsection{\discintname} The authors have no competing interests to declare.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

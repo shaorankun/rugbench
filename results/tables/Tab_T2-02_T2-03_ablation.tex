@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Ablation and sensitivity results for T2-02 (D3 conflict-group removal) and T2-03 (D2 unseen-MINT and non-quote filtering).}
+\label{tab:Tab_T2-02_T2-03_ablation}
+\begin{tabular}{llrllll}
+\toprule
+Scenario & Method & n & Base Metric & Ablated Metric & Delta [95\% CI] & p\_Holm \\
+\midrule
+T2-02 (D3 drop 391 conflict) & LR & 25 & all F1 = 0.9616 ± 0.0114 & no\_conflict F1 = 0.9631 ± 0.0126 & +0.0016 [-0.0192, +0.0223] & 1.0000 \\
+T2-02 (D3 drop 391 conflict) & RF & 25 & all F1 = 0.9652 ± 0.0116 & no\_conflict F1 = 0.9644 ± 0.0127 & -0.0008 [-0.0223, +0.0207] & 1.0000 \\
+T2-02 (D3 drop 391 conflict) & XGBoost & 25 & all F1 = 0.9627 ± 0.0139 & no\_conflict F1 = 0.9613 ± 0.0144 & -0.0014 [-0.0237, +0.0209] & 1.0000 \\
+T2-02 (D3 drop 391 conflict) & LightGBM & 25 & all F1 = 0.9592 ± 0.0183 & no\_conflict F1 = 0.9577 ± 0.0187 & -0.0015 [-0.0316, +0.0285] & 1.0000 \\
+T2-02 (D3 drop 391 conflict) & TabPFN & 25 & all F1 = 0.9621 ± 0.0165 & no\_conflict F1 = 0.9600 ± 0.0187 & -0.0020 [-0.0297, +0.0256] & 1.0000 \\
+T2-03 (D2 unseen\_mint) & LR & 5 & noleak MCC = 0.3956 ± 0.0000 & MCC = 0.2544 ± 0.0000 & -0.1412 (SD 0.0000) & -- \\
+T2-03 (D2 non\_quote) & LR & 5 & noleak MCC = 0.3956 ± 0.0000 & MCC = 0.2633 ± 0.0000 & -0.1323 (SD 0.0000) & -- \\
+T2-03 (D2 unseen\_mint) & RF & 5 & noleak MCC = 0.3905 ± 0.0006 & MCC = 0.1917 ± 0.0018 & -0.1988 (SD 0.0013) & -- \\
+T2-03 (D2 non\_quote) & RF & 5 & noleak MCC = 0.3905 ± 0.0006 & MCC = 0.2145 ± 0.0014 & -0.1760 (SD 0.0008) & -- \\
+T2-03 (D2 unseen\_mint) & XGBoost & 5 & noleak MCC = 0.3853 ± 0.0003 & MCC = 0.1988 ± 0.0015 & -0.1865 (SD 0.0013) & -- \\
+T2-03 (D2 non\_quote) & XGBoost & 5 & noleak MCC = 0.3853 ± 0.0003 & MCC = 0.2204 ± 0.0009 & -0.1649 (SD 0.0007) & -- \\
+T2-03 (D2 unseen\_mint) & LightGBM & 5 & noleak MCC = 0.3944 ± 0.0004 & MCC = 0.2151 ± 0.0007 & -0.1793 (SD 0.0006) & -- \\
+T2-03 (D2 non\_quote) & LightGBM & 5 & noleak MCC = 0.3944 ± 0.0004 & MCC = 0.2355 ± 0.0008 & -0.1589 (SD 0.0005) & -- \\
+T2-03 (D2 fair10k unseen\_mint) & TabPFN & 5 & fair10k MCC = 0.4279 ± 0.0124 & MCC = 0.2914 ± 0.0227 & -0.1365 & -- \\
+T2-03 (D2 fair10k non\_quote) & TabPFN & 5 & fair10k MCC = 0.4279 ± 0.0124 & MCC = 0.3062 ± 0.0203 & -0.1217 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

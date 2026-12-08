@@ -1,0 +1,22 @@
+scenario_id: T1-03
+hypothesis: H3
+frozen_at: M2 (commit 569e7cd; params in artifacts/params/d3_all_*_best.json)
+dataset:
+  name: D3_RPHunter_Bytecode
+  path_clean: data/processed/d3_features_clean.csv
+  path_all: data/processed/d3_features.csv
+  groups: data/processed/d3_features_groups.json
+  n_clean: 2311
+  n_total: 2320
+split:
+  file: artifacts/splits/d3_splits.json
+  type: stratified_group_kfold_5x5
+  n_folds: 5
+  nb_ratio: 0.25
+settings: [all, era_only, no_era, same_era_bzzr0, random_cv_all, random_cv_no_era, random_cv_same_era_bzzr0]
+methods: [lr, rf, xgb, lgbm, tabpfn]
+tuning: {method: optuna-tpe, trials_per_method: 50, on: validation_cv_all}
+seeds: [0, 1, 2, 3, 4]
+metrics: [f1, mcc, pr_auc, roc_auc, precision, recall]
+primary_metric: f1
+

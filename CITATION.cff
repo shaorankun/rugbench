@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use RugBench or its reproducible results kit, please cite it as below."
+title: "RugBench: A Fair, Leakage-Audited Benchmark of Five Machine Learning Methods for Rug Pull Detection"
+version: "v1.0-report"
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/shaorankun/rugbench"
+authors:
+  - family-names: "Lu Nguyen Hai"
+    given-names: "Trieu"
+    affiliation: "University of Information Technology, VNU-HCM"
+  - family-names: "Dinh Anh"
+    given-names: "Khoa"
+    affiliation: "University of Information Technology, VNU-HCM"
+  - family-names: "Nguyen"
+    given-names: "Dat"
+    affiliation: "University of Information Technology, VNU-HCM"
+  - family-names: "Nguyen Duc"
+    given-names: "Trung"
+    affiliation: "University of Information Technology, VNU-HCM"
+  - family-names: "Le Anh"
+    given-names: "Tuan"
+    affiliation: "University of Information Technology, VNU-HCM"
+keywords:
+  - rug-pull-detection
+  - defi-security
+  - data-leakage
+  - shortcut-learning
+  - tabular-ml
+  - vyper
+

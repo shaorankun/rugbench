@@ -1,0 +1,13 @@
+\begin{table}
+\caption{Published vs. Reproduced comparison across all three reference papers ([1], [2], [4]).}
+\label{tab:Tab_Published_vs_Reproduced}
+\begin{tabular}{lllll}
+\toprule
+Dataset / Paper & Published Metric & Reproduced (Paper Flaw) & Fair Protocol (Ours) & Root Cause of Gap \\
+\midrule
+D1 · LROO [2] (TabPFN) & F1 = 0.982 (Acc 0.960) & Random 80/20 untuned TabPFN: F1 = 0.9353, MCC = 0.8408 (n=5) & Temporal 80/20 tuned RF MCC = 0.8523 (F1 0.9638); TabPFN MCC = 0.8276 (PR-AUC 0.9932) & LROO used random split (higher test pos rate 0.745 in temporal) and untuned baselines; tuned RF beats TabPFN on temporal MCC. \\
+D2 · SolRPDS [1] (AdaBoost / RF / XGB) & F1 ≈ 0.977 (train 2022 -> test 2021) & With LAST\_* timestamps: AdaBoost F1 = 0.9945 (MCC 0.9942); XGB F1 = 0.9595 & No LAST\_* (2022->2021): AdaBoost MCC = 0.1574 (F1 0.1778); Forward no-leak 2024: MCC = 0.3956–0.3849 & LAST\_POOL\_ACTIVITY\_TIMESTAMP \& LAST\_SWAP\_TIMESTAMP leak the post-hoc inactivity window directly. \\
+D3 · RPHunter [4] (Bytecode RF/XGB) & F1 = 0.945 (random 5-fold CV) & Random 5-fold CV (all): XGB F1 = 0.9593, RF F1 = 0.9589 (n=25) & Clone-grouped CV (all): RF F1 = 0.9652; Same-era bzzr0: RF F1 = 0.0274 (XGB 0.1439) & 95.9\% benign vs 20.9\% rug use old compiler metadata (SDI 0.79–0.94), plus 1,146 clone tokens leaked across random folds. \\
+\bottomrule
+\end{tabular}
+\end{table}
