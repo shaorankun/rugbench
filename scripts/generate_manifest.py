@@ -93,6 +93,8 @@ def main() -> None:
          "results/processed/e4_d3_source_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Fig. E4", "D3 compiler metadata and solc version split across TokenScout vs Security Reports"),
         ("R31", "table", "results/tables/Tab_E5_master_audit.csv", "E5", "A1,A2,A3",
          "results/processed/e1..e4_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Master E5", "Master Published vs Reproduced vs Audited comparison across D1, D2 (inactive), and D3"),
+        ("R32", "raw_test", "results/raw/T3_T4_tests.xml", "T3,T4", "H5",
+         "contracts/tests/test_functional_t3.py;test_security_fuzz_t4.py", "python -m pytest contracts/tests/ --junitxml=results/raw/T3_T4_tests.xml", "-", "On-chain T3/T4", "19/19 pytest cases passed (12 functional + 7 security/400 Hypothesis fuzzing examples, 0 failures)"),
     ]
     for item in optional_phase2_entries:
         if (ROOT / item[2]).exists():

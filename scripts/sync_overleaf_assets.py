@@ -18,12 +18,9 @@ ZIP_OUT = ROOT / "report_lncs_overleaf.zip"
 
 REQUIRED_FIGURES = [
     "fig1_updated_workflow.png",
-    "Fig_T1-01_d1_mcc_by_method.pdf",
-    "Fig_T1-02_d2_leakage_ladder.pdf",
-    "Fig_T1-03_d3_shortcut_sdi.pdf",
-    "Fig_T1-04_d2_fair10k_tradeoff.pdf",
-    "Fig_T7-01_robustness.pdf",
-    "Fig_SHAP_d1_d3_importance.pdf",
+    "Fig_E1_d1_asof_audit.pdf",
+    "Fig_E3_d3_factorial_2x2x2.pdf",
+    "Fig_E4_d3_source_era.pdf",
 ]
 
 

@@ -1,8 +1,8 @@
 # RugBench — Group 5 (Trunginator) · IS355 Blockchain Technology
 
-> **Paper:** *RugBench: A Fair, Leakage-Audited Benchmark of Five Machine Learning Methods for Rug Pull Detection*
-> **Week 5 LNCS Report:** Source in [`report_lncs/main.tex`](report_lncs/main.tex) (compiled on Overleaf with `pdfLaTeX`, release tag `v1.0-report`).
-> **Scope Status (Week 5):** All 9 offline ML scenarios (`T1-01..04`, `T2-01..03`, `T7-01..02`) are complete and reproducible via `make results`. Smart contract & on-chain scenarios (`T3`–`T6`) are implemented in Vyper 0.4.3 and compiled, with full test execution deferred to Milestone M3 (honestly reported as `Not run` in Week 5).
+> **Paper:** *RugBench: Auditing Leakage, Shortcuts, and On-Chain Risk Enforcement in Rug Pull Detection*
+> **Course Report (LNCS):** Source in [`report_lncs/main.tex`](report_lncs/main.tex) (compiled on Overleaf with `pdfLaTeX`, Week 5 snapshot at `v1.0-report`, final audited + on-chain release targeting `v2.0-final`).
+> **Scope Status (Complete for IS355):** All 9 offline ML scenarios (`T1`, `T2`, `T7`), all 6 post-Week-5 leakage/shortcut audits (`E1`–`E5`, `E7`) with 7-point Data Cards (`data/cards/`), all Vyper 0.4.3 on-chain tests & deployments (`T3`–`T6` on Anvil + Sepolia Glamsterdam at `0x5F7437A61c4840D4F8117FB8eaB31A17Bb1fF0F9`), and the interactive Demo (`demo/server.py`, `demo/app.py`) are complete and reproducible.
 
 ---
 
@@ -12,6 +12,8 @@
 rugbench/
 ├── configs/                    # Shared experiment config + frozen per-scenario YAMLs (T1-01..T7-02)
 ├── data/
+│   ├── cards/                  # 7-point Datasheets for Datasets audit cards (D1.md, D2.md, D3.md)
+│   ├── asof_D1.csv             # 33-feature as-of knowability table for D1 (TM-RugPull)
 │   ├── raw/                    # Raw public datasets + SHA-256 manifests (manifest.json)
 │   ├── interim/                # Intermediate Parquet caches (git-ignored)
 │   └── processed/              # Cleaned feature tables & schemas (D1, D2 orig/noleak, D3)
@@ -75,16 +77,22 @@ Full per-file hashes are stored in `data/raw/*/manifest.json`.
 
 ## 4. Reproducing All Results (One Command)
 
-### A. Regenerate all Week 5 tables, SHAP attributions, figures, and manifest
+### A. Regenerate all tables, SHAP attributions, Phase 2 audits, figures, and manifest
 From the repository root:
 
 ```powershell
+# Core Week 5 ML + on-chain raw exports, tables, SHAP, figures, manifest:
 make results
 # Equivalent cross-platform command without GNU Make:
 python scripts/reproduce_results.py
+
+# Phase 2 leakage/shortcut audits (E1-E5, E7), fixed SDI, master table & figures:
+make audit
+# Equivalent without GNU Make:
+python scripts/run_phase2_audits.py
 ```
 
-This runs 5 steps in order: `export_week5_raw.py` → `build_week5_tables.py` → `run_shap_and_errors.py` → `make_paper_figures.py` → `generate_manifest.py`, outputting `results/raw/*.csv`, `results/tables/Tab_*.{csv,tex}`, `results/figures/Fig_*.{pdf,png}`, and `results/RESULTS_MANIFEST.csv`.
+`make results` runs `export_week5_raw.py` → `export_onchain_raw.py` → `build_week5_tables.py` → `run_shap_and_errors.py` → `make_paper_figures.py` → `generate_manifest.py`. `make audit` runs `run_e1_d1_asof_audit.py` → `run_e2_d2_pool_creation.py` → `run_e3_sdi_audit.py` → `run_e4_d3_source_audit.py` → `build_phase2_master_and_figures.py` → `generate_manifest.py` (`R1..R31`).
 
 ### B. Re-running Step 2–5 Training Pipelines (Optional)
 
@@ -102,8 +110,19 @@ python src/benchmark/run_tabpfn.py --dataset all --chunk-size 2000
 python src/benchmark/run_repro_baselines.py --dataset all --include-tabpfn
 ```
 
-### C. Smart Contracts (Anvil / Sepolia — Post-Week 5)
-Contracts in `contracts/contracts/` (`MockToken.vy`, `RugRiskRegistry.vy`, `GuardedPool.vy`) target Vyper `0.4.3`. When deploying to local Anvil or Sepolia testnet in the next milestone, configure `RPC_URL` and `REPORTER_PRIVATE_KEY` only inside git-ignored `.env` (never pass private keys on the command line or commit them).
+### C. Smart Contracts (`T3`–`T6`, Anvil / Sepolia Glamsterdam) & Interactive Demo
+Contracts in `contracts/contracts/` (`MockToken.vy`, `RugRiskRegistry.vy`, `GuardedPool.vy`, `UnguardedPool.vy`) target Vyper `0.4.3`. Live Sepolia (Glamsterdam hardfork) deployment metadata is recorded in `artifacts/sepolia_deployment.json` (`0x5F7437A61c4840D4F8117FB8eaB31A17Bb1fF0F9`, canonical RF `model_id = 0xdf413917...`). Configure `SEPOLIA_RPC_URL` and `REPORTER_PRIVATE_KEY` strictly inside git-ignored `.env` (never commit keys):
+
+```powershell
+# T3 functional & T4 Hypothesis fuzzing tests:
+python -m pytest contracts/tests/ --junitxml=results/raw/T3_T4_tests.xml
+# T5-01 Anvil gas profiling & 5-victim rug-pull simulation (requires local `anvil`):
+python contracts/scripts/step9_anvil_e8_gas.py
+# T5-02 Sepolia confirmation latency & T6 E2E hash verification (requires .env):
+python contracts/scripts/step9_sepolia_t5_t6.py --reuse --tx-count 15 --window-label evening_utc7
+# Launch interactive web demo:
+python demo/server.py
+```
 
 ---
 
