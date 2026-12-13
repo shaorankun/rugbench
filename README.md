@@ -21,7 +21,7 @@ rugbench/
 │   ├── data/                   # Download, verification, cleaning, D3 bytecode feature extraction
 │   ├── benchmark/              # Splits, 50-trial Optuna tuning, 5-seed train/eval, TabPFN, repro baselines
 │   ├── report/                 # Week 4 docx/workflow figure scripts
-│   └── reporter/               # Python on-chain reporter bridge (scheduled post-Week 5)
+│   └── reporter/               # Python on-chain reporter bridge (hashing.py, submit.py)
 ├── scripts/                    # Week 5 reproducible results pipeline (raw export, stats, SHAP, figures, manifest)
 ├── contracts/                  # Vyper 0.4.3 smart contracts (RugRiskRegistry.vy, GuardedPool.vy, MockToken.vy)
 ├── artifacts/
@@ -33,10 +33,10 @@ rugbench/
 │   ├── processed/              # TreeSHAP & error analysis summaries (JSON)
 │   ├── tables/                 # Paper-ready CSV + LaTeX booktabs tables (Tab_*.csv / .tex) + env_*.json
 │   ├── figures/                # Vector PDF + 300 DPI PNG paper figures (Fig_*.pdf / .png)
-│   ├── RESULTS_MANIFEST.csv    # Traceability map R1..R19 -> file -> raw source -> command -> commit
+│   ├── RESULTS_MANIFEST.csv    # Traceability map R1..R32 -> file -> raw source -> command -> commit
 │   └── DEVIATIONS.md           # Deviation log against the pre-registered Week 4 plan
 ├── report_lncs/                # Springer LNCS LaTeX report source (main.tex, references.bib)
-├── demo/                       # Streamlit demo app (scheduled for final milestone)
+├── demo/                       # Interactive EVM Forensics web demo (server.py + index.html, app.py)
 ├── Makefile                    # One-command regeneration (`make results`)
 ├── requirements.lock           # Canonical pinned Python dependencies
 └── .env.example                # Environment variable template (never commit .env or private keys)
@@ -92,7 +92,7 @@ make audit
 python scripts/run_phase2_audits.py
 ```
 
-`make results` runs `export_week5_raw.py` → `export_onchain_raw.py` → `build_week5_tables.py` → `run_shap_and_errors.py` → `make_paper_figures.py` → `generate_manifest.py`. `make audit` runs `run_e1_d1_asof_audit.py` → `run_e2_d2_pool_creation.py` → `run_e3_sdi_audit.py` → `run_e4_d3_source_audit.py` → `build_phase2_master_and_figures.py` → `generate_manifest.py` (`R1..R31`).
+`make results` runs `export_week5_raw.py` → `export_onchain_raw.py` → `build_week5_tables.py` → `run_shap_and_errors.py` → `make_paper_figures.py` → `generate_manifest.py`. `make audit` runs `run_e1_d1_asof_audit.py` → `run_e2_d2_pool_creation.py` → `run_e3_sdi_audit.py` → `run_e4_d3_source_audit.py` → `build_phase2_master_and_figures.py` → `generate_manifest.py` (`R1..R32`).
 
 ### B. Re-running Step 2–5 Training Pipelines (Optional)
 
