@@ -162,7 +162,10 @@ class RugBenchState:
         self.sc_df = self._read_csv("shortcut.csv")
         self.sc_tab = self._read_csv("shortcut_tabpfn.csv")
 
-        n_sep = len(self.sepolia_log_df) if not self.sepolia_log_df.empty else 0
+        if not self.sepolia_log_df.empty and "run_idx" in self.sepolia_log_df.columns:
+            n_sep = int(self.sepolia_log_df["run_idx"].max())
+        else:
+            n_sep = len(self.sepolia_log_df) if not self.sepolia_log_df.empty else 0
         self.sepolia_tokens = (
             set(self.df_test.iloc[:n_sep]["token_addr"].tolist()) if n_sep > 0 else set()
         )
@@ -357,13 +360,24 @@ class RugBenchState:
             if not self.sepolia_log_df.empty
             else []
         )
+        if not self.sepolia_log_df.empty:
+            cold_gas = self.sepolia_log_df[self.sepolia_log_df["gas_used"] > 200_000]["gas_used"]
+            warm_gas = self.sepolia_log_df[self.sepolia_log_df["gas_used"] <= 200_000]["gas_used"]
+            sep_cold_mean = (
+                round(float(cold_gas.mean()), 1)
+                if not cold_gas.empty
+                else round(float(self.sepolia_log_df["gas_used"].mean()), 1)
+            )
+            sep_warm_mean = round(float(warm_gas.mean()), 1) if not warm_gas.empty else 0.0
+        else:
+            sep_cold_mean = 0.0
+            sep_warm_mean = 0.0
         latency_stats = {
             "count": len(latencies),
             "median": round(float(np.median(latencies)), 3) if latencies else 0.0,
             "p95": round(float(np.percentile(latencies, 95)), 3) if latencies else 0.0,
-            "gas_mean": round(float(self.sepolia_log_df["gas_used"].mean()), 1)
-            if not self.sepolia_log_df.empty
-            else 0.0,
+            "gas_mean": sep_cold_mean,
+            "gas_warm_mean": sep_warm_mean,
             "t6_matches": int(self.sepolia_log_df["t6_hash_match"].sum())
             if not self.sepolia_log_df.empty
             else 0,

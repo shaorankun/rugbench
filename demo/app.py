@@ -543,7 +543,10 @@ sepolia_log_df = load_csv_safe(str(TABLES_DIR / "sepolia_latency.csv"))
 reporter_log_df = load_csv_safe(str(TABLES_DIR / "reporter_log.csv"))
 gas_df = load_csv_safe(str(TABLES_DIR / "gas_report.csv"))
 
-n_sepolia_logged = len(sepolia_log_df) if not sepolia_log_df.empty else 0
+if not sepolia_log_df.empty and "run_idx" in sepolia_log_df.columns:
+    n_sepolia_logged = int(sepolia_log_df["run_idx"].max())
+else:
+    n_sepolia_logged = len(sepolia_log_df) if not sepolia_log_df.empty else 0
 sepolia_tokens = set(df_test.iloc[:n_sepolia_logged]["token_addr"].tolist()) if n_sepolia_logged > 0 else set()
 
 reg_addr = deploy_info.get("registry_address", "")
@@ -595,7 +598,7 @@ with tab1:
     with ctl1:
         filter_mode = st.selectbox(
             "Lọc tập test D1",
-            ["Tất cả (200)", "Đã ghi Sepolia (3)", "Chỉ Rug Pull (1)", "Chỉ An toàn (0)"],
+            ["Tất cả (200)", f"Đã ghi Sepolia ({len(sepolia_tokens)})", "Chỉ Rug Pull (1)", "Chỉ An toàn (0)"],
         )
     if filter_mode.startswith("Đã ghi"):
         df_view = df_ordered[df_ordered["on_sepolia"]].reset_index(drop=True)
@@ -680,7 +683,7 @@ with tab1:
         ttl_sub = "Chọn token [Sepolia] để kiểm chứng live"
         hash_text = "Chưa có bản ghi"
         hash_cls = ""
-        hash_sub = "Mới gửi 3 token lên Sepolia testnet"
+        hash_sub = f"Mới gửi {len(sepolia_tokens)} token lên Sepolia testnet"
 
     st.markdown(
         f"""
