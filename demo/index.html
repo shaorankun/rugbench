@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RugBench EVM Forensics Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111210;
+      --rail: #171815;
+      --trace: #0C0D0B;
+      --hover: #1F211D;
+      --line: #2A2C27;
+      --line-strong: #3B3E37;
+      --fg: #ECECE6;
+      --fg-muted: #8E9187;
+      --amber: #E5B94C;
+      --amber-dim: rgba(229, 185, 76, 0.14);
+      --phosphor: #4ADE80;
+      --phosphor-dim: rgba(74, 222, 128, 0.12);
+      --coral: #F87171;
+      --coral-dim: rgba(248, 113, 113, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--amber);
+      outline-offset: 1px;
+    }
+
+    /* Full-Viewport Split-Pane Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* LEFT RAIL: Token Ledger */
+    .rail {
+      background: var(--rail);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 0;
+    }
+
+    .rail-head {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rail-brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .rail-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+
+    .net-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--phosphor);
+    }
+
+    .net-tag.offline {
+      color: var(--amber);
+    }
+
+    .rail-search {
+      width: 100%;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 6px 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+
+    .rail-search::placeholder {
+      color: var(--fg-muted);
+    }
+
+    .rail-filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      background: var(--trace);
+    }
+
+    .rf-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 5px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-muted);
+      cursor: pointer;
+    }
+
+    .rf-btn:last-child {
+      border-right: none;
+    }
+
+    .rf-btn.active {
+      background: var(--amber-dim);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .ledger-list {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 56px 40px 1fr 50px;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      padding: 8px 10px 8px 11px;
+      font-family: inherit;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .ledger-row:hover {
+      background: var(--hover);
+    }
+
+    .ledger-row.active {
+      background: var(--hover);
+      border-left-color: var(--amber);
+    }
+
+    .lr-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .lr-chain {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .lr-addr {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lr-score {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .lr-sep {
+      color: var(--amber);
+      font-size: 10px;
+      margin-left: 3px;
+    }
+
+    /* RIGHT MAIN WORKSPACE */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ctx-bar {
+      min-height: 44px;
+      border-bottom: 1px solid var(--line);
+      background: var(--rail);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      height: 44px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      cursor: pointer;
+    }
+
+    .mode-tab:hover {
+      color: var(--fg);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    .ctx-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+
+    .src-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--trace);
+    }
+
+    .src-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-muted);
+      cursor: pointer;
+    }
+
+    .src-btn.active {
+      background: var(--hover);
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .workspace-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 32px;
+      min-height: 0;
+    }
+
+    .view-pane {
+      display: none;
+    }
+
+    .view-pane.active {
+      display: block;
+    }
+
+    /* Section 1: Token Header & Threshold Ruler */
+    .inspect-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .tok-title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tok-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .flag-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+    }
+
+    .flag-text.rug { color: var(--coral); border-color: rgba(248, 113, 113, 0.45); background: var(--coral-dim); }
+    .flag-text.safe { color: var(--phosphor); border-color: rgba(74, 222, 128, 0.4); background: var(--phosphor-dim); }
+
+    .addr-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg-muted);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      color: var(--fg-muted);
+      padding: 2px 7px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .score-readout {
+      text-align: right;
+    }
+
+    .score-big {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .score-meta {
+      font-size: 12.5px;
+      color: var(--fg-muted);
+      margin-top: 2px;
+    }
+
+    /* Threshold Ruler */
+    .ruler-block {
+      padding: 14px 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ruler-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-bottom: 8px;
+    }
+
+    .ruler-track {
+      position: relative;
+      height: 22px;
+      background: var(--trace);
+      border: 1px solid var(--line);
+    }
+
+    .ruler-fill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      transition: width 180ms ease;
+    }
+
+    .ruler-thr {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      background: var(--amber);
+      z-index: 3;
+    }
+
+    .ruler-thr-lbl {
+      position: absolute;
+      top: -20px;
+      transform: translateX(-50%);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--fg-muted);
+      margin-top: 4px;
+    }
+
+    /* Section 2: GuardedPool + EVM Call Trace */
+    .evm-bench {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .evm-controls {
+      padding: 16px 20px 16px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .section-h {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--fg-muted);
+    }
+
+    .pool-reserve {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--fg-muted);
+      padding: 6px 8px;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    .swap-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-lbl {
+      display: block;
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+
+    .num-input, .est-box {
+      width: 100%;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 7px 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+    }
+
+    .est-box {
+      color: var(--amber);
+    }
+
+    .risk-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--fg);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .risk-check input {
+      accent-color: var(--amber);
+      width: 15px;
+      height: 15px;
+    }
+
+    .exec-btn {
+      width: 100%;
+      appearance: none;
+      background: var(--amber);
+      border: 1px solid var(--amber);
+      color: #111210;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exec-btn:hover {
+      background: #F0C65E;
+    }
+
+    .evm-trace-pane {
+      padding: 16px 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trace-terminal {
+      flex: 1;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .t-muted { color: var(--fg-muted); }
+    .t-amber { color: var(--amber); }
+    .t-green { color: var(--phosphor); }
+    .t-red { color: var(--coral); }
+
+    /* Section 3: Proof Matrix & SHAP Table */
+    .split-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .proof-col {
+      padding: 16px 20px 16px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .shap-col {
+      padding: 16px 0 16px 20px;
+    }
+
+    .grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .grid-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--fg-muted);
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .grid-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #20221E;
+      vertical-align: middle;
+      word-break: break-all;
+    }
+
+    .grid-table th.num, .grid-table td.num {
+      text-align: right;
+    }
+
+    .shap-bar-cell {
+      width: 150px;
+    }
+
+    .shap-track {
+      position: relative;
+      height: 12px;
+      background: var(--trace);
+      border: 1px solid #22241F;
+    }
+
+    .shap-zero {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line-strong);
+    }
+
+    .shap-fill {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+    }
+
+    .drawer-btn {
+      margin-top: 10px;
+      appearance: none;
+      background: var(--trace);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .drawer-btn:hover {
+      border-color: var(--amber);
+    }
+
+    /* Tab 2 & Tab 3 Styles */
+    .ratio-strip {
+      background: var(--trace);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .ratio-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 120px;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+
+    .ratio-track {
+      height: 16px;
+      background: var(--rail);
+      border: 1px solid var(--line);
+    }
+
+    .ratio-fill {
+      height: 100%;
+    }
+
+    .two-pane {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .pane-box {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .svg-plot {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--trace);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width: 980px) {
+      .workbench {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+      }
+      .rail {
+        height: 290px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .workspace {
+        height: auto;
+        overflow: visible;
+      }
+      .workspace-scroll {
+        overflow: visible;
+      }
+      .evm-bench, .split-bottom, .two-pane {
+        grid-template-columns: 1fr;
+      }
+      .evm-controls, .proof-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding-right: 0;
+      }
+      .evm-trace-pane, .shap-col {
+        padding-left: 0;
+      }
+      .ratio-row {
+        grid-template-columns: 135px 1fr 90px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="workbench">
+    <!-- LEFT RAIL: TOKEN LEDGER -->
+    <aside class="rail">
+      <div class="rail-head">
+        <div class="rail-brand">
+          <h1>RugBench</h1>
+          <span id="net-tag" class="net-tag">Sepolia #11155111</span>
+        </div>
+        <input id="rail-search" class="rail-search" type="search" placeholder="Tìm #row, 0x..., ETH, BSC" aria-label="Tìm token" />
+        <div class="rail-filters" id="filter-group">
+          <button class="rf-btn active" data-filter="all">Tất cả</button>
+          <button class="rf-btn" data-filter="sepolia">Sepolia</button>
+          <button class="rf-btn" data-filter="rug">Rug</button>
+          <button class="rf-btn" data-filter="safe">Sạch</button>
+        </div>
+      </div>
+      <div id="ledger-list" class="ledger-list" role="listbox" aria-label="Danh sách 200 token kiểm định"></div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="workspace">
+      <header class="ctx-bar">
+        <nav class="mode-tabs" role="tablist">
+          <button class="mode-tab" role="tab" aria-selected="true" data-tab="pane-inspect">Kiểm định Token</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-tab="pane-gas">Chi phí Gas &amp; Sepolia</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-tab="pane-bench">Kiểm toán 5 Mô hình</button>
+        </nav>
+        <div class="ctx-right">
+          <div class="src-switch" id="source-group">
+            <button class="src-btn active" data-source="sepolia">Sepolia RPC</button>
+            <button class="src-btn" data-source="offline">Cục bộ</button>
+          </div>
+          <a id="contract-link" class="mono" href="https://sepolia.etherscan.io" target="_blank" rel="noopener">Contract 0x...</a>
+        </div>
+      </header>
+
+      <div class="workspace-scroll">
+        <!-- PANE 1: INSPECT & EVM TRACE -->
+        <section id="pane-inspect" class="view-pane active">
+          <div class="inspect-head">
+            <div>
+              <div class="tok-title-line">
+                <h2 id="tok-heading" class="tok-title">Token Row #--</h2>
+                <span id="tok-flag" class="flag-text">--</span>
+                <span id="tok-sha-flag" class="flag-text">--</span>
+              </div>
+              <div class="addr-line">
+                <span id="tok-addr" class="mono">0x0000000000000000000000000000000000000000</span>
+                <button type="button" id="copy-addr" class="copy-btn">Copy</button>
+                <span id="tok-chain-meta"></span>
+              </div>
+            </div>
+            <div class="score-readout">
+              <div id="score-big" class="score-big">--%</div>
+              <div id="score-bps-sub" class="score-meta">-- / 10,000 bps</div>
+            </div>
+          </div>
+
+          <!-- Threshold Ruler -->
+          <div class="ruler-block">
+            <div class="ruler-caption">
+              <span>Thước đo điểm rủi ro on-chain (0 tới 10,000 bps)</span>
+              <span id="ruler-summary" class="mono">Ngưỡng val: 5,000 bps</span>
+            </div>
+            <div class="ruler-track">
+              <div id="ruler-fill" class="ruler-fill" style="width:0%;background:var(--coral);"></div>
+              <div id="ruler-thr" class="ruler-thr" style="left:50%">
+                <span id="ruler-thr-lbl" class="ruler-thr-lbl">5,000</span>
+              </div>
+            </div>
+            <div class="ruler-ticks">
+              <span>0</span><span>2,500</span><span>5,000</span><span>7,500</span><span>10,000</span>
+            </div>
+          </div>
+
+          <!-- GuardedPool Simulation + EVM Call Trace -->
+          <div class="evm-bench">
+            <div class="evm-controls">
+              <h3 class="section-h">
+                <span>Mô phỏng GuardedPool.vy</span>
+                <span class="section-sub">x * y = k, phí 0.3%</span>
+              </h3>
+              <div id="pool-reserve" class="pool-reserve">Pool: 1,000 mWETH / 10,000 TOKEN</div>
+              <div class="swap-row">
+                <div>
+                  <label class="input-lbl" for="swap-amount">Trả vào (mWETH)</label>
+                  <input id="swap-amount" class="num-input" type="number" min="0.1" max="1000" step="1" value="10" />
+                </div>
+                <div>
+                  <span class="input-lbl">Nhận ra (ước tính)</span>
+                  <div id="est-out" class="est-box">98.71</div>
+                </div>
+              </div>
+              <label class="risk-check">
+                <input type="checkbox" id="accept-risk" />
+                <span>Chấp nhận rủi ro (<span class="mono">_accept_risk = true</span>)</span>
+              </label>
+              <button type="button" id="exec-swap" class="exec-btn">Thực thi Swap</button>
+            </div>
+
+            <div class="evm-trace-pane">
+              <h3 class="section-h">
+                <span>EVM Call Trace</span>
+                <span id="trace-status-lbl" class="section-sub mono">STATICCALL live</span>
+              </h3>
+              <pre id="trace-terminal" class="trace-terminal">Đang tải trace...</pre>
+            </div>
+          </div>
+
+          <!-- Cryptographic Proof + SHAP Table -->
+          <div class="split-bottom">
+            <div class="proof-col">
+              <h3 class="section-h">
+                <span>Đối chiếu mật mã (Local và Sepolia)</span>
+                <span id="proof-src-lbl" class="section-sub">Sepolia RPC</span>
+              </h3>
+              <table class="grid-table">
+                <thead>
+                  <tr><th>Trường dữ liệu</th><th>Giá trị</th><th>Khớp</th></tr>
+                </thead>
+                <tbody id="proof-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="shap-col">
+              <h3 class="section-h">
+                <span id="shap-heading">Đóng góp đặc trưng SHAP (Top 12)</span>
+                <span class="section-sub">Trái giảm rủi ro / Phải tăng rủi ro</span>
+              </h3>
+              <table class="grid-table">
+                <thead>
+                  <tr><th>Đặc trưng</th><th class="num">Giá trị</th><th class="shap-bar-cell">Phân kỳ trục 0</th><th class="num">SHAP</th></tr>
+                </thead>
+                <tbody id="shap-tbody"></tbody>
+              </table>
+              <button type="button" id="toggle-all-shap" class="drawer-btn">Hiển thị đủ 33 đặc trưng</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 2: GAS & SEPOLIA -->
+        <section id="pane-gas" class="view-pane">
+          <div id="glam-strip" class="ratio-strip"></div>
+
+          <div class="two-pane">
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>Lịch đo Gas trên Anvil (T5-01, 5 lần chạy)</span>
+                <span class="section-sub">Đơn vị: gas</span>
+              </h3>
+              <table class="grid-table">
+                <thead>
+                  <tr><th>Hàm hợp đồng</th><th class="num">Lô</th><th class="num">Trung bình</th><th class="num">Độ lệch</th><th class="num">Gas / token</th></tr>
+                </thead>
+                <tbody id="anvil-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>Nhật ký giao dịch thực tế trên Sepolia (T5-02 &amp; T6)</span>
+                <span id="sep-summary-sub" class="section-sub">Glamsterdam hardfork</span>
+              </h3>
+              <table class="grid-table">
+                <thead>
+                  <tr><th>Khung đo</th><th class="num">Block</th><th class="num">Gas</th><th class="num">Độ trễ</th><th>T6</th><th>Etherscan</th></tr>
+                </thead>
+                <tbody id="sepolia-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 3: 5-MODEL BENCHMARK & SDI -->
+        <section id="pane-bench" class="view-pane">
+          <div class="two-pane">
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>D1 (TM-RugPull): MCC năm mô hình</span>
+                <span class="section-sub">200 dự án kiểm tra theo thời gian</span>
+              </h3>
+              <div id="d1-bars"></div>
+            </div>
+
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>D2 (SolRPDS): Rò rỉ (orig) và Bỏ lộ đề (noleak / 10k)</span>
+                <span class="section-sub">MCC trên tập kiểm tra</span>
+              </h3>
+              <div id="d2-bars"></div>
+            </div>
+          </div>
+
+          <div class="two-pane">
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>D3 (RPHunter): Cú sụt điểm khi khóa compiler bzzr0</span>
+                <span class="section-sub">Trái: cùng nhóm bzzr0 / Phải: hỗn hợp (all)</span>
+              </h3>
+              <svg id="sdi-collapse-svg" class="svg-plot" viewBox="0 0 560 215"></svg>
+            </div>
+
+            <div class="pane-box">
+              <h3 class="section-h">
+                <span>Bảng chỉ số học vẹt compiler (SDI)</span>
+                <span class="section-sub">SDI = F1(all) - F1(bzzr0)</span>
+              </h3>
+              <table class="grid-table">
+                <thead>
+                  <tr><th>Mô hình</th><th class="num">all</th><th class="num">era_only</th><th class="num">no_era</th><th class="num">bzzr0</th><th class="num">SDI</th></tr>
+                </thead>
+                <tbody id="sdi-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      boot: null,
+      filter: "all",
+      query: "",
+      source: "sepolia",
+      selectedRowId: null,
+      detail: null,
+      showAllShap: false,
+      clickedSwap: false,
+    };
+
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const fmtNum = (n, dec = 0) =>
+      Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+    const shortHex = (h, a = 14, b = 8) =>
+      !h || h.length <= a + b + 3 ? h || "" : `${h.slice(0, a)}...${h.slice(-b)}`;
+
+    function copyText(btn, text) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = old), 1100);
+      });
+    }
+
+    // Tab navigation
+    document.querySelectorAll(".mode-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".view-pane").forEach((p) => {
+          p.classList.toggle("active", p.id === target);
+        });
+      });
+    });
+
+    // Left rail filters & search
+    document.querySelectorAll("#filter-group .rf-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-group .rf-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderLedgerList();
+      });
+    });
+
+    document.getElementById("rail-search").addEventListener("input", (e) => {
+      state.query = e.target.value.trim().toLowerCase();
+      renderLedgerList();
+    });
+
+    document.querySelectorAll("#source-group .src-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#source-group .src-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.source = btn.dataset.source;
+        if (state.selectedRowId !== null) loadTokenDetail(state.selectedRowId);
+      });
+    });
+
+    document.getElementById("copy-addr").addEventListener("click", (e) => {
+      if (state.detail) copyText(e.target, state.detail.token_addr);
+    });
+
+    document.getElementById("swap-amount").addEventListener("input", () => renderEvmTrace(false));
+    document.getElementById("accept-risk").addEventListener("change", () => renderEvmTrace(false));
+    document.getElementById("exec-swap").addEventListener("click", () => {
+      state.clickedSwap = true;
+      renderEvmTrace(true);
+    });
+
+    document.getElementById("toggle-all-shap").addEventListener("click", () => {
+      state.showAllShap = !state.showAllShap;
+      document.getElementById("toggle-all-shap").textContent = state.showAllShap
+        ? "Thu gọn về Top 12"
+        : "Hiển thị đủ 33 đặc trưng";
+      if (state.detail) renderShapTable(state.detail.shap_features || []);
+    });
+
+    function renderLedgerList() {
+      const tokens = (state.boot && state.boot.tokens) || [];
+      const filtered = tokens.filter((t) => {
+        if (state.filter === "sepolia" && !t.on_sepolia) return false;
+        if (state.filter === "rug" && t.label !== 1) return false;
+        if (state.filter === "safe" && t.label !== 0) return false;
+        if (state.query) {
+          const hay = `#${t.row_id} ${t.chain} ${t.token_addr}`.toLowerCase();
+          if (!hay.includes(state.query)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("ledger-list");
+      listEl.innerHTML = filtered
+        .map((t) => {
+          const active = t.row_id === state.selectedRowId ? "active" : "";
+          const scColor = t.p_rug >= 0.5 ? "var(--coral)" : "var(--phosphor)";
+          const sepMark = t.on_sepolia ? '<span class="lr-sep" title="Đã ghi Sepolia">SEP</span>' : "";
+          return `<button type="button" class="ledger-row ${active}" data-rid="${t.row_id}">
+            <span class="lr-id">#${t.row_id}${sepMark}</span>
+            <span class="lr-chain">${esc(t.chain)}</span>
+            <span class="lr-addr">${esc(shortHex(t.token_addr, 7, 5))}</span>
+            <span class="lr-score" style="color:${scColor}">${(t.p_rug * 100).toFixed(0)}%</span>
+          </button>`;
+        })
+        .join("");
+
+      listEl.querySelectorAll(".ledger-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.clickedSwap = false;
+          const rid = Number(btn.dataset.rid);
+          listEl.querySelectorAll(".ledger-row").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadTokenDetail(rid);
+        });
+      });
+
+      if (filtered.length > 0 && !filtered.some((t) => t.row_id === state.selectedRowId)) {
+        const firstRid = filtered[0].row_id;
+        listEl.querySelector(`.ledger-row[data-rid="${firstRid}"]`)?.classList.add("active");
+        loadTokenDetail(firstRid);
+      }
+    }
+
+    async function loadTokenDetail(rowId) {
+      state.selectedRowId = rowId;
+      const resp = await fetch(`/api/token/${rowId}?source=${encodeURIComponent(state.source)}`);
+      const detail = await resp.json();
+      state.detail = detail;
+      renderTokenDetail(detail);
+    }
+
+    function renderTokenDetail(d) {
+      const oc = d.onchain || {};
+      const recorded = Boolean(oc.recorded);
+      const thrBps = d.val_threshold_bps || 5000;
+
+      document.getElementById("tok-heading").textContent = `Token Row #${d.row_id}`;
+      const flagEl = document.getElementById("tok-flag");
+      flagEl.textContent = d.label === 1 ? "Nhãn thật: Rug Pull (1)" : "Nhãn thật: An toàn (0)";
+      flagEl.className = "flag-text " + (d.label === 1 ? "rug" : "safe");
+
+      const shaEl = document.getElementById("tok-sha-flag");
+      if (recorded) {
+        shaEl.textContent = d.hash_match ? "Sepolia SHA-256 Khớp 100%" : "SHA-256 Sai lệch";
+        shaEl.className = "flag-text " + (d.hash_match ? "safe" : "rug");
+      } else {
+        shaEl.textContent = "Chưa ghi Sepolia";
+        shaEl.className = "flag-text";
+      }
+
+      document.getElementById("tok-addr").textContent = d.token_addr;
+      document.getElementById("tok-chain-meta").textContent = `Chuỗi ${d.chain}`;
+
+      const bigEl = document.getElementById("score-big");
+      bigEl.textContent = `${(d.p_rug * 100).toFixed(2)}%`;
+      bigEl.style.color = d.p_rug >= 0.5 ? "var(--coral)" : "var(--phosphor)";
+      document.getElementById("score-bps-sub").textContent = `${fmtNum(d.score_bps)} / 10,000 bps`;
+
+      // Ruler
+      const pctScore = Math.max(0, Math.min(100, d.score_bps / 100));
+      const pctThr = Math.max(0, Math.min(100, thrBps / 100));
+      const fill = document.getElementById("ruler-fill");
+      fill.style.width = `${pctScore.toFixed(1)}%`;
+      fill.style.background = d.score_bps >= thrBps ? "var(--coral)" : "var(--phosphor)";
+      document.getElementById("ruler-thr").style.left = `${pctThr.toFixed(1)}%`;
+      document.getElementById("ruler-thr-lbl").textContent = `Ngưỡng ${fmtNum(thrBps)}`;
+      document.getElementById("ruler-summary").textContent =
+        `Điểm: ${fmtNum(d.score_bps)} bps | Ngưỡng val: ${fmtNum(thrBps)} bps`;
+
+      document.getElementById("pool-reserve").textContent = `Pool: 1,000 mWETH / 10,000 ROW-${d.row_id}`;
+
+      // Proof table
+      document.getElementById("proof-src-lbl").textContent =
+        state.source === "sepolia" ? "Truy vấn Sepolia trực tiếp" : "Nhật ký cục bộ";
+
+      const proofRows = [
+        ["score (uint16)", fmtNum(d.score_bps), recorded ? fmtNum(oc.score) : "Chưa có", recorded ? oc.score === d.score_bps : null],
+        ["feature_hash", d.local_feature_hash, recorded ? oc.feature_hash : null, recorded ? oc.feature_hash.toLowerCase() === d.local_feature_hash.toLowerCase() : null],
+        ["model_id", d.local_model_id, recorded ? oc.model_id : null, recorded ? oc.model_id.toLowerCase() === d.local_model_id.toLowerCase() : null],
+        ["TTL hiệu lực", "604,800s (7 ngày)", recorded ? (oc.is_fresh ? "Còn hạn" : "Hết hạn") : "Chưa có", recorded ? oc.is_fresh : null],
+        ["Reporter", "Off-chain AI", recorded ? oc.reporter : null, recorded ? true : null],
+      ];
+
+      document.getElementById("proof-tbody").innerHTML = proofRows
+        .map(([k, loc, onch, ok]) => {
+          const isHex = String(loc).startsWith("0x");
+          const valDisplay = onch
+            ? isHex
+              ? `<span class="mono">${esc(shortHex(onch, 12, 6))}</span> <button type="button" class="copy-btn" data-copy="${esc(onch)}">Copy</button>`
+              : esc(onch)
+            : `<span class="t-muted">${isHex ? esc(shortHex(loc, 12, 6)) + " (local)" : "Chưa ghi chuỗi"}</span>`;
+          const status =
+            ok === null
+              ? `<span class="t-muted">—</span>`
+              : ok
+                ? `<span class="t-green mono">MATCH</span>`
+                : `<span class="t-red mono">DIFF</span>`;
+          return `<tr><th>${k}</th><td>${valDisplay}</td><td>${status}</td></tr>`;
+        })
+        .join("");
+
+      document.querySelectorAll("#proof-tbody .copy-btn").forEach((b) => {
+        b.addEventListener("click", () => copyText(b, b.dataset.copy));
+      });
+
+      renderShapTable(d.shap_features || []);
+      renderEvmTrace(state.clickedSwap);
+    }
+
+    function renderShapTable(feats) {
+      const list = state.showAllShap ? feats : feats.slice(0, 12);
+      document.getElementById("shap-heading").textContent = state.showAllShap
+        ? "Đóng góp đặc trưng SHAP (Toàn bộ 33 cột)"
+        : "Đóng góp đặc trưng SHAP (Top 12)";
+
+      const maxAbs = Math.max(0.001, ...feats.map((x) => x.abs_impact));
+      document.getElementById("shap-tbody").innerHTML = list
+        .map((item) => {
+          const pctW = Math.min(48, (item.abs_impact / maxAbs) * 48);
+          const isPos = item.shap_impact >= 0;
+          const barStyle = isPos
+            ? `left:50%;width:${pctW.toFixed(1)}%;background:var(--coral);`
+            : `left:${(50 - pctW).toFixed(1)}%;width:${pctW.toFixed(1)}%;background:var(--phosphor);`;
+          const valStr = item.value === null ? "NaN" : item.value.toFixed(3);
+          const sign = isPos ? "+" : "";
+          const cls = isPos ? "t-red" : "t-green";
+          return `<tr>
+            <td class="mono">${esc(item.feature)}</td>
+            <td class="num mono">${valStr}</td>
+            <td class="shap-bar-cell">
+              <div class="shap-track"><div class="shap-zero"></div><div class="shap-fill" style="${barStyle}"></div></div>
+            </td>
+            <td class="num mono ${cls}">${sign}${item.shap_impact.toFixed(4)}</td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    function renderEvmTrace(explicit) {
+      const d = state.detail;
+      if (!d) return;
+      const oc = d.onchain || {};
+      const recorded = Boolean(oc.recorded);
+      const thrBps = d.val_threshold_bps || 5000;
+      const effHighRisk = recorded ? Boolean(oc.is_high_risk) : d.score_bps >= thrBps;
+      const effScore = recorded ? oc.score : d.score_bps;
+
+      const amtIn = Math.max(0.1, Number(document.getElementById("swap-amount").value || 10));
+      const acceptRisk = document.getElementById("accept-risk").checked;
+      const amtOut = (amtIn * 997.0 * 10000.0) / (1000.0 * 1000.0 + amtIn * 997.0);
+      document.getElementById("est-out").textContent = `${amtOut.toFixed(2)} ROW-${d.row_id}`;
+
+      const regAddr = (state.boot && state.boot.sepolia && state.boot.sepolia.registry_address) || "0x5F74...fF0F9";
+      const srcNote = recorded ? "Sepolia live" : "Mô phỏng theo điểm AI";
+      document.getElementById("trace-status-lbl").textContent = explicit ? `Đã chạy (${srcNote})` : `Preview (${srcNote})`;
+
+      const lines = [
+        `<span class="t-amber">[0] CALL GuardedPool.swap</span>(tokenIn=mWETH, amountIn=${amtIn.toFixed(2)}, minOut=1, acceptRisk=${acceptRisk})`,
+        `  <span class="t-muted">├─ [1] STATICCALL RugRiskRegistry(${shortHex(regAddr, 8, 6)}).is_high_risk(${shortHex(d.token_addr, 8, 6)})</span>`,
+        `  <span class="t-muted">│    └─ return ${effHighRisk}  // score=${effScore}, threshold=${thrBps}, fresh=${recorded ? oc.is_fresh : "sim"}</span>`,
+      ];
+
+      if (effHighRisk && !acceptRisk) {
+        lines.push(`  <span class="t-red">└─ REVERT "high-risk token"</span>`);
+        lines.push(`<span class="t-red">Kết luận: Giao dịch bị hủy nguyên tử, bảo toàn ${amtIn.toFixed(2)} mWETH.</span>`);
+      } else if (effHighRisk && acceptRisk) {
+        lines.push(`  <span class="t-amber">├─ [2] LOG RiskWarning(user=msg.sender, token=ROW-${d.row_id}, score=${effScore})</span>`);
+        lines.push(`  <span class="t-green">└─ RETURN amountOut = ${amtOut.toFixed(4)} ROW-${d.row_id} (fee 0.3%)</span>`);
+      } else {
+        lines.push(`  <span class="t-green">└─ RETURN amountOut = ${amtOut.toFixed(4)} ROW-${d.row_id} (fee 0.3%)</span>`);
+      }
+
+      document.getElementById("trace-terminal").innerHTML = lines.join("\n");
+    }
+
+    function renderGasAndBench(boot) {
+      // Tab 2: Glamsterdam ratio + Anvil + Sepolia
+      const gas = boot.gas_report || [];
+      const findOp = (k) => gas.find((r) => r.operation === k) || {};
+      const cold = Number(findOp("submit_score_cold").gas_mean || 0);
+      const warm = Number(findOp("submit_score_warm").gas_mean || 0);
+      const b50 = Number(findOp("submit_batch_50").gas_per_token || 0);
+      const ls = boot.latency_stats || {};
+      const sepGas = Number(ls.gas_mean || 0);
+      const maxCmp = Math.max(1, cold, sepGas);
+
+      document.getElementById("glam-strip").innerHTML = `
+        <div class="section-h" style="margin-bottom:4px;">
+          <span>Tác động Hardfork Glamsterdam trên Sepolia (06/10/2026) tới lệnh submit_score</span>
+          <span class="mono t-amber">${cold ? (sepGas / cold).toFixed(2) : 0}x gas trên Sepolia</span>
+        </div>
+        <div class="ratio-row">
+          <span>Anvil (EVM chuẩn, cold 6 slots)</span>
+          <div class="ratio-track"><div class="ratio-fill" style="width:${((cold / maxCmp) * 100).toFixed(1)}%;background:var(--phosphor)"></div></div>
+          <span class="mono" style="text-align:right">${fmtNum(cold)} gas</span>
+        </div>
+        <div class="ratio-row">
+          <span>Sepolia (Glamsterdam thực đo)</span>
+          <div class="ratio-track"><div class="ratio-fill" style="width:${((sepGas / maxCmp) * 100).toFixed(1)}%;background:var(--amber)"></div></div>
+          <span class="mono t-amber" style="text-align:right">${fmtNum(sepGas)} gas</span>
+        </div>
+        <div class="ratio-row">
+          <span>Anvil warm overwrite / Batch-50</span>
+          <div class="ratio-track"><div class="ratio-fill" style="width:${((warm / maxCmp) * 100).toFixed(1)}%;background:var(--fg-muted)"></div></div>
+          <span class="mono" style="text-align:right">${fmtNum(warm)} / ${fmtNum(b50, 0)}</span>
+        </div>
+      `;
+
+      document.getElementById("anvil-tbody").innerHTML = gas
+        .map(
+          (r) => `<tr>
+            <td class="mono">${esc(r.operation)}</td>
+            <td class="num mono">${r.batch_size}</td>
+            <td class="num mono">${fmtNum(r.gas_mean, 1)}</td>
+            <td class="num mono t-muted">${fmtNum(r.gas_std, 1)}</td>
+            <td class="num mono">${fmtNum(r.gas_per_token, 1)}</td>
+          </tr>`
+        )
+        .join("");
+
+      document.getElementById("sep-summary-sub").textContent =
+        `Median ${Number(ls.median || 0).toFixed(2)}s · P95 ${Number(ls.p95 || 0).toFixed(2)}s · T6 ${ls.t6_matches || 0}/${ls.count || 0}`;
+
+      document.getElementById("sepolia-tbody").innerHTML = (boot.sepolia_latency || [])
+        .map((r) => {
+          const txHex = "0x" + String(r.tx_hash).replace(/^0x/, "");
+          return `<tr>
+            <td>${esc(r.window)}</td>
+            <td class="num mono">${r.block_number}</td>
+            <td class="num mono">${fmtNum(r.gas_used)}</td>
+            <td class="num mono">${Number(r.latency_s).toFixed(2)}s</td>
+            <td class="mono t-green">${r.t6_hash_match ? "OK" : "DIFF"}</td>
+            <td><a class="mono" href="https://sepolia.etherscan.io/tx/${txHex}" target="_blank" rel="noopener">${txHex.slice(0, 10)}...</a></td>
+          </tr>`;
+        })
+        .join("");
+
+      // Tab 3: D1, D2 horizontal comparison + D3 Collapse Range SVG
+      const bench = boot.benchmark || {};
+      const d1 = bench.d1 || [];
+      document.getElementById("d1-bars").innerHTML = d1
+        .map((r) => {
+          const w = Math.max(0, Math.min(100, r.mcc_mean * 100));
+          return `<div class="ratio-row" style="grid-template-columns:80px 1fr 130px;">
+            <span class="mono"><strong>${esc(r.method.toUpperCase())}</strong></span>
+            <div class="ratio-track"><div class="ratio-fill" style="width:${w.toFixed(1)}%;background:var(--phosphor)"></div></div>
+            <span class="mono" style="text-align:right">MCC ${r.mcc_mean.toFixed(4)}</span>
+          </div>`;
+        })
+        .join("");
+
+      const d2 = bench.d2 || [];
+      const methodsD2 = ["LR", "RF", "XGB", "LGBM", "TABPFN"];
+      document.getElementById("d2-bars").innerHTML = methodsD2
+        .map((m) => {
+          const rows = d2.filter((r) => r.method.toUpperCase() === m);
+          const orig = rows.find((r) => r.setting === "d2_orig")?.mcc_mean;
+          const nl = rows.find((r) => r.setting === "d2_noleak")?.mcc_mean;
+          const f10 = rows.find((r) => r.setting === "d2_noleak_fair10k")?.mcc_mean;
+          const val = nl ?? f10 ?? 0;
+          return `<div class="ratio-row" style="grid-template-columns:80px 1fr 220px;">
+            <span class="mono"><strong>${m}</strong></span>
+            <div class="ratio-track"><div class="ratio-fill" style="width:${(val / 0.5 * 100).toFixed(1)}%;background:var(--amber)"></div></div>
+            <span class="mono t-muted" style="text-align:right">orig ${orig !== undefined ? orig.toFixed(3) : "-"} / nl ${val.toFixed(3)}</span>
+          </div>`;
+        })
+        .join("");
+
+      // D3 Collapse Range SVG
+      const sdi = bench.d3_sdi || [];
+      const W = 560;
+      const H = 215;
+      const pad = { top: 24, right: 24, bottom: 28, left: 72 };
+      const plotW = W - pad.left - pad.right;
+      const rowH = (H - pad.top - pad.bottom) / Math.max(1, sdi.length);
+      let svg = "";
+
+      [0, 0.25, 0.5, 0.75, 1.0].forEach((t) => {
+        const x = pad.left + t * plotW;
+        svg += `<line x1="${x}" y1="${pad.top - 6}" x2="${x}" y2="${H - pad.bottom}" stroke="#262823" stroke-width="1"/>`;
+        svg += `<text x="${x}" y="${H - 9}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8E9187">${t.toFixed(2)}</text>`;
+      });
+
+      sdi.forEach((r, i) => {
+        const y = pad.top + i * rowH + rowH / 2;
+        const xLow = pad.left + r.f1_same_era_bzzr0 * plotW;
+        const xHigh = pad.left + r.f1_all * plotW;
+        svg += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#ECECE6">${esc(r.method.toUpperCase())}</text>`;
+        svg += `<line x1="${xLow}" y1="${y}" x2="${xHigh}" y2="${y}" stroke="#F87171" stroke-width="2.5"/>`;
+        svg += `<circle cx="${xLow}" cy="${y}" r="4.5" fill="#F87171"/>`;
+        svg += `<circle cx="${xHigh}" cy="${y}" r="4.5" fill="#4ADE80"/>`;
+        svg += `<text x="${xLow + 8}" y="${y - 6}" font-family="IBM Plex Mono, monospace" font-size="10" fill="#F87171">${r.f1_same_era_bzzr0.toFixed(3)}</text>`;
+        svg += `<text x="${xHigh - 6}" y="${y - 6}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4ADE80">${r.f1_all.toFixed(3)}</text>`;
+      });
+      document.getElementById("sdi-collapse-svg").innerHTML = svg;
+
+      document.getElementById("sdi-tbody").innerHTML = sdi
+        .map(
+          (r) => `<tr>
+            <td class="mono"><strong>${esc(r.method.toUpperCase())}</strong></td>
+            <td class="num mono">${Number(r.f1_all).toFixed(4)}</td>
+            <td class="num mono">${Number(r.f1_era_only).toFixed(4)}</td>
+            <td class="num mono">${Number(r.f1_no_era).toFixed(4)}</td>
+            <td class="num mono t-red">${Number(r.f1_same_era_bzzr0).toFixed(4)}</td>
+            <td class="num mono t-amber" style="font-weight:700">${Number(r.sdi_f1).toFixed(4)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    async function init() {
+      const resp = await fetch("/api/bootstrap");
+      const boot = await resp.json();
+      state.boot = boot;
+
+      const sep = boot.sepolia || {};
+      const tag = document.getElementById("net-tag");
+      if (sep.rpc_connected) {
+        tag.classList.remove("offline");
+        tag.textContent = "Sepolia #11155111";
+      } else {
+        tag.classList.add("offline");
+        tag.textContent = "Offline Log";
+        state.source = "offline";
+        document.querySelectorAll("#source-group .src-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.source === "offline");
+        });
+      }
+
+      if (sep.registry_address) {
+        const link = document.getElementById("contract-link");
+        link.href = `https://sepolia.etherscan.io/address/${sep.registry_address}`;
+        link.textContent = `Contract ${shortHex(sep.registry_address, 6, 4)}`;
+      }
+
+      renderGasAndBench(boot);
+      renderLedgerList();
+    }
+
+    init();
+  </script>
+</body>
+</html>

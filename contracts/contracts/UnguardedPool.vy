@@ -1,0 +1,125 @@
+# pragma version ^0.4.0
+"""
+UnguardedPool.vy — Baseline constant-product (x * y = k) AMM pool WITHOUT
+RugRiskRegistry protection (RugBench, Group 5 - IS355).
+Used as the clean gas baseline for I4 / T5-01 comparison against GuardedPool.vy.
+"""
+
+interface IERC20:
+    def transfer(_to: address, _value: uint256) -> bool: nonpayable
+    def transferFrom(_from: address, _to: address, _value: uint256) -> bool: nonpayable
+
+event LiquidityAdded:
+    provider: indexed(address)
+    amount_a: uint256
+    amount_b: uint256
+    shares: uint256
+
+event LiquidityRemoved:
+    provider: indexed(address)
+    amount_a: uint256
+    amount_b: uint256
+    shares: uint256
+
+event Swap:
+    trader: indexed(address)
+    token_in: indexed(address)
+    amount_in: uint256
+    amount_out: uint256
+
+token_a: public(immutable(address))
+token_b: public(immutable(address))
+
+reserve_a: public(uint256)
+reserve_b: public(uint256)
+total_shares: public(uint256)
+shares: public(HashMap[address, uint256])
+
+
+@deploy
+def __init__(_token_a: address, _token_b: address):
+    assert _token_a != empty(address) and _token_b != empty(address), "zero token"
+    assert _token_a != _token_b, "identical tokens"
+    token_a = _token_a
+    token_b = _token_b
+
+
+@external
+@nonreentrant
+def add_liquidity(_amount_a: uint256, _amount_b: uint256) -> uint256:
+    assert _amount_a > 0 and _amount_b > 0, "zero amount"
+
+    minted: uint256 = 0
+    if self.total_shares == 0:
+        minted = isqrt(_amount_a * _amount_b)
+    else:
+        share_a: uint256 = (_amount_a * self.total_shares) // self.reserve_a
+        share_b: uint256 = (_amount_b * self.total_shares) // self.reserve_b
+        minted = min(share_a, share_b)
+
+    assert minted > 0, "zero shares"
+    self.shares[msg.sender] += minted
+    self.total_shares += minted
+    self.reserve_a += _amount_a
+    self.reserve_b += _amount_b
+
+    assert extcall IERC20(token_a).transferFrom(msg.sender, self, _amount_a), "transfer_a failed"
+    assert extcall IERC20(token_b).transferFrom(msg.sender, self, _amount_b), "transfer_b failed"
+
+    log LiquidityAdded(provider=msg.sender, amount_a=_amount_a, amount_b=_amount_b, shares=minted)
+    return minted
+
+
+@external
+@nonreentrant
+def remove_liquidity(_shares: uint256) -> (uint256, uint256):
+    assert _shares > 0, "zero shares"
+    assert self.shares[msg.sender] >= _shares, "insufficient shares"
+    assert self.total_shares > 0, "empty pool"
+
+    amount_a: uint256 = (_shares * self.reserve_a) // self.total_shares
+    amount_b: uint256 = (_shares * self.reserve_b) // self.total_shares
+    assert amount_a > 0 and amount_b > 0, "zero output"
+
+    self.shares[msg.sender] -= _shares
+    self.total_shares -= _shares
+    self.reserve_a -= amount_a
+    self.reserve_b -= amount_b
+
+    assert extcall IERC20(token_a).transfer(msg.sender, amount_a), "transfer_a failed"
+    assert extcall IERC20(token_b).transfer(msg.sender, amount_b), "transfer_b failed"
+
+    log LiquidityRemoved(provider=msg.sender, amount_a=amount_a, amount_b=amount_b, shares=_shares)
+    return amount_a, amount_b
+
+
+@external
+@nonreentrant
+def swap(_token_in: address, _amount_in: uint256, _min_out: uint256) -> uint256:
+    assert _token_in == token_a or _token_in == token_b, "invalid token"
+    assert _amount_in > 0, "zero amount"
+
+    is_a: bool = _token_in == token_a
+    token_out: address = token_b if is_a else token_a
+    res_in: uint256 = self.reserve_a if is_a else self.reserve_b
+    res_out: uint256 = self.reserve_b if is_a else self.reserve_a
+    assert res_in > 0 and res_out > 0, "empty pool"
+
+    amount_in_with_fee: uint256 = _amount_in * 997
+    amount_out: uint256 = (amount_in_with_fee * res_out) // (res_in * 1000 + amount_in_with_fee)
+    assert amount_out >= _min_out and amount_out > 0, "slippage exceeded"
+    assert amount_out < res_out, "insufficient liquidity"
+
+    # Checks-Effects-Interactions: cập nhật state TRƯỚC khi gọi extcall
+    if is_a:
+        self.reserve_a += _amount_in
+        self.reserve_b -= amount_out
+    else:
+        self.reserve_b += _amount_in
+        self.reserve_a -= amount_out
+
+    assert extcall IERC20(_token_in).transferFrom(msg.sender, self, _amount_in), "transfer_in failed"
+    assert extcall IERC20(token_out).transfer(msg.sender, amount_out), "transfer_out failed"
+
+    log Swap(trader=msg.sender, token_in=_token_in, amount_in=_amount_in, amount_out=amount_out)
+    return amount_out

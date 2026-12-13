@@ -138,7 +138,6 @@ def swap(_token_in: address, _amount_in: uint256, _min_out: uint256, _accept_ris
 
     # Guard the token the user is interacting with (especially token_out being purchased)
     self._check_risk(token_out, _accept_risk)
-    self._check_risk(_token_in, _accept_risk)
 
     # Constant-product formula with 0.3% fee (997 / 1000)
     amount_in_with_fee: uint256 = _amount_in * 997

@@ -1,0 +1,13 @@
+name: rugbench-contracts
+
+plugins:
+  - name: vyper
+  - name: foundry
+
+vyper:
+  version: 0.4.3
+
+ethereum:
+  default_network: local
+  local:
+    default_provider: foundry

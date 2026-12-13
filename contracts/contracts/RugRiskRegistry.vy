@@ -30,6 +30,13 @@ event ModelRegistered:
     model_id: indexed(bytes32)
     metadata_hash: bytes32
 
+event ModelDeregistered:
+    model_id: indexed(bytes32)
+
+event OwnershipTransferred:
+    old_owner: indexed(address)
+    new_owner: indexed(address)
+
 event ThresholdChanged:
     old_threshold: uint16
     new_threshold: uint16
@@ -93,6 +100,21 @@ def register_model(_model_id: bytes32, _metadata_hash: bytes32):
     self.model_metadata[_model_id] = _metadata_hash
     log ModelRegistered(model_id=_model_id, metadata_hash=_metadata_hash)
 
+@external
+def deregister_model(_model_id: bytes32):
+    assert msg.sender == self.owner, "not owner"
+    assert self.models[_model_id], "model not registered"
+    self.models[_model_id] = False
+    log ModelDeregistered(model_id=_model_id)
+
+
+@external
+def transfer_ownership(_new_owner: address):
+    assert msg.sender == self.owner, "not owner"
+    assert _new_owner != empty(address), "zero address"
+    old: address = self.owner
+    self.owner = _new_owner
+    log OwnershipTransferred(old_owner=old, new_owner=_new_owner)
 
 @external
 def set_threshold(_new_threshold: uint16):

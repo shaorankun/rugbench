@@ -1,0 +1,10 @@
+network_spec,operation,n_runs,batch_size,gas_mean,gas_std,gas_min,gas_max,gas_per_token
+anvil_local,submit_score_cold,5,1,164896.8,10.7,164880,164904,164896.8
+anvil_local,submit_score_warm,5,1,53904,0.0,53904,53904,53904.0
+anvil_local,submit_batch_1,5,1,166232.6,5.4,166223,166235,166232.6
+anvil_local,submit_batch_10,5,10,1405313.6,10.0,1405304,1405328,140531.4
+anvil_local,submit_batch_50,5,50,6912266.4,23.1,6912240,6912300,138245.3
+anvil_local,pool_add_liquidity,5,1,218320,0.0,218320,218320,218320.0
+anvil_local,pool_swap_unflagged,5,1,117773,0.0,117773,117773,117773.0
+anvil_local,pool_swap_flagged_accept_risk,5,1,108297,0.0,108297,108297,108297.0
+anvil_local,pool_remove_liquidity,5,1,60336,0.0,60336,60336,60336.0

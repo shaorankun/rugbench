@@ -1,0 +1,8 @@
+{
+  "network": "sepolia_glamsterdam",
+  "chain_id": 11155111,
+  "registry_address": "0x5F7437A61c4840D4F8117FB8eaB31A17Bb1fF0F9",
+  "deploy_tx": "f5f2d632c40d0fe285d0207b9b7eadf0b7d215d291fb2e686145b8b8e4ef3735",
+  "model_id_hex": "0x53d3cefbf5ef0817658a93f315717cfc1d7bcd996c2ba768e68365691debc21a",
+  "deployed_at_utc": "2026-12-12T04:48:23.195664+00:00"
+}

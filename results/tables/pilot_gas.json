@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-11-26 17:07:13",
+  "run_date": "2026-12-12 11:02:59",
   "vyper_version": "0.4.3",
   "titanoboa_version": "unknown",
   "note": "Exact EVM gas measured via Titanoboa (execution gas + 21,000 intrinsic tx gas + EIP-2028 calldata gas).",
