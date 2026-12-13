@@ -9,8 +9,10 @@ T5-01 Gas,anvil_local_pre_glamsterdam,"GuardedPool.swap(unflagged) (N=1, overwri
 T5-01 Gas,anvil_local_pre_glamsterdam,"GuardedPool.swap(flagged,accept_risk) (N=1, overwrite)",5,"108,297.0 gas (108,297.0/tok)",vs W4 est: +77.3% | 0.00217 ETH @20 gwei
 T5-01 Gas,anvil_local_pre_glamsterdam,"GuardedPool.remove_liquidity (N=1, overwrite)",5,"60,336.0 gas (60,336.0/tok)",vs W4 est: +88.4% | 0.00121 ETH @20 gwei
 T5-01 Gas,sepolia_glamsterdam,"RugRiskRegistry.submit_score (N=1, new_write)",15,"686,420.8 gas (686,420.8/tok)",vs W4 est: +332.0% | 0.01373 ETH @20 gwei
-T5-01 Gas,sepolia_glamsterdam,"RugRiskRegistry.submit_score (N=1, overwrite)",33,"48,900.7 gas (48,900.7/tok)",vs W4 est: +81.8% | 0.00098 ETH @20 gwei
+T5-01 Gas,sepolia_glamsterdam,"RugRiskRegistry.submit_score (N=1, overwrite)",63,"53,662.7 gas (53,662.7/tok)",vs W4 est: +99.5% | 0.00107 ETH @20 gwei
 T5-02 Latency & T6,sepolia_glamsterdam,submit_score [pilot_dec12_1151_utc7] (raw: test_run),3,"median 4.92s, p95 9.40s, max 9.90s",T6 hash match: 3/3 (1 conf.)
 T5-02 Latency & T6,sepolia_glamsterdam,submit_score [day1_dec12_1152_utc7_b1] (raw: window1_day),15,"median 7.68s, p95 12.16s, max 15.96s",T6 hash match: 15/15 (1 conf.)
 T5-02 Latency & T6,sepolia_glamsterdam,submit_score [day1_dec12_1156_utc7_b2] (raw: window2_night),15,"median 7.88s, p95 19.13s, max 19.66s",T6 hash match: 15/15 (1 conf.)
 T5-02 Latency & T6,sepolia_glamsterdam,submit_score [day2_dec13_1127_utc7] (raw: evening_utc7),15,"median 7.64s, p95 14.53s, max 19.50s",T6 hash match: 15/15 (1 conf.)
+T5-02 Latency & T6,sepolia_glamsterdam,submit_score [afternoon_dec13_rf] (raw: afternoon_dec13_rf),15,"median 7.14s, p95 24.99s, max 35.57s",T6 hash match: 15/15 (1 conf.)
+T5-02 Latency & T6,sepolia_glamsterdam,submit_score [evening_dec13_rf] (raw: evening_dec13_rf),15,"median 7.38s, p95 15.02s, max 30.55s",T6 hash match: 15/15 (1 conf.)

@@ -9,4 +9,4 @@ T5-01,GuardedPool,swap(unflagged),1,overwrite,117773.0,0.0,117773,117773,117773.
 T5-01,GuardedPool,"swap(flagged,accept_risk)",1,overwrite,108297.0,0.0,108297,108297,108297.0,61097,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
 T5-01,GuardedPool,remove_liquidity,1,overwrite,60336.0,0.0,60336,60336,60336.0,32020,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
 T5-01,RugRiskRegistry,submit_score,1,new_write,686420.8,7.1,686400,686424,686420.8,158892,15,sepolia_glamsterdam,88cd268,2026-12-12..13,results/tables/sepolia_latency.csv
-T5-01,RugRiskRegistry,submit_score,1,overwrite,48900.7,6.9,48880,48904,48900.7,26904,33,sepolia_glamsterdam,88cd268,2026-12-12..13,results/tables/sepolia_latency.csv
+T5-01,RugRiskRegistry,submit_score,1,overwrite,53662.7,8586.8,48880,68904,53662.7,26904,63,sepolia_glamsterdam,88cd268,2026-12-12..13,results/tables/sepolia_latency.csv
