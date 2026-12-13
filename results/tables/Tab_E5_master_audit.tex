@@ -1,0 +1,13 @@
+\begin{table}
+\caption{E5: Master audit table reconciling published performance, reproduced shortcut protocols, and audited as-of / prevalence-controlled evaluations across D1, D2 (label=inactive), and D3.}
+\label{tab:e5_master_audit}
+\begin{tabular}{lllll}
+\toprule
+Dataset \& Shortcut & Published Protocol & Reproduced (Midpoint / Flaw) & Audited (as-of / Controlled) & Shortcut Probe / Inflation \\
+\midrule
+D1 TM-RugPull (A2: Midpoint window) & LROO: F1 0.982 (Acc 0.960), untuned TabPFN & RF temporal midpoint: MCC 0.839 [0.732, 0.918]; ROC 0.955; AP\_lift 0.921 & as-of day-1 RF: MCC 0.574 [0.441, 0.696], ROC 0.867, AP\_lift 0.788; strict t0 ROC 0.540 & Window-length alone: ROC 0.796 (RF probe ROC 0.559; benign 1,104d vs scam 291d) \\
+D2 SolRPDS (A1: Label-defining LAST\_*; label=inactive) & SolRPDS: F1 \textasciitilde 0.977 (2022->2021 reverse split) & 2024 w/ LAST\_* XGB: MCC 0.996; ROC 1.000; AP\_lift 1.000 & noleak XGB: MCC 0.385 [0.381, 0.389], ROC 0.852; pool\_creation t0: MCC 0.294, ROC 0.732; unseen\_mint MCC 0.198 & Removing LAST\_* drops MCC by +0.585; to pool\_creation t0 drops +0.702 \\
+D3 RPHunter (A3: Source/Era bias + 1,146 clones) & RPHunter: F1 0.945 (ungrouped random 5-fold CV) & Random CV all XGB: MCC 0.959; ROC 0.988; AP\_lift 0.978 & Clone-grouped same\_era\_bzzr0 (no\_era) XGB: MCC 0.174 [-0.010, 0.337]; ROC 0.740 [0.638, 0.841]; AP\_lift 0.134 & Fixed SDI\_pi(F1) 0.789 [0.631, 0.938]; SDI\_ROC 0.242 [0.152, 0.352]; SDI\_APlift 0.837 [0.705, 0.908] \\
+\bottomrule
+\end{tabular}
+\end{table}

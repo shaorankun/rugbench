@@ -1,0 +1,18 @@
+scenario_id: E3
+hypothesis: A3_H3
+dataset: D3_RPHunter
+data_file: data/processed/d3_features_clean.csv
+split_file: artifacts/splits/d3_splits.json
+seeds: [0, 1, 2, 3, 4]
+folds: 5
+methods: [lr, rf, xgb, lgbm, tabpfn]
+factorial_design:
+  split: [random_cv, clone_grouped]
+  era_flags: [with_era, no_era]
+  cohort: [mixed_era, same_era_bzzr0]
+sdi_pi_repeats: 200
+sdi_pi_target_prevalence: 0.0284
+bootstrap_unit: dup_group_cluster
+bootstrap_resamples: 1000
+metrics: [mcc, f1, roc_auc, pr_auc, ap_lift]
+

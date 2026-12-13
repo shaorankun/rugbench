@@ -23,5 +23,8 @@ figures: raw shap
 manifest: tables shap figures
 	$(PY) scripts/generate_manifest.py
 
-.PHONY: results raw tables shap figures manifest test-contracts
+audit:
+	$(PY) scripts/run_phase2_audits.py
+
+.PHONY: results raw tables shap figures manifest test-contracts audit
 

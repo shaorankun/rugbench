@@ -1,0 +1,19 @@
+scenario_id: E2
+hypothesis: A1_H2
+dataset: D2_SolRPDS_inactive
+label_definition: INACTIVITY_STATUS (Inactive=1, Active=0; indicator, not verified rug pull)
+split_file: artifacts/splits/d2_splits.json
+tuning_trials: 50
+seeds: [0, 1, 2, 3, 4]
+methods: [lr, rf, xgb, lgbm]
+tiers:
+  - with_LAST_*
+  - orig
+  - noleak
+  - pool_creation_only
+  - pool_creation_calendar
+  - unseen_mint
+bootstrap_unit: pool_row
+bootstrap_resamples: 500
+metrics: [mcc, f1, roc_auc, pr_auc, ap_lift]
+

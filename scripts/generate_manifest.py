@@ -68,6 +68,36 @@ def main() -> None:
          "results/tables/preds_d1_rf.csv;preds_d1_tabpfn.csv", "python scripts/run_shap_and_errors.py", 15, "Table 13", "D1 top-3 FP and top-3 FN error cases"),
     ]
 
+    optional_phase2_entries = [
+        ("R20", "table", "results/tables/Tab_T5_T6_onchain_summary.csv", "T5-01,T5-02,T6", "H5",
+         "results/raw/T5-01_gas.csv;T5-02_latency.csv;T6_e2e.csv", "python scripts/export_onchain_raw.py", "-", "On-chain Table", "Anvil pre-Glamsterdam vs Sepolia Glamsterdam gas, latency, and T6 hash verification"),
+        ("R21", "table", "results/tables/Tab_E1_d1_midpoint_audit.csv", "E1", "A2",
+         "results/raw/E1_d1_asof_runs.csv;data/asof_D1.csv", "python scripts/run_e1_d1_asof_audit.py", "-", "E1 Table", "D1 midpoint look-ahead audit (a-c + window-only probe + benign PR-AUC)"),
+        ("R22", "figure", "results/figures/Fig_E1_d1_asof_audit.pdf", "E1", "A2",
+         "results/processed/e1_d1_asof_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Fig. E1", "D1 duration gap and ROC-AUC across E1 as-of configurations"),
+        ("R23", "table", "results/tables/Tab_E7_d1_crosschain_asof.csv", "E7", "RQ3",
+         "results/raw/E7_d1_crosschain_asof.csv", "python scripts/run_e1_d1_asof_audit.py", "-", "E7 Table", "D1 ETH vs BSC stratified and zero-shot chain transfer under as-of features"),
+        ("R24", "table", "results/tables/Tab_E2_d2_leakage_ladder.csv", "E2", "A1",
+         "results/raw/E2_d2_pool_creation.csv;T1-02_runs.csv", "python scripts/run_e2_d2_pool_creation.py", "-", "E2 Table", "D2 5-step inactivity ladder with strict pool_creation_only (as-of t0) tier"),
+        ("R25", "figure", "results/figures/Fig_E2_d2_leakage_ladder_5step.pdf", "E2", "A1",
+         "results/processed/e2_d2_ladder_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Fig. E2", "D2 5-step inactivity MCC ladder through pool_creation_only and unseen_mint"),
+        ("R26", "table", "results/tables/Tab_E3_d3_sdi_fixed.csv", "E3", "A3,H3",
+         "results/raw/E3_d3_factorial_runs.csv", "python scripts/run_e3_sdi_audit.py", "-", "E3 SDI Table", "D3 prevalence-matched SDI_pi (2.84%) and threshold-free SDI (ROC, AP_lift) with cluster-bootstrap CIs <= 1"),
+        ("R27", "table", "results/tables/Tab_E3_d3_factorial_2x2x2.csv", "E3", "A3,H3",
+         "results/raw/E3_d3_factorial_runs.csv", "python scripts/run_e3_sdi_audit.py", "-", "E3 Factorial", "D3 full 2x2x2 factorial audit {Random,Clone} x {With,No era} x {Mixed,Same-era}"),
+        ("R28", "figure", "results/figures/Fig_E3_d3_factorial_2x2x2.pdf", "E3", "A3,H3",
+         "results/processed/e3_d3_sdi_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Fig. E3", "D3 2x2x2 factorial ROC-AUC and bounded fixed SDI metrics"),
+        ("R29", "table", "results/tables/source_probe.csv", "E4", "A3",
+         "data/processed/d3_features_clean.csv", "python scripts/run_e4_d3_source_audit.py", "-", "E4 Probe", "D3 clone-grouped source probe comparing era_only vs no_era_opcodes vs selectors_only"),
+        ("R30", "figure", "results/figures/Fig_E4_d3_source_era.pdf", "E4", "A3",
+         "results/processed/e4_d3_source_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Fig. E4", "D3 compiler metadata and solc version split across TokenScout vs Security Reports"),
+        ("R31", "table", "results/tables/Tab_E5_master_audit.csv", "E5", "A1,A2,A3",
+         "results/processed/e1..e4_summary.json", "python scripts/build_phase2_master_and_figures.py", "-", "Master E5", "Master Published vs Reproduced vs Audited comparison across D1, D2 (inactive), and D3"),
+    ]
+    for item in optional_phase2_entries:
+        if (ROOT / item[2]).exists():
+            entries.append(item)
+
     rows = []
     missing = []
     for rid, rtype, rel_file, sid, hyp, src, cmd, slide, puse, note in entries:
@@ -95,7 +125,7 @@ def main() -> None:
     if missing:
         print(f"[manifest][WARN] {len(missing)} referenced files missing on disk: {missing}")
     else:
-        print("[manifest] verified: all 19 referenced result files exist on disk.")
+        print(f"[manifest] verified: all {len(rows)} referenced result files exist on disk.")
 
 
 if __name__ == "__main__":

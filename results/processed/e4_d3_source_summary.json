@@ -1,0 +1,353 @@
+{
+  "n_raw": 2320,
+  "n_clean": 2311,
+  "structural_equivalence": "In RPHunter, benign (label=0) is 100% TokenScout and rug (label=1) is 100% security incident reports.",
+  "metadata_distribution": [
+    {
+      "Metadata Era": "bzzr0 (Solc 0.4-0.5.8)",
+      "TokenScout Benign (n=1,675)": "1606 (95.9%)",
+      "Security-Report Rug (n=645)": "56 (8.7%)",
+      "Rug Purity (%)": "3.4%",
+      "n_benign": 1606,
+      "n_rug": 56
+    },
+    {
+      "Metadata Era": "bzzr1 (Solc 0.5.9-0.5.17)",
+      "TokenScout Benign (n=1,675)": "0 (0.0%)",
+      "Security-Report Rug (n=645)": "79 (12.2%)",
+      "Rug Purity (%)": "100.0%",
+      "n_benign": 0,
+      "n_rug": 79
+    },
+    {
+      "Metadata Era": "ipfs (Solc >= 0.6)",
+      "TokenScout Benign (n=1,675)": "2 (0.1%)",
+      "Security-Report Rug (n=645)": "506 (78.4%)",
+      "Rug Purity (%)": "99.6%",
+      "n_benign": 2,
+      "n_rug": 506
+    },
+    {
+      "Metadata Era": "other_meta",
+      "TokenScout Benign (n=1,675)": "0 (0.0%)",
+      "Security-Report Rug (n=645)": "3 (0.5%)",
+      "Rug Purity (%)": "100.0%",
+      "n_benign": 0,
+      "n_rug": 3
+    },
+    {
+      "Metadata Era": "no_metadata",
+      "TokenScout Benign (n=1,675)": "67 (4.0%)",
+      "Security-Report Rug (n=645)": "1 (0.2%)",
+      "Rug Purity (%)": "1.5%",
+      "n_benign": 67,
+      "n_rug": 1
+    }
+  ],
+  "solc_version_distribution": {
+    "0.5": {
+      "benign_0": 0,
+      "rug_1": 81
+    },
+    "0.6": {
+      "benign_0": 0,
+      "rug_1": 134
+    },
+    "0.7": {
+      "benign_0": 0,
+      "rug_1": 43
+    },
+    "0.8": {
+      "benign_0": 2,
+      "rug_1": 332
+    },
+    "legacy_no_solc_tag": {
+      "benign_0": 1673,
+      "rug_1": 55
+    }
+  },
+  "source_probe": {
+    "era_only": {
+      "n_features": 24,
+      "description": "24 compiler-era flags only (zero contract logic)",
+      "methods": {
+        "lr": {
+          "mcc": 0.9479,
+          "mcc_ci95": [
+            0.9291,
+            0.9634
+          ],
+          "f1": 0.9609,
+          "f1_ci95": [
+            0.9467,
+            0.9726
+          ],
+          "roc_auc": 0.9608,
+          "roc_ci95": [
+            0.946,
+            0.9749
+          ],
+          "ap_lift": 0.9346,
+          "ap_lift_ci95": [
+            0.9058,
+            0.9624
+          ]
+        },
+        "rf": {
+          "mcc": 0.9378,
+          "mcc_ci95": [
+            0.9108,
+            0.959
+          ],
+          "f1": 0.9541,
+          "f1_ci95": [
+            0.9352,
+            0.9694
+          ],
+          "roc_auc": 0.9677,
+          "roc_ci95": [
+            0.9524,
+            0.9808
+          ],
+          "ap_lift": 0.9539,
+          "ap_lift_ci95": [
+            0.9359,
+            0.9696
+          ]
+        },
+        "xgb": {
+          "mcc": 0.9467,
+          "mcc_ci95": [
+            0.9296,
+            0.9619
+          ],
+          "f1": 0.9603,
+          "f1_ci95": [
+            0.9474,
+            0.9719
+          ],
+          "roc_auc": 0.9674,
+          "roc_ci95": [
+            0.9524,
+            0.9803
+          ],
+          "ap_lift": 0.9543,
+          "ap_lift_ci95": [
+            0.9366,
+            0.9696
+          ]
+        },
+        "lgbm": {
+          "mcc": 0.9367,
+          "mcc_ci95": [
+            0.9107,
+            0.959
+          ],
+          "f1": 0.9534,
+          "f1_ci95": [
+            0.9343,
+            0.9692
+          ],
+          "roc_auc": 0.9681,
+          "roc_ci95": [
+            0.9532,
+            0.981
+          ],
+          "ap_lift": 0.9563,
+          "ap_lift_ci95": [
+            0.9394,
+            0.9716
+          ]
+        }
+      }
+    },
+    "no_era_opcodes": {
+      "n_features": 161,
+      "description": "161 size+selector+opcode features (implicit compiler opcodes remain)",
+      "methods": {
+        "lr": {
+          "mcc": 0.888,
+          "mcc_ci95": [
+            0.8444,
+            0.9219
+          ],
+          "f1": 0.9158,
+          "f1_ci95": [
+            0.8839,
+            0.9414
+          ],
+          "roc_auc": 0.9753,
+          "roc_ci95": [
+            0.9653,
+            0.9837
+          ],
+          "ap_lift": 0.9432,
+          "ap_lift_ci95": [
+            0.9202,
+            0.9645
+          ]
+        },
+        "rf": {
+          "mcc": 0.9511,
+          "mcc_ci95": [
+            0.9349,
+            0.9663
+          ],
+          "f1": 0.9635,
+          "f1_ci95": [
+            0.951,
+            0.9748
+          ],
+          "roc_auc": 0.9876,
+          "roc_ci95": [
+            0.9807,
+            0.9928
+          ],
+          "ap_lift": 0.9738,
+          "ap_lift_ci95": [
+            0.9638,
+            0.9828
+          ]
+        },
+        "xgb": {
+          "mcc": 0.9532,
+          "mcc_ci95": [
+            0.9378,
+            0.9679
+          ],
+          "f1": 0.9653,
+          "f1_ci95": [
+            0.9539,
+            0.9764
+          ],
+          "roc_auc": 0.9831,
+          "roc_ci95": [
+            0.9745,
+            0.9902
+          ],
+          "ap_lift": 0.9713,
+          "ap_lift_ci95": [
+            0.9601,
+            0.9821
+          ]
+        },
+        "lgbm": {
+          "mcc": 0.9466,
+          "mcc_ci95": [
+            0.922,
+            0.9668
+          ],
+          "f1": 0.9607,
+          "f1_ci95": [
+            0.9437,
+            0.9756
+          ],
+          "roc_auc": 0.9822,
+          "roc_ci95": [
+            0.9729,
+            0.9896
+          ],
+          "ap_lift": 0.9719,
+          "ap_lift_ci95": [
+            0.9605,
+            0.9823
+          ]
+        }
+      }
+    },
+    "selectors_only": {
+      "n_features": 12,
+      "description": "12 semantic DeFi risk function selector groups only",
+      "methods": {
+        "lr": {
+          "mcc": 0.4877,
+          "mcc_ci95": [
+            0.3766,
+            0.5866
+          ],
+          "f1": 0.6419,
+          "f1_ci95": [
+            0.568,
+            0.7069
+          ],
+          "roc_auc": 0.8281,
+          "roc_ci95": [
+            0.7699,
+            0.8772
+          ],
+          "ap_lift": 0.599,
+          "ap_lift_ci95": [
+            0.5252,
+            0.6738
+          ]
+        },
+        "rf": {
+          "mcc": 0.5009,
+          "mcc_ci95": [
+            0.3919,
+            0.5958
+          ],
+          "f1": 0.6506,
+          "f1_ci95": [
+            0.5803,
+            0.7124
+          ],
+          "roc_auc": 0.8425,
+          "roc_ci95": [
+            0.7857,
+            0.8886
+          ],
+          "ap_lift": 0.6432,
+          "ap_lift_ci95": [
+            0.5641,
+            0.7181
+          ]
+        },
+        "xgb": {
+          "mcc": 0.5126,
+          "mcc_ci95": [
+            0.4044,
+            0.6068
+          ],
+          "f1": 0.6579,
+          "f1_ci95": [
+            0.5884,
+            0.7188
+          ],
+          "roc_auc": 0.8413,
+          "roc_ci95": [
+            0.7833,
+            0.8882
+          ],
+          "ap_lift": 0.6508,
+          "ap_lift_ci95": [
+            0.5751,
+            0.7286
+          ]
+        },
+        "lgbm": {
+          "mcc": 0.5175,
+          "mcc_ci95": [
+            0.412,
+            0.6109
+          ],
+          "f1": 0.6608,
+          "f1_ci95": [
+            0.5916,
+            0.7228
+          ],
+          "roc_auc": 0.8396,
+          "roc_ci95": [
+            0.7807,
+            0.8857
+          ],
+          "ap_lift": 0.6392,
+          "ap_lift_ci95": [
+            0.5618,
+            0.7159
+          ]
+        }
+      }
+    }
+  }
+}

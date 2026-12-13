@@ -1,0 +1,20 @@
+scenario_id: E1_E7
+hypothesis: A2_RQ3
+dataset: D1_TM_RugPull
+source_raw: data/raw/d1_tm_rugpull/dataset.xlsx
+asof_table: data/asof_D1.csv
+split_file: artifacts/splits/d1_splits.json
+tuning_trials: 50
+seeds: [0, 1, 2, 3, 4]
+methods: [lr, rf, xgb, lgbm, tabpfn]
+configs:
+  - midpoint_full
+  - asof_day1
+  - asof_day1_no_links
+  - asof_strict_t0
+  - rate_normalized
+  - window_only_probe
+bootstrap_unit: project_item
+bootstrap_resamples: 1000
+metrics: [mcc, f1, roc_auc, pr_auc, ap_lift, pr_auc_benign]
+

@@ -1,0 +1,15 @@
+\begin{table}
+\caption{E4: Compiler metadata distribution across RPHunter sources (n=2,320 tokens): TokenScout benign (up to 2023-02) vs. security-report rug pulls (up to 2024-05).}
+\label{tab:e4_d3_source_era}
+\begin{tabular}{llll}
+\toprule
+Metadata Era & TokenScout Benign (n=1,675) & Security-Report Rug (n=645) & Rug Purity (\%) \\
+\midrule
+bzzr0 (Solc 0.4-0.5.8) & 1606 (95.9\%) & 56 (8.7\%) & 3.4\% \\
+bzzr1 (Solc 0.5.9-0.5.17) & 0 (0.0\%) & 79 (12.2\%) & 100.0\% \\
+ipfs (Solc >= 0.6) & 2 (0.1\%) & 506 (78.4\%) & 99.6\% \\
+other\_meta & 0 (0.0\%) & 3 (0.5\%) & 100.0\% \\
+no\_metadata & 67 (4.0\%) & 1 (0.2\%) & 1.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}

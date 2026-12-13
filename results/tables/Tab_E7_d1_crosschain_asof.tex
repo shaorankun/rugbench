@@ -1,0 +1,38 @@
+\begin{table}
+\caption{E7: D1 cross-chain generalization (ETH vs. BSC stratified temporal test and zero-shot chain transfer under as-of features).}
+\label{tab:e7_d1_crosschain}
+\begin{tabular}{llllllr}
+\toprule
+Experiment & Config & Method & MCC [95\% Boot CI] & ROC-AUC [95\% CI] & AP\_lift [95\% CI] & Pos Rate \\
+\midrule
+Temporal test (ETH, n=120) & midpoint\_full & LR & 0.737 [0.597, 0.866] & 0.930 [0.871, 0.980] & 0.871 [0.752, 0.974] & 0.725000 \\
+Temporal test (ETH, n=120) & midpoint\_full & RF & 0.851 [0.746, 0.941] & 0.949 [0.898, 0.991] & 0.907 [0.811, 0.986] & 0.725000 \\
+Temporal test (ETH, n=120) & midpoint\_full & XGBoost & 0.830 [0.714, 0.931] & 0.938 [0.881, 0.986] & 0.891 [0.792, 0.979] & 0.725000 \\
+Temporal test (ETH, n=120) & midpoint\_full & LightGBM & 0.851 [0.746, 0.941] & 0.948 [0.900, 0.988] & 0.915 [0.835, 0.984] & 0.725000 \\
+Temporal test (ETH, n=120) & midpoint\_full & TabPFN & 0.873 [0.773, 0.959] & 0.976 [0.945, 0.998] & 0.963 [0.911, 0.997] & 0.725000 \\
+Temporal test (BSC, n=69) & midpoint\_full & LR & 0.474 [0.172, 0.750] & 0.955 [0.904, 0.996] & 0.951 [0.897, 0.996] & 0.812000 \\
+Temporal test (BSC, n=69) & midpoint\_full & RF & 0.855 [0.680, 1.000] & 0.988 [0.959, 1.000] & 0.984 [0.950, 1.000] & 0.812000 \\
+Temporal test (BSC, n=69) & midpoint\_full & XGBoost & 0.904 [0.767, 1.000] & 0.990 [0.968, 1.000] & 0.988 [0.960, 1.000] & 0.812000 \\
+Temporal test (BSC, n=69) & midpoint\_full & LightGBM & 0.803 [0.593, 0.961] & 0.990 [0.969, 1.000] & 0.989 [0.964, 1.000] & 0.812000 \\
+Temporal test (BSC, n=69) & midpoint\_full & TabPFN & 0.854 [0.677, 1.000] & 0.993 [0.977, 1.000] & 0.992 [0.973, 1.000] & 0.812000 \\
+Temporal test (ETH, n=120) & asof\_day1 & LR & 0.461 [0.320, 0.596] & 0.840 [0.756, 0.917] & 0.724 [0.560, 0.874] & 0.725000 \\
+Temporal test (ETH, n=120) & asof\_day1 & RF & 0.615 [0.474, 0.746] & 0.896 [0.827, 0.955] & 0.824 [0.705, 0.934] & 0.725000 \\
+Temporal test (ETH, n=120) & asof\_day1 & XGBoost & 0.564 [0.401, 0.709] & 0.890 [0.818, 0.951] & 0.807 [0.674, 0.924] & 0.725000 \\
+Temporal test (ETH, n=120) & asof\_day1 & LightGBM & 0.589 [0.444, 0.724] & 0.881 [0.809, 0.943] & 0.804 [0.677, 0.916] & 0.725000 \\
+Temporal test (ETH, n=120) & asof\_day1 & TabPFN & 0.655 [0.518, 0.781] & 0.907 [0.845, 0.962] & 0.850 [0.751, 0.945] & 0.725000 \\
+Temporal test (BSC, n=69) & asof\_day1 & LR & 0.499 [0.203, 0.756] & 0.831 [0.686, 0.942] & 0.741 [0.482, 0.925] & 0.812000 \\
+Temporal test (BSC, n=69) & asof\_day1 & RF & 0.613 [0.340, 0.833] & 0.902 [0.821, 0.967] & 0.887 [0.790, 0.965] & 0.812000 \\
+Temporal test (BSC, n=69) & asof\_day1 & XGBoost & 0.585 [0.330, 0.802] & 0.908 [0.819, 0.975] & 0.883 [0.768, 0.972] & 0.812000 \\
+Temporal test (BSC, n=69) & asof\_day1 & LightGBM & 0.526 [0.250, 0.762] & 0.897 [0.799, 0.975] & 0.863 [0.723, 0.969] & 0.812000 \\
+Temporal test (BSC, n=69) & asof\_day1 & TabPFN & 0.539 [0.237, 0.783] & 0.944 [0.882, 0.987] & 0.933 [0.859, 0.985] & 0.812000 \\
+Transfer ETH->BSC (n=321, non-chain as-of) & asof\_day1\_nochain & LR & 0.438 [0.341, 0.539] & 0.788 [0.732, 0.845] & 0.681 [0.582, 0.780] & 0.751000 \\
+Transfer ETH->BSC (n=321, non-chain as-of) & asof\_day1\_nochain & RF & 0.393 [0.279, 0.497] & 0.816 [0.762, 0.864] & 0.722 [0.617, 0.806] & 0.751000 \\
+Transfer ETH->BSC (n=321, non-chain as-of) & asof\_day1\_nochain & XGBoost & 0.405 [0.294, 0.507] & 0.795 [0.736, 0.843] & 0.691 [0.587, 0.778] & 0.751000 \\
+Transfer ETH->BSC (n=321, non-chain as-of) & asof\_day1\_nochain & LightGBM & 0.388 [0.274, 0.492] & 0.792 [0.733, 0.843] & 0.682 [0.568, 0.772] & 0.751000 \\
+Transfer BSC->ETH (n=633, non-chain as-of) & asof\_day1\_nochain & LR & 0.535 [0.461, 0.603] & 0.851 [0.822, 0.879] & 0.697 [0.631, 0.767] & 0.517000 \\
+Transfer BSC->ETH (n=633, non-chain as-of) & asof\_day1\_nochain & RF & 0.609 [0.550, 0.670] & 0.886 [0.860, 0.909] & 0.775 [0.721, 0.826] & 0.517000 \\
+Transfer BSC->ETH (n=633, non-chain as-of) & asof\_day1\_nochain & XGBoost & 0.540 [0.481, 0.606] & 0.867 [0.838, 0.892] & 0.741 [0.679, 0.799] & 0.517000 \\
+Transfer BSC->ETH (n=633, non-chain as-of) & asof\_day1\_nochain & LightGBM & 0.510 [0.451, 0.569] & 0.867 [0.841, 0.892] & 0.763 [0.715, 0.810] & 0.517000 \\
+\bottomrule
+\end{tabular}
+\end{table}

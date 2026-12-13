@@ -1,0 +1,6 @@
+Metadata Era,"TokenScout Benign (n=1,675)",Security-Report Rug (n=645),Rug Purity (%)
+bzzr0 (Solc 0.4-0.5.8),1606 (95.9%),56 (8.7%),3.4%
+bzzr1 (Solc 0.5.9-0.5.17),0 (0.0%),79 (12.2%),100.0%
+ipfs (Solc >= 0.6),2 (0.1%),506 (78.4%),99.6%
+other_meta,0 (0.0%),3 (0.5%),100.0%
+no_metadata,67 (4.0%),1 (0.2%),1.5%

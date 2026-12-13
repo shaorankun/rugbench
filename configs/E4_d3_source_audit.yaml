@@ -1,0 +1,13 @@
+scenario_id: E4
+hypothesis: A3
+dataset: D3_RPHunter
+data_all: data/processed/d3_features.csv
+data_clean: data/processed/d3_features_clean.csv
+split_file: artifacts/splits/d3_splits.json
+sources:
+  benign_0: TokenScout (famous/listed Ethereum tokens up to 2023-02-28; n=1,675)
+  rug_1: Multi-chain security incident reports up to 2024-05 (n=645 raw / 636 clean)
+probes: [era_only, no_era_opcodes, selectors_only]
+bootstrap_unit: dup_group_cluster
+bootstrap_resamples: 1000
+
