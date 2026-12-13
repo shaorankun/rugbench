@@ -5,7 +5,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -106,7 +106,16 @@ def main():
         )
 
     # 2. Chạy T6 (3 lượt đầu-cuối) + T5-02 (đo độ trễ xác nhận thật trên Sepolia)
-    print(f"\n=== CHẠY T6 & T5-02 TRÊN SEPOLIA ({args.tx_count} giao dịch, khung giờ={args.window_label}) ===")
+    vn_now = datetime.now(timezone(timedelta(hours=7)))
+    lbl_lo = args.window_label.lower()
+    if (("night" in lbl_lo or "evening" in lbl_lo) and 6 <= vn_now.hour < 18) or (
+        ("day" in lbl_lo or "morning" in lbl_lo) and (vn_now.hour < 6 or vn_now.hour >= 18)
+    ):
+        print(
+            f"[CẢNH BÁO] Giờ hiện tại là {vn_now.strftime('%Y-%m-%d %H:%M UTC+7')}, "
+            f"có thể không khớp với nhãn --window-label='{args.window_label}'!"
+        )
+    print(f"\n=== CHẠY T6 & T5-02 TRÊN SEPOLIA ({args.tx_count} giao dịch, khung giờ={args.window_label}, {vn_now.strftime('%Y-%m-%d %H:%M UTC+7')}) ===")
     rows = []
     latencies = []
     for i, r in enumerate(records[:args.tx_count], start=1):

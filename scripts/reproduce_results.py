@@ -8,11 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PIPELINE = [
-    ("1/5 Export standardized raw files (results/raw/)", ["scripts/export_week5_raw.py"]),
-    ("2/5 Build statistical tables & hypothesis verdicts", ["scripts/build_week5_tables.py"]),
-    ("3/5 Run exact TreeSHAP & error analysis", ["scripts/run_shap_and_errors.py"]),
-    ("4/5 Generate paper-ready figures (PDF + 300 DPI PNG)", ["scripts/make_paper_figures.py"]),
-    ("5/5 Generate RESULTS_MANIFEST.csv", ["scripts/generate_manifest.py"]),
+    ("1/6 Export standardized ML raw files (results/raw/)", ["scripts/export_week5_raw.py"]),
+    ("2/6 Export standardized on-chain raw & T5/T6 summary", ["scripts/export_onchain_raw.py"]),
+    ("3/6 Build statistical tables & hypothesis verdicts", ["scripts/build_week5_tables.py"]),
+    ("4/6 Run exact TreeSHAP & error analysis", ["scripts/run_shap_and_errors.py"]),
+    ("5/6 Generate paper-ready figures (PDF + 300 DPI PNG)", ["scripts/make_paper_figures.py"]),
+    ("6/6 Generate RESULTS_MANIFEST.csv", ["scripts/generate_manifest.py"]),
 ]
 
 

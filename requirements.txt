@@ -3,6 +3,7 @@ joblib
 lightgbm
 matplotlib
 numpy
+openpyxl
 optuna
 pandas
 PyYAML

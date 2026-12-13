@@ -1,0 +1,35 @@
+feature_name,raw_column_name,pillar,earliest_knowable_time,depends_on_end_date_or_duration,include_in_strict_t0,include_in_day1_asof,normalize_by_window_in_E1c,audit_notes
+max_price_q1_log1p,MaxPrice (Quarter 1),market_price,midpoint_lookahead,yes_direct_midpoint,no,no,no,Quarter 1 of pre-midpoint observation window; window boundary T_mid depends on future project end date (A2)
+max_price_q2_log1p,MaxPrice (Quarter 2),market_price,midpoint_lookahead,yes_direct_midpoint,no,no,no,Quarter 2 of pre-midpoint observation window; boundary depends on T_mid (A2)
+max_price_q3_log1p,MaxPrice (Quarter 3),market_price,midpoint_lookahead,yes_direct_midpoint,no,no,no,Quarter 3 of pre-midpoint observation window; boundary depends on T_mid (A2)
+max_price_q4_log1p,MaxPrice (Quarter 4),market_price,midpoint_lookahead,yes_direct_midpoint,no,no,no,Quarter 4 immediately preceding T_mid; boundary directly encodes T_end (A2)
+n_transactions_log1p,the number of Transactions,on_chain,midpoint_lookahead,yes_likely_window_count,no,no,yes,Cumulative transaction count over observation window; longer benign survival (>1 yr) mechanically inflates count (A2)
+token_concentration_log1p,Token concentration ratio per holder,on_chain,midpoint_lookahead,ambiguous_verify_features_md,no,no,no,Holder concentration snapshot collected at/before midpoint rather than guaranteed launch block t0
+total_variance_log1p,Total Variance,on_chain,midpoint_lookahead,ambiguous_verify_features_md,no,no,no,Holder balance variance over observation window up to midpoint
+variance_holders_gt1pct_log1p,Variance of holders with more than 1% tokens,on_chain,midpoint_lookahead,ambiguous_verify_features_md,no,no,no,Whale holder variance over observation window up to midpoint
+token_balance_log1p,Token balance,on_chain,midpoint_lookahead,ambiguous_verify_features_md,no,no,no,Token balance snapshot collected at midpoint rather than strictly at t0
+first_deposits_log1p,first deposits,on_chain,day1_t0_plus_24h,ambiguous_verify_features_md,no,yes,no,Initial/early liquidity or deposit signal near launch; verify exact cutoff window in RugPull1K features.md
+google_title_day1_log1p,Google results for project title (first day),osint_google,day1_t0_plus_24h,no,no,yes,no,Day-1 Google result count for project title; caveat: retrospective search-engine indexing may drift over time
+google_title_mid_log1p,Google results for project title (project duration/2),osint_google,midpoint_lookahead,yes_direct_midpoint,no,no,yes,Explicitly queried at T_start + duration/2; directly depends on future project end date (A2)
+google_website_day1_log1p,Google results for project website (first day),osint_google,day1_t0_plus_24h,no,no,yes,no,Day-1 Google result count for project website; retrospective search-index caveat applies
+google_website_mid_log1p,Google results for project website (duration/2),osint_google,midpoint_lookahead,yes_direct_midpoint,no,no,yes,Explicitly queried at duration/2; directly depends on future project end date (A2)
+google_x_day1_log1p,Google results for project x profile (first days),osint_google,day1_t0_plus_24h,no,no,yes,no,First-days Google result count for X/Twitter profile; retrospective search-index caveat applies
+google_x_mid_log1p,Google results for project x profile (duration/2),osint_google,midpoint_lookahead,yes_direct_midpoint,no,no,yes,Explicitly queried at duration/2; directly depends on future project end date (A2)
+has_website,website,osint_presence,collection_snapshot_ambiguous,ambiguous_verify_features_md,no,yes,no,Binary presence of website URL; caution: post-rug domain takedowns at collection time can leak label (excluded in strict_t0)
+has_x_profile,x profile,osint_presence,collection_snapshot_ambiguous,ambiguous_verify_features_md,no,yes,no,Binary presence of X profile URL; caution: post-rug account deletion/suspension can leak label (excluded in strict_t0)
+chain_arbi,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Arbitrum) known statically at deployment t0
+chain_base,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Base) known statically at deployment t0
+chain_bsc,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (BNB Smart Chain) known statically at deployment t0
+chain_crono,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Cronos) known statically at deployment t0
+chain_eth,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Ethereum) known statically at deployment t0
+chain_ftm,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Fantom; merged FANTOM->FTM) known statically at deployment t0
+chain_polygon,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Polygon) known statically at deployment t0
+chain_snow,Blockchain,chain_metadata,launch_t0,no,yes,yes,no,Target blockchain (Avalanche/Snow) known statically at deployment t0
+chain_type_dag,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (DAG) statically implied by host chain at t0
+chain_type_fraud_proofs,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (Fraud Proofs / Optimistic L2) known at t0
+chain_type_poa,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (PoA) known at t0
+chain_type_pos,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (PoS) known at t0
+chain_type_pos_lachesis,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (PoS Lachesis) known at t0
+chain_type_posa,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (PoSA) known at t0
+chain_type_snow,Blockchain Type,chain_metadata,launch_t0,no,yes,yes,no,Consensus/architecture category (Snow consensus) known at t0
+

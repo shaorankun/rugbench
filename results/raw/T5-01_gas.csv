@@ -1,0 +1,12 @@
+scenario_id,contract,function,input_size,state,gas_used,gas_std,gas_min,gas_max,gas_per_token,estimated_gas,n_runs,network,git_commit,run_date,source_file
+T5-01,RugRiskRegistry,submit_score,1,new_write,164896.8,10.7,164880,164904,164896.8,158892,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,RugRiskRegistry,submit_score,1,overwrite,53904.0,0.0,53904,53904,53904.0,26904,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,RugRiskRegistry,submit_batch,1,new_write,166232.6,5.4,166223,166235,166232.6,160235,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,RugRiskRegistry,submit_batch,10,new_write,1405313.6,10.0,1405304,1405328,140531.4,1399316,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,RugRiskRegistry,submit_batch,50,new_write,6912266.4,23.1,6912240,6912300,138245.3,6906324,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,GuardedPool,add_liquidity,1,new_write,218320.0,0.0,218320,218320,218320.0,199120,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,GuardedPool,swap(unflagged),1,overwrite,117773.0,0.0,117773,117773,117773.0,57473,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,GuardedPool,"swap(flagged,accept_risk)",1,overwrite,108297.0,0.0,108297,108297,108297.0,61097,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,GuardedPool,remove_liquidity,1,overwrite,60336.0,0.0,60336,60336,60336.0,32020,5,anvil_local_pre_glamsterdam,88cd268,2026-12-12,results/tables/gas_report.csv
+T5-01,RugRiskRegistry,submit_score,1,new_write,686420.8,7.1,686400,686424,686420.8,158892,15,sepolia_glamsterdam,88cd268,2026-12-12..13,results/tables/sepolia_latency.csv
+T5-01,RugRiskRegistry,submit_score,1,overwrite,48900.7,6.9,48880,48904,48900.7,26904,33,sepolia_glamsterdam,88cd268,2026-12-12..13,results/tables/sepolia_latency.csv

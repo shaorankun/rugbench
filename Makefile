@@ -6,6 +6,10 @@ results: raw tables shap figures manifest
 
 raw:
 	$(PY) scripts/export_week5_raw.py
+	$(PY) scripts/export_onchain_raw.py
+
+test-contracts:
+	$(PY) -m pytest contracts/tests/ --junitxml=results/raw/T3_T4_tests.xml
 
 tables: raw
 	$(PY) scripts/build_week5_tables.py
@@ -19,5 +23,5 @@ figures: raw shap
 manifest: tables shap figures
 	$(PY) scripts/generate_manifest.py
 
-.PHONY: results raw tables shap figures manifest
+.PHONY: results raw tables shap figures manifest test-contracts
 

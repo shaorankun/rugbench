@@ -1,0 +1,325 @@
+{
+  "d1": {
+    "raw_columns": [
+      "Project Title",
+      "MaxPrice (Quarter 1)",
+      "MaxPrice (Quarter 2)",
+      "MaxPrice (Quarter 3)",
+      "MaxPrice (Quarter 4)",
+      "Blockchain",
+      "the number of Transactions",
+      "Token concentration ratio per holder",
+      "Total Variance",
+      "Variance of holders with more than 1% tokens",
+      "Token balance",
+      "Sign",
+      "first deposits",
+      "Blockchain Type",
+      "Smart Contract (online)",
+      "smart Contract (offline)",
+      "website",
+      "x profile",
+      "class",
+      "project starting date",
+      "project end date",
+      "Google results for project title (first day)",
+      "Google results for project title (project duration/2)",
+      "Google results for project website (first day)",
+      "Google results for project website (duration/2)",
+      "Google results for project x profile (first days)",
+      "Google results for project x profile (duration/2)"
+    ],
+    "n_rows": 1000,
+    "n_start_missing": 0,
+    "n_end_missing": 0,
+    "n_negative_duration": 4,
+    "stats_by_label": {
+      "benign_0": {
+        "n_valid_duration": 401,
+        "n_missing_end_date": 0,
+        "duration_days_median": 1104.0,
+        "duration_days_q25": 499.0,
+        "duration_days_q75": 1547.0,
+        "duration_days_mean": 1160.96,
+        "duration_days_min": -495.0,
+        "duration_days_max": 4238.0,
+        "midpoint_days_median": 552.0
+      },
+      "scam_1": {
+        "n_valid_duration": 599,
+        "n_missing_end_date": 0,
+        "duration_days_median": 291.0,
+        "duration_days_q25": 90.0,
+        "duration_days_q75": 561.5,
+        "duration_days_mean": 461.44,
+        "duration_days_min": -51.0,
+        "duration_days_max": 8081.0,
+        "midpoint_days_median": 145.5
+      }
+    },
+    "mann_whitney_p": 5.153457690432611e-57,
+    "roc_auc_neg_duration_valid": 0.7965,
+    "roc_auc_has_end_date_all": 0.5,
+    "feature_duration_spearman": {
+      "max_price_q1_log1p": {
+        "spearman_rho": 0.3347,
+        "p_value": 1.3340726691260853e-27,
+        "n": 1000
+      },
+      "max_price_q2_log1p": {
+        "spearman_rho": 0.3339,
+        "p_value": 1.7790943124267646e-27,
+        "n": 1000
+      },
+      "max_price_q3_log1p": {
+        "spearman_rho": 0.3341,
+        "p_value": 1.704928587182954e-27,
+        "n": 1000
+      },
+      "max_price_q4_log1p": {
+        "spearman_rho": 0.3248,
+        "p_value": 5.342886910337899e-26,
+        "n": 1000
+      },
+      "n_transactions_log1p": {
+        "spearman_rho": 0.3991,
+        "p_value": 1.5596451440727904e-39,
+        "n": 1000
+      },
+      "token_concentration_log1p": {
+        "spearman_rho": 0.4726,
+        "p_value": 8.729566730743704e-57,
+        "n": 1000
+      },
+      "total_variance_log1p": {
+        "spearman_rho": -0.2771,
+        "p_value": 4.340661928936291e-19,
+        "n": 1000
+      },
+      "variance_holders_gt1pct_log1p": {
+        "spearman_rho": -0.1762,
+        "p_value": 2.0266914643735267e-08,
+        "n": 1000
+      },
+      "token_balance_log1p": {
+        "spearman_rho": -0.1427,
+        "p_value": 5.959407359830899e-06,
+        "n": 999
+      },
+      "first_deposits_log1p": {
+        "spearman_rho": 0.2556,
+        "p_value": 2.3029317986171003e-16,
+        "n": 999
+      },
+      "google_title_day1_log1p": {
+        "spearman_rho": 0.3622,
+        "p_value": 2.3117854559908015e-32,
+        "n": 1000
+      },
+      "google_title_mid_log1p": {
+        "spearman_rho": 0.3427,
+        "p_value": 6.091521779209353e-29,
+        "n": 1000
+      },
+      "google_website_day1_log1p": {
+        "spearman_rho": 0.3264,
+        "p_value": 3.303319244608652e-26,
+        "n": 998
+      },
+      "google_website_mid_log1p": {
+        "spearman_rho": 0.2532,
+        "p_value": 4.579052215609571e-16,
+        "n": 998
+      },
+      "google_x_day1_log1p": {
+        "spearman_rho": 0.4163,
+        "p_value": 3.441951878522326e-43,
+        "n": 1000
+      },
+      "google_x_mid_log1p": {
+        "spearman_rho": 0.35,
+        "p_value": 3.404945689651491e-30,
+        "n": 1000
+      }
+    }
+  },
+  "d2": {
+    "raw_columns_by_file": {
+      "2021.csv": [
+        "LIQUIDITY_POOL_ADDRESS",
+        "MINT",
+        "TOTAL_ADDED_LIQUIDITY",
+        "TOTAL_REMOVED_LIQUIDITY",
+        "NUM_LIQUIDITY_ADDS",
+        "NUM_LIQUIDITY_REMOVES",
+        "ADD_TO_REMOVE_RATIO",
+        "LAST_POOL_ACTIVITY_TIMESTAMP",
+        "FIRST_POOL_ACTIVITY_TIMESTAMP",
+        "LAST_SWAP_TIMESTAMP",
+        "LAST_SWAP_TX_ID",
+        "INACTIVITY_STATUS"
+      ],
+      "2022.csv": [
+        "LIQUIDITY_POOL_ADDRESS",
+        "MINT",
+        "TOTAL_ADDED_LIQUIDITY",
+        "TOTAL_REMOVED_LIQUIDITY",
+        "NUM_LIQUIDITY_ADDS",
+        "NUM_LIQUIDITY_REMOVES",
+        "ADD_TO_REMOVE_RATIO",
+        "LAST_POOL_ACTIVITY_TIMESTAMP",
+        "FIRST_POOL_ACTIVITY_TIMESTAMP",
+        "LAST_SWAP_TIMESTAMP",
+        "LAST_SWAP_TX_ID",
+        "INACTIVITY_STATUS"
+      ],
+      "2023.csv": [
+        "LIQUIDITY_POOL_ADDRESS",
+        "MINT",
+        "TOTAL_ADDED_LIQUIDITY",
+        "TOTAL_REMOVED_LIQUIDITY",
+        "NUM_LIQUIDITY_ADDS",
+        "NUM_LIQUIDITY_REMOVES",
+        "ADD_TO_REMOVE_RATIO",
+        "LAST_POOL_ACTIVITY_TIMESTAMP",
+        "FIRST_POOL_ACTIVITY_TIMESTAMP",
+        "LAST_SWAP_TIMESTAMP",
+        "LAST_SWAP_TX_ID",
+        "INACTIVITY_STATUS"
+      ],
+      "Jan_2024-Nov_2024.csv": [
+        "LIQUIDITY_POOL_ADDRESS",
+        "MINT",
+        "TOTAL_ADDED_LIQUIDITY",
+        "TOTAL_REMOVED_LIQUIDITY",
+        "NUM_LIQUIDITY_ADDS",
+        "NUM_LIQUIDITY_REMOVES",
+        "ADD_TO_REMOVE_RATIO",
+        "LAST_POOL_ACTIVITY_TIMESTAMP",
+        "FIRST_POOL_ACTIVITY_TIMESTAMP",
+        "LAST_SWAP_TIMESTAMP",
+        "LAST_SWAP_TX_ID",
+        "INACTIVITY_STATUS"
+      ]
+    },
+    "by_year": {
+      "2021": {
+        "n_rows": 1702,
+        "n_inactive_1": 90,
+        "inactive_rate": 0.0529,
+        "major_quote_share": 0.4524
+      },
+      "2022": {
+        "n_rows": 3694,
+        "n_inactive_1": 495,
+        "inactive_rate": 0.134,
+        "major_quote_share": 0.4496
+      },
+      "2023": {
+        "n_rows": 15476,
+        "n_inactive_1": 2896,
+        "inactive_rate": 0.1871,
+        "major_quote_share": 0.4164
+      },
+      "2024": {
+        "n_rows": 95432,
+        "n_inactive_1": 19074,
+        "inactive_rate": 0.1999,
+        "major_quote_share": 0.3486
+      }
+    }
+  },
+  "d3": {
+    "outer_entries": [
+      {
+        "filename": "Normal-Bytecode.zip",
+        "file_size": 2867565
+      },
+      {
+        "filename": "Rug-Bytecode.zip",
+        "file_size": 2218882
+      },
+      {
+        "filename": "Incidents-Source-Code.zip",
+        "file_size": 7680750
+      }
+    ],
+    "inner_samples": {
+      "Normal-Bytecode.zip": {
+        "n_entries": 1675,
+        "first_5": [
+          "0x0a2D9370cF74Da3FD3dF5d764e394Ca8205C50B6.txt",
+          "0x0A5Dc2204DFC6082eF3BbCFc3A468F16318C4168.txt",
+          "0x0A8b16b27D5219c8C6b57D5442CE31D81573EeE4.txt",
+          "0x0a9f693FcE6F00A51A8e0db4351B5a8078B4242e.txt",
+          "0x0AbdAce70D3790235af448C88547603b945604ea.txt"
+        ]
+      },
+      "Rug-Bytecode.zip": {
+        "n_entries": 645,
+        "first_5": [
+          "0xFAE06dE70E34D7390f1826DBfC7253E4328F29A5.txt",
+          "0xFCb1559536792523e802cd7e816A09F23D634778.txt",
+          "0xFD99Fc6C75Bf49C8De18cc706C478B7349FE2777.txt",
+          "0xFd808d72761Ad2423F100c53Aa2F2c7F133dEF0a.txt",
+          "0xfDB0fE3dD8F7e9A671f63b7e7db0935A955659ab.txt"
+        ]
+      },
+      "Incidents-Source-Code.zip": {
+        "n_entries": 4337,
+        "first_5": [
+          "-Yieldby.finance/",
+          "-Yieldby.finance/0xf80b96baff90115fffa4fa312a5e8d8969948dbd.sol",
+          "-Yfi.mobi/",
+          "-Yfi.mobi/0x2e2f3246b6c65ccc4239c9ee556ec143a7e5de2c.sol",
+          "-Yearn Prometheus/"
+        ]
+      }
+    },
+    "has_non_bytecode_files": true,
+    "metadata_by_label": {
+      "bzzr0": {
+        "benign_0": 1606,
+        "rug_1": 56
+      },
+      "bzzr1": {
+        "benign_0": 0,
+        "rug_1": 79
+      },
+      "ipfs": {
+        "benign_0": 2,
+        "rug_1": 506
+      },
+      "other_meta": {
+        "benign_0": 0,
+        "rug_1": 3
+      },
+      "no_metadata": {
+        "benign_0": 67,
+        "rug_1": 1
+      }
+    },
+    "solc_major_by_label": {
+      "era_solc_0_4": {
+        "benign_0": 0,
+        "rug_1": 0
+      },
+      "era_solc_0_5": {
+        "benign_0": 0,
+        "rug_1": 81
+      },
+      "era_solc_0_6": {
+        "benign_0": 0,
+        "rug_1": 134
+      },
+      "era_solc_0_7": {
+        "benign_0": 0,
+        "rug_1": 43
+      },
+      "era_solc_0_8": {
+        "benign_0": 2,
+        "rug_1": 332
+      }
+    }
+  }
+}

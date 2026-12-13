@@ -1,0 +1,69 @@
+scenario_id,network,mode,row_id,token,score_bps,tx_hash,gas_used,latency_s,verified_match,git_commit,run_date
+T6-01,titanoboa_local,submit_score,975,0xa98F826aC46420f873885A522FB2881f7f673aDe,9210,local_single,158892.0,0.001712,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,119,0xfc313f3C052eFceAD98A89d8Cd5a016d428617c8,9979,local_single,158904.0,0.00149,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,29,0xB2C3fF5C5c63c955d25dF7FBabA66Fb32920DfbC,9779,local_single,158904.0,0.001506,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,77,0x77BC4BCE09C887992498825ae20317cFd0bC9129,9987,local_single,158904.0,0.001357,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,559,0xC870C432916fF9B4Dade2C03A0ED538dEfb7C56C,9978,local_single,158904.0,0.00152,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,294,0xc9759521ecffE48147948BFe9c967842194C23f6,9996,local_single,158904.0,0.00126,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,542,0x6110F904F9df0b36b934Ab91d0386E6F11dB9925,9986,local_single,158904.0,0.003021,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,347,0xe4e084F1691933d870E88C88bDC5D6c08C53a4B0,9970,local_single,158904.0,0.001255,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,437,0x81489F94A0F0C9c7B861E77f5e009B9D4Ec0bB4E,9012,local_single,158892.0,0.001983,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_score,508,0x4427Fb84660cACb77BF710EFE710aA81910b3b2e,5691,local_single,158904.0,0.001675,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),975,0xa98F826aC46420f873885A522FB2881f7f673aDe,9210,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),119,0xfc313f3C052eFceAD98A89d8Cd5a016d428617c8,9979,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),29,0xB2C3fF5C5c63c955d25dF7FBabA66Fb32920DfbC,9779,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),77,0x77BC4BCE09C887992498825ae20317cFd0bC9129,9987,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),559,0xC870C432916fF9B4Dade2C03A0ED538dEfb7C56C,9978,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),294,0xc9759521ecffE48147948BFe9c967842194C23f6,9996,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),542,0x6110F904F9df0b36b934Ab91d0386E6F11dB9925,9986,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),347,0xe4e084F1691933d870E88C88bDC5D6c08C53a4B0,9970,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),437,0x81489F94A0F0C9c7B861E77f5e009B9D4Ec0bB4E,9012,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-01,titanoboa_local,submit_batch(10),508,0x4427Fb84660cACb77BF710EFE710aA81910b3b2e,5691,local_batch,139930.4,0.010995,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (pilot_dec12_1151_utc7),1,,,c81b7293413e6169bb1eb03f69773b6cd77ecc0a4b57012f716150c975fd4985,686412.0,1.337,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (pilot_dec12_1151_utc7),2,,,3edfb38c744642201d7e36b46d880cc829fbb169923646a144dc19eb9c9ca2e7,686424.0,4.915,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (pilot_dec12_1151_utc7),3,,,b7b4b199c9d7671d0037f793013497f0bee2a7a27ba85e063421dd9c8a10f932,686424.0,9.901,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),1,,,c28261e7fd298b5ee71a42c509b613ab513a1f1614ba80d18c728a45a371d053,48892.0,15.964,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),2,,,370aca1193f2d5f5853c77d1a3cdf8fea64ad9619597468e8d328298e25afb8e,48904.0,8.266,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),3,,,5520b16275279b1afc423376b46cc5f0a427238e4cb374127e5512d8e0fd2f2f,48904.0,7.293,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),4,,,6ce36d5de8c91b1a1476364ba28b76e0ab1b8c3b07da769e8262d0dda3cbf5a4,686424.0,7.457,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),5,,,05fb17125cbdd20850d960bd0052257c201b7f0b001b3068e64d682127342118,686424.0,7.146,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),6,,,bd4f003194c152d74ace1862e1d8216e630af91475848864bcb875489d958184,686424.0,7.377,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),7,,,3320b14abe5560be653d0f0e4877e2ee4abb2383858ffed1dc39aeb22d18c803,686424.0,4.959,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),8,,,76548b759cb2819dd4bbc87b4ef0ede264be3ba7cf2e2a630e54a3d1cfa74884,686424.0,7.781,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),9,,,cf4cd13f2092a3c40c226004f40a6815334fcfb7bb0732493d5bdeb5af355d98,686412.0,7.782,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),10,,,81bbb750ebbd57a02bb680e1db08eccb4ece8ece1916996a5581b66520c09f2a,686424.0,7.184,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),11,,,2f01087747826cb10d89387a8251ef93f6e2a0443841f261acbb95193daf058d,686400.0,8.368,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),12,,,29aa409dcce2f68b61aca7856d09d3b8adc649a7b46c06292879a8a018726197,686424.0,10.527,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),13,,,2277bab27728f45e313c16960b4ced7d7b795fcaf6e272b18680c2fb675941cf,686424.0,8.559,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),14,,,c3bc9fd3f48333fcda9b04097b77c12e2d5c4d419711a31d452d19986968c803,686424.0,6.89,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1152_utc7_b1),15,,,cd02591676ce5cc19e654ebee61f69eeb3434103f2fad1c672868c476b3a846f,686424.0,7.682,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),1,,,d433e00153c1e79b853a0354259e7c033145f157980ec75d06dc66fe48a09a35,48892.0,11.778,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),2,,,a3162de7006f94c9140023fdb743a0e2494cc97b0128b847b64e0bc5f7ec0de8,48904.0,17.954,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),3,,,d2046ba44763cfbc29972e8161cbd19917e4f485dd0ceba1242c17fe251f5457,48904.0,8.046,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),4,,,3239da1396d6bd29a76191c6199c30adba147a46544c37ff60fc6c8bf24010ee,48904.0,7.88,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),5,,,30b7c2d170d5b0e28252e91291274a592f468ca2b7219e532f1ce86b5bf499f7,48904.0,7.199,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),6,,,6f5f27df572ee3acae9f3f19abd52d54654e06a41734d10079e6043b6dca38fe,48904.0,7.616,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),7,,,f381b334ffaf8ed9683e49b1c90d04278b09f26cd3e0c9ebbb733586ca492ebe,48904.0,10.57,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),8,,,72bef652f24e6a6c429debb29c1d124a3393134ef2d7316e5af9c8fa7ccc07d0,48904.0,6.487,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),9,,,9bd5f68c96641b3cbb49d361872e209fe4d3543d187d7e427bb936bdb98e3dac,48892.0,5.312,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),10,,,88a22c49bec799da05a4570de08fa5f4f9af17434001ec591e63bf0d251e6b82,48904.0,8.403,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),11,,,2311328a309f099657a49985ebfa651d8b37aeaef3f382624ed11fc64dac31d7,48880.0,6.955,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),12,,,a9be42dde33157c85c183cedf357c97cf5710e0d5821c2c68ac3f23cc40d3c5c,48904.0,7.775,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),13,,,d9492d968cfd89fcbd7a20b6d6981a5398b8020bf02836317019768e9f73125b,48904.0,19.657,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),14,,,935daf8f8412ce3ddfd67d99d363508732df3bebc17d13c7ba55c8bf8a298b4e,48904.0,18.9,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day1_dec12_1156_utc7_b2),15,,,063e2c8669a129eef2bcc2ad395dbb355374e516b3cfe793cb48319492670a3d,48904.0,7.729,True,88cd268,2026-12-12
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),1,,,784718a662c0b58610ad4e5f2820e757fb71b66814f384848db416b12d480a69,48892.0,12.396,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),2,,,2624ecfa55e2f44836d725ff12e577e4905aa4ec5a936614efc21d99ef98740a,48904.0,6.451,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),3,,,168c2590c7d97cf40dade7c0a858c311ad2033f182c0c8b8b7cc20463143ff7e,48904.0,8.712,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),4,,,7b11c80cc89b855d684f37cab41cb56dec2f18d11797f74e613e36899d925512,48904.0,19.495,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),5,,,a8cf7824cda2d87c733120cee39720f0954da39f4ef47db1288770731f970d64,48904.0,4.413,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),6,,,7ed504a0626c14cbb2f2ecb2aed35c814783744d79b2d627a5f890891872508a,48904.0,8.469,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),7,,,ddb1362b96ea7276a82fa414c70d03aa6d94ddf1e76e4e97647f31258e7d4840,48904.0,6.349,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),8,,,1784a5038412c5e0592815054929d1bb1fe3db615752171d12d3a9178d2e6516,48904.0,7.635,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),9,,,25a118650c5e40e03affac2a42bec98e9112792a419fb5f9aa9cf066d04d9e20,48892.0,7.595,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),10,,,a192f7604d33ac3f5094e50c614640ec7b98940debbe796002c306c2c0f20dd1,48904.0,8.241,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),11,,,d7501dfba7073d0d72461a0239bfcb2a163762f5b55979768a79512e817b14d4,48880.0,7.227,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),12,,,03e32a70b62e78e84cea88e3368551e3c9cc41642a25944b7f79643dfccb2a7e,48904.0,7.997,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),13,,,1775bf12da7948775dd2a0b2efa93f0dc799c4b58fe2a60895d2925c725aaa9d,48904.0,7.381,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),14,,,95eb7e36a82813882d87ee68d4aabb093761d06783445f6fbf95e19ad1c1a28b,48904.0,7.747,True,88cd268,2026-12-13
+T6-02,sepolia_glamsterdam,submit_score (day2_dec13_1127_utc7),15,,,4527d74bd55867ad857768249d1ee4e32d7dab33933d9902675160c73cd12bfd,48904.0,7.638,True,88cd268,2026-12-13

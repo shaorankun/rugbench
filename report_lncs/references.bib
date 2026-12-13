@@ -28,7 +28,7 @@
 
 @misc{pishdar2026tmrugpull,
   author       = {Pishdar, M. and Shoaei, F. and Bag-Mohammadi, M. and Karami, M. and Lagaisse, B.},
-  title        = {{TM-RugPull}: A Temporally Sound Multimodal Dataset for Early Rug-Pull Detection},
+  title        = {{TM-RugPull}: A Temporally Sound, Multimodal Dataset for Early Detection of Rug Pulls Across the Tokenized Ecosystem},
   year         = {2026},
   howpublished = {arXiv preprint arXiv:2602.21529v3},
   doi          = {10.48550/arXiv.2602.21529}
@@ -39,12 +39,13 @@
   title        = {{RPHunter}: Unveiling Rug Pull Schemes in Crypto Token via Code-and-Transaction Fusion Analysis},
   year         = {2025},
   howpublished = {arXiv preprint arXiv:2506.18398v3},
-  doi          = {10.48550/arXiv.2506.18398}
+  doi          = {10.48550/arXiv.2506.18398},
+  note         = {v1 titled ``Your Token Becomes Worthless''; benign class inherited from TokenScout}
 }
 
 @inproceedings{sun2025sok,
   author    = {Sun, D. and Ma, W. and Nie, L. and Liu, Y.},
-  title     = {{SoK}: A Taxonomic Analysis of {DeFi} Rug Pulls -- Types, Dataset, and Tool Assessment},
+  title     = {{SoK}: A Taxonomic Analysis of {DeFi} Rug Pulls: Types, Dataset, and Tool Assessment},
   booktitle = {Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
   year      = {2025},
   publisher = {ACM},
@@ -183,5 +184,167 @@
   year         = {2026},
   howpublished = {\url{https://docs.vyperlang.org/}},
   note         = {Accessed 8 December 2026}
+}
+
+% --- Added per G1 Literature & Dataset Audit (Methodology & Leakage/Shortcuts) ---
+
+@inproceedings{arp2022dos,
+  author    = {Arp, D. and Quiring, E. and Pendlebury, F. and Warnecke, A. and Pierazzi, F. and Wressnegger, C. and Cavallaro, L. and Rieck, K.},
+  title     = {Dos and Don'ts of Machine Learning in Computer Security},
+  booktitle = {Proceedings of the 31st USENIX Security Symposium},
+  pages     = {3971--3988},
+  year      = {2022}
+}
+
+@inproceedings{pendlebury2019tesseract,
+  author    = {Pendlebury, F. and Pierazzi, F. and Jordaney, R. and Kinder, J. and Cavallaro, L.},
+  title     = {{TESSERACT}: Eliminating Experimental Bias in Malware Classification Across Space and Time},
+  booktitle = {Proceedings of the 28th USENIX Security Symposium},
+  pages     = {729--746},
+  year      = {2019}
+}
+
+@article{kapoor2023leakage,
+  author  = {Kapoor, S. and Narayanan, A.},
+  title   = {Leakage and the Reproducibility Crisis in Machine-Learning-Based Science},
+  journal = {Patterns},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  year    = {2023},
+  doi     = {10.1016/j.patter.2023.100804}
+}
+
+@article{kaufman2012leakage,
+  author  = {Kaufman, S. and Rosset, S. and Perlich, C. and Stitelman, O.},
+  title   = {Leakage in Data Mining: Formulation, Detection, and Avoidance},
+  journal = {ACM Transactions on Knowledge Discovery from Data},
+  volume  = {6},
+  number  = {4},
+  pages   = {15:1--15:21},
+  year    = {2012},
+  doi     = {10.1145/2382577.2382579}
+}
+
+@article{geirhos2020shortcut,
+  author  = {Geirhos, R. and Jacobsen, J.-H. and Michaelis, C. and Zemel, R. and Brendel, W. and Bethge, M. and Wichmann, F. A.},
+  title   = {Shortcut Learning in Deep Neural Networks},
+  journal = {Nature Machine Intelligence},
+  volume  = {2},
+  pages   = {665--673},
+  year    = {2020},
+  doi     = {10.1038/s42256-020-00257-z}
+}
+
+@inproceedings{allamanis2019duplication,
+  author    = {Allamanis, M.},
+  title     = {The Adverse Effects of Code Duplication in Machine Learning Models of Code},
+  booktitle = {Proceedings of the ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!)},
+  pages     = {143--153},
+  year      = {2019},
+  doi       = {10.1145/3359591.3359735}
+}
+
+@article{saito2015precision,
+  author  = {Saito, T. and Rehmsmeier, M.},
+  title   = {The Precision-Recall Plot Is More Informative Than the {ROC} Plot When Evaluating Binary Classifiers on Imbalanced Datasets},
+  journal = {PLOS ONE},
+  volume  = {10},
+  number  = {3},
+  pages   = {e0118432},
+  year    = {2015},
+  doi     = {10.1371/journal.pone.0118432}
+}
+
+@article{gebru2021datasheets,
+  author  = {Gebru, T. and Morgenstern, J. and Vecchione, B. and Vaughan, J. W. and Wallach, H. and Daum{\'e} III, H. and Crawford, K.},
+  title   = {Datasheets for Datasets},
+  journal = {Communications of the ACM},
+  volume  = {64},
+  number  = {12},
+  pages   = {86--92},
+  year    = {2021},
+  doi     = {10.1145/3458723}
+}
+
+% --- Added per G1 Literature & Dataset Audit (Rug Pull Datasets & Benchmarks) ---
+
+@misc{rugpull1k_hf,
+  author       = {Shoaei, F.},
+  title        = {{RugPull1K} ({TM-RugPull}) Dataset},
+  year         = {2026},
+  howpublished = {Hugging Face, \url{https://huggingface.co/datasets/fati-80-Sho/RugPull1K}},
+  note         = {CC BY 4.0; 1,028 projects (RugBench evaluates the 1,000-project GitHub RugPull\_Defender snapshot)}
+}
+
+@inproceedings{wu2024tokenscout,
+  author    = {Wu, C. and Chen, J. and Zhao, Z. and He, K. and Xu, G. and Wu, Y. and Wang, H. and Li, H. and Liu, Y. and Xiang, Y.},
+  title     = {{TokenScout}: Early Detection of {Ethereum} Scam Tokens via Temporal Graph Learning},
+  booktitle = {Proceedings of the ACM SIGSAC Conference on Computer and Communications Security (CCS '24)},
+  year      = {2024},
+  publisher = {ACM}
+}
+
+@article{mazorra2022donotrug,
+  author  = {Mazorra, B. and Adan, V. and Daza, V.},
+  title   = {Do Not Rug on Me: Zero-Dimensional Scam Detection},
+  journal = {Mathematics},
+  volume  = {10},
+  number  = {6},
+  pages   = {949},
+  year    = {2022},
+  note    = {arXiv:2201.07220}
+}
+
+@inproceedings{cernera2023tokenspammers,
+  author    = {Cernera, F. and La Morgia, M. and Mei, A. and Sassi, F.},
+  title     = {Token Spammers, Rug Pulls, and Sniper Bots: An Analysis of the Ecosystem of Tokens in {Ethereum} and in the {Binance Smart Chain (BNB)}},
+  booktitle = {Proceedings of the 32nd USENIX Security Symposium},
+  year      = {2023}
+}
+
+@misc{lin2024crpwarner,
+  author       = {Lin, Z. and Chen, J. and Zheng, Z. and Wu, J. and Zhang, W. and Wang, Y.},
+  title        = {{CRPWarner}: Warning the Risk of Contract-Related Rug Pull in {DeFi} Smart Contracts},
+  year         = {2024},
+  howpublished = {arXiv preprint arXiv:2403.01425}
+}
+
+@misc{li2026catchingtherug,
+  author       = {Li, J. and Nott-Whaley, K. and Kuznetsov, P. and Vodolazov, I. and Tanankakorn, P. and Yanovich, Y.},
+  title        = {Catching the Rug: Early Prediction of Fraudulent Memecoins on {Solana} via Machine Learning},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2608.20271}
+}
+
+@misc{heydaridoost2026early,
+  author       = {Heydaridoost, S. and Kashani, K. and Mowlavi Sorond, M. and Bahrak, B.},
+  title        = {Early Rug Pull Detection on {Solana}},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2611.13342}
+}
+
+@misc{chen2026hype,
+  author       = {Chen, J. and Li, Z. and Jiang, Z. and He, R. and Zhou, Y. and Wu, J. and Zheng, Z.},
+  title        = {From Hype to Collapse: Investigating Rug Pull Scams on {Solana}},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2603.24625}
+}
+
+@misc{hu2026melt,
+  author       = {Hu, S. and Tekin, S. F. and Xu, Y. and Liu, L.},
+  title        = {{MELT}: A Behavioral Trace Dataset for High-Risk Memecoin Launch Detection},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2602.13480}
+}
+
+@article{xia2021trade,
+  author  = {Xia, P. and Wang, H. and Gao, B. and Su, W. and Yu, Z. and Luo, X. and Zhang, C. and Xiao, X. and Xu, G.},
+  title   = {Trade or Trick? Detecting and Characterizing Scam Tokens on {Uniswap} Decentralized Exchange},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems (SIGMETRICS)},
+  volume  = {5},
+  number  = {3},
+  year    = {2021},
+  note    = {arXiv:2109.00229}
 }
 

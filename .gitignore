@@ -19,9 +19,12 @@ data/interim/*
 !data/interim/.gitkeep
 artifacts/models/*.pkl
 
-# Archives and generated documents (do not commit)
+# Archives and generated documents (keep paper figures & raw dataset archive trackable)
 *.zip
+!data/raw/d3_rphunter/Dataset.zip
 *.pdf
+!results/figures/*.pdf
+!report_lncs/figures/*.pdf
 
 # Ape / Vyper build artifacts
 contracts/.build/

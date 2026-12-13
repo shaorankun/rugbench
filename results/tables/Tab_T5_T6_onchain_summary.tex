@@ -1,0 +1,25 @@
+\begin{table}
+\caption{On-chain gas (T5-01: Anvil pre-Glamsterdam vs. Sepolia Glamsterdam), Sepolia confirmation latency (T5-02), and E2E hash verification (T6).}
+\label{tab:t5_t6_onchain}
+\begin{tabular}{lllrll}
+\toprule
+Category & Network & Operation / Window & n & Metric Summary & Reference / Extra \\
+\midrule
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & RugRiskRegistry.submit\_score (N=1, new\_write) & 5 & 164,896.8 gas (164,896.8/tok) & vs W4 est: +3.8\% | 0.00330 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & RugRiskRegistry.submit\_score (N=1, overwrite) & 5 & 53,904.0 gas (53,904.0/tok) & vs W4 est: +100.4\% | 0.00108 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & RugRiskRegistry.submit\_batch (N=1, new\_write) & 5 & 166,232.6 gas (166,232.6/tok) & vs W4 est: +3.7\% | 0.00332 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & RugRiskRegistry.submit\_batch (N=10, new\_write) & 5 & 1,405,313.6 gas (140,531.4/tok) & vs W4 est: +0.4\% | 0.02811 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & RugRiskRegistry.submit\_batch (N=50, new\_write) & 5 & 6,912,266.4 gas (138,245.3/tok) & vs W4 est: +0.1\% | 0.13825 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & GuardedPool.add\_liquidity (N=1, new\_write) & 5 & 218,320.0 gas (218,320.0/tok) & vs W4 est: +9.6\% | 0.00437 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & GuardedPool.swap(unflagged) (N=1, overwrite) & 5 & 117,773.0 gas (117,773.0/tok) & vs W4 est: +104.9\% | 0.00236 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & GuardedPool.swap(flagged,accept\_risk) (N=1, overwrite) & 5 & 108,297.0 gas (108,297.0/tok) & vs W4 est: +77.3\% | 0.00217 ETH @20 gwei \\
+T5-01 Gas & anvil\_local\_pre\_glamsterdam & GuardedPool.remove\_liquidity (N=1, overwrite) & 5 & 60,336.0 gas (60,336.0/tok) & vs W4 est: +88.4\% | 0.00121 ETH @20 gwei \\
+T5-01 Gas & sepolia\_glamsterdam & RugRiskRegistry.submit\_score (N=1, new\_write) & 15 & 686,420.8 gas (686,420.8/tok) & vs W4 est: +332.0\% | 0.01373 ETH @20 gwei \\
+T5-01 Gas & sepolia\_glamsterdam & RugRiskRegistry.submit\_score (N=1, overwrite) & 33 & 48,900.7 gas (48,900.7/tok) & vs W4 est: +81.8\% | 0.00098 ETH @20 gwei \\
+T5-02 Latency \& T6 & sepolia\_glamsterdam & submit\_score [pilot\_dec12\_1151\_utc7] (raw: test\_run) & 3 & median 4.92s, p95 9.40s, max 9.90s & T6 hash match: 3/3 (1 conf.) \\
+T5-02 Latency \& T6 & sepolia\_glamsterdam & submit\_score [day1\_dec12\_1152\_utc7\_b1] (raw: window1\_day) & 15 & median 7.68s, p95 12.16s, max 15.96s & T6 hash match: 15/15 (1 conf.) \\
+T5-02 Latency \& T6 & sepolia\_glamsterdam & submit\_score [day1\_dec12\_1156\_utc7\_b2] (raw: window2\_night) & 15 & median 7.88s, p95 19.13s, max 19.66s & T6 hash match: 15/15 (1 conf.) \\
+T5-02 Latency \& T6 & sepolia\_glamsterdam & submit\_score [day2\_dec13\_1127\_utc7] (raw: evening\_utc7) & 15 & median 7.64s, p95 14.53s, max 19.50s & T6 hash match: 15/15 (1 conf.) \\
+\bottomrule
+\end{tabular}
+\end{table}
