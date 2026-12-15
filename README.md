@@ -1,6 +1,7 @@
 # RugBench — Group 5 (Trunginator) · IS355 Blockchain Technology
 
 > **Paper:** *RugBench: Auditing Leakage, Shortcuts, and On-Chain Risk Enforcement in Rug Pull Detection*
+> **Presentation & Demo Video (Google Drive):** https://drive.google.com/drive/folders/13Oxo0q6Be3e0XSP-FZXmC3U4GOj6ZVJW?usp=sharing
 > **Course Report (LNCS):** Source in [`report_lncs/main.tex`](report_lncs/main.tex) (compiled on Overleaf with `pdfLaTeX`, Week 5 snapshot at `v1.0-report`, final audited + on-chain release targeting `v2.0-final`).
 > **Scope Status (Complete for IS355):** All 9 offline ML scenarios (`T1`, `T2`, `T7`), all 6 post-Week-5 leakage/shortcut audits (`E1`–`E5`, `E7`) with 7-point Data Cards (`data/cards/`), all Vyper 0.4.3 on-chain tests & deployments (`T3`–`T6` on Anvil + Sepolia Glamsterdam at `0x5F7437A61c4840D4F8117FB8eaB31A17Bb1fF0F9`), and the interactive Demo (`demo/server.py`, `demo/app.py`) are complete and reproducible.
 

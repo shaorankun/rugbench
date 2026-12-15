@@ -21,6 +21,7 @@
 \usepackage{listings}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\/\do\-\do\?\do\=\do\_}
 \usepackage{cleveref}
 
 \crefname{figure}{Fig.}{Figs.}
@@ -37,10 +38,11 @@
   \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\sffamily\textbf{Guide:} #1}}\par\smallskip\fi}
 \newcommand{\ph}[1]{\textcolor{gray}{[#1]}}
 
-% Repository information: update \repocommit before tagging v2.0-final
+% Repository & video information
 \newcommand{\repourl}{https://github.com/shaorankun/rugbench}
 \newcommand{\repotag}{v2.0-final}
 \newcommand{\repocommit}{85502ae}
+\newcommand{\videourl}{https://drive.google.com/drive/folders/13Oxo0q6Be3e0XSP-FZXmC3U4GOj6ZVJW?usp=sharing}
 
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true}
 
@@ -59,7 +61,7 @@ Vietnam National University Ho Chi Minh City, Vietnam\\
 \maketitle
 
 \begin{abstract}
-Published rug pull detectors report F1 scores of $0.945$--$0.995$, yet rely on incompatible splits, post-hoc features, look-ahead windows, or asymmetric benign sources. We present \textbf{RugBench}, a controlled leakage and shortcut audit across five classifiers (LR, RF, XGBoost, LightGBM, TabPFN) on three public datasets spanning 120,000+ EVM and Solana tokens/pools---TM-RugPull (D1), SolRPDS (D2), and RPHunter (D3)---integrated with Vyper~0.4.3 on-chain enforcement contracts. Using independent-unit bootstrap CIs and prevalence-normalized $\mathrm{AP}_{\mathrm{lift}}$, we isolate three dataset shortcuts: (A1) removing \texttt{LAST\_*} timestamps from SolRPDS drops 2024 inactivity-classification MCC from $0.985$--$1.000$ to $0.407$--$0.429$ ($0.019$--$0.096$ using pool-creation calendar features only); (A2) TM-RugPull's midpoint window separates benign ($1{,}104\text{ d}$ median) from scam ($291\text{ d}$) at ROC-AUC $0.797$ alone, and day-1 \emph{as-of} features lower MCC by $0.19$--$0.30$ ($0.25$--$0.30$ on trees/TabPFN) while shifting the leader to TabPFN ($0.610$ MCC); (A3) RPHunter pairs TokenScout benign tokens ($95.9\%$ \texttt{bzzr0}) with newer security-report rugs ($91.5\%$ \texttt{solc}~$0.5$--$0.8$), yielding prevalence-matched $\mathrm{SDI}_\pi=0.727$--$0.860$ and $\mathrm{SDI}_{\mathrm{AP\_lift}}=0.720$--$0.837$ ($95\%$ cluster CIs $\le 0.96$). On-chain, our Vyper contracts pass $19/19$ tests ($400$ fuzz examples), cut Anvil batch-50 gas by $16.2\%$, block $5/5$ victims, and achieve $7.14$--$7.88\text{ s}$ median latency ($78/78$ verified hashes) on Sepolia Glamsterdam. Code and raw logs are on GitHub.\footnote{\url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}).}
+Published rug pull detectors report F1 scores of $0.945$--$0.995$, yet rely on incompatible splits, post-hoc features, look-ahead windows, or asymmetric benign sources. We present \textbf{RugBench}, a controlled leakage and shortcut audit across five classifiers (LR, RF, XGBoost, LightGBM, TabPFN) on three public datasets spanning 120,000+ EVM and Solana tokens/pools---TM-RugPull (D1), SolRPDS (D2), and RPHunter (D3)---integrated with Vyper~0.4.3 on-chain enforcement contracts. Using independent-unit bootstrap CIs and prevalence-normalized $\mathrm{AP}_{\mathrm{lift}}$, we isolate three dataset shortcuts: (A1) removing \texttt{LAST\_*} timestamps from SolRPDS drops 2024 inactivity-classification MCC from $0.985$--$1.000$ to $0.407$--$0.429$ ($0.019$--$0.096$ using pool-creation calendar features only); (A2) TM-RugPull's midpoint window separates benign ($1{,}104\text{ d}$ median) from scam ($291\text{ d}$) at ROC-AUC $0.797$ alone, and day-1 \emph{as-of} features lower MCC by $0.19$--$0.30$ ($0.25$--$0.30$ on trees/TabPFN) while shifting the leader to TabPFN ($0.610$ MCC); (A3) RPHunter pairs TokenScout benign tokens ($95.9\%$ \texttt{bzzr0}) with newer security-report rugs ($91.5\%$ \texttt{solc}~$0.5$--$0.8$), yielding prevalence-matched $\mathrm{SDI}_\pi=0.727$--$0.860$ and $\mathrm{SDI}_{\mathrm{AP\_lift}}=0.720$--$0.837$ ($95\%$ cluster CIs $\le 0.96$). On-chain, our Vyper contracts pass $19/19$ tests ($400$ fuzz examples), cut Anvil batch-50 gas by $16.2\%$, block $5/5$ victims, and achieve $7.14$--$7.88\text{ s}$ median latency ($78/78$ verified hashes) on Sepolia Glamsterdam. Code, raw logs, and presentation video are publicly available.\footnote{GitHub: \url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}); Presentation video: \url{\videourl}.}
 
 \keywords{Rug pull detection \and Data leakage \and Shortcut learning \and DeFi security \and Tabular ML \and Vyper smart contracts}
 \end{abstract}
@@ -309,7 +311,7 @@ RugBench indicates that a large portion of published rug pull detection performa
 \FloatBarrier
 % =====================================================================
 \begin{credits}
-\subsubsection{Code and Data Availability.} Code, Data Cards, Vyper contracts, configs, raw logs, and manifest are at \url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}). Public datasets come from TM-RugPull~\cite{rugpull1k_hf}, SolRPDS~\cite{alhaidari2025solrpds}, and RPHunter~\cite{wu2025rphunter}.
+\subsubsection{Code, Data, and Video Availability.} Code, Data Cards, Vyper contracts, configs, raw logs, and manifest are at \url{\repourl} (release \texttt{\repotag}, commit \texttt{\repocommit}). The project presentation and live demo video are available on Google Drive at \url{\videourl}. Public datasets come from TM-RugPull~\cite{rugpull1k_hf}, SolRPDS~\cite{alhaidari2025solrpds}, and RPHunter~\cite{wu2025rphunter}.
 
 \subsubsection{Author Contributions.} Lu Nguyen Hai Trieu (Leader): pipeline architecture, D1, reproduction, Step~6, and Phase~2 audits, statistics, writing. Dinh Anh Khoa: D3 bytecode features, D2 experiments, figures. Nguyen Dat: D3 TabPFN GPU, Vyper tests ($T3$--$T4$), Sepolia ($T5$--$T6$), reporter and demo. Nguyen Duc Trung: D1/D2 cleaning, T7 drift, data cards. Le Anh Tuan: Vyper~0.4.3 contracts, compilation checks.
 
